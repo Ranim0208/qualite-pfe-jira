@@ -1,0 +1,28 @@
+name: qualite-analyse
+services:
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+      - sonar_logs:/opt/sonarqube/logs
+  scanner:
+    image: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+    profiles: ["scan"]
+    depends_on:
+      - sonarqube
+    environment:
+      SONAR_HOST_URL: "http://sonarqube:9000"
+      SONAR_TOKEN: "${SONAR_TOKEN}"
+    volumes:
+      - "${SRC:-..}:/usr/src"
+      - "./sonar-project.properties:/config/sonar-project.properties:ro"
+    command: ["sonar-scanner", "-Dproject.settings=/config/sonar-project.properties"]
+volumes:
+  sonar_data:
+  sonar_extensions:
+  sonar_logs:
