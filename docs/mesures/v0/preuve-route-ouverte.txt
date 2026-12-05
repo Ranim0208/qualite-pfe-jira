@@ -1,0 +1,12 @@
+﻿Mesure du 2026-12-05 20:15 sur le commit d6a2093 : appel SANS token
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 244
+ETag: W/"f4-wYthrKPobyGiSan3tG1wxFhwt7Y"
+Date: Sat, 05 Dec 2026 19:15:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[{"_id":"6b14628e9fb98a2321a40102","name":"Student1","email":"student1@test.com"},{"_id":"6b14628e9fb98a2321a40104","name":"Student2","email":"student2@test.com"},{"_id":"6b14628e9fb98a2321a40106","name":"Student3","email":"student3@test.com"}]
