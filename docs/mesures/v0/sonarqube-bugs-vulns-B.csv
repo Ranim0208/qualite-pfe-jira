@@ -1,0 +1,5 @@
+﻿"type","gravite","fichier","ligne","regle","message"
+"VULNERABILITY","MAJOR","backend/app.js","31","javascript:S5122","Make sure that enabling CORS is safe here."
+"BUG","MAJOR","frontend/src/pages/student/UserStoryPage.jsx","56","javascript:S9383","Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+"BUG","MAJOR","frontend/src/pages/student/UserStoryPage.jsx","110","javascript:S9383","Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+"BUG","MAJOR","frontend/src/pages/student/UserStoryPage.jsx","121","javascript:S9383","Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
