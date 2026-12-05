@@ -1,0 +1,599 @@
+/* ══════════════════════════════════════════════════════════════
+   DASHBOARD.CSS
+   Prefix: dashboard-
+   Toutes les classes sont préfixées pour éviter les conflits
+   avec d'autres composants du projet.
+══════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════
+   1. ROOT & BACKGROUND
+══════════════════════════════════════════ */
+
+.dashboard-root {
+    min-height: 100vh;
+    background: #0f2336;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 24px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-watermark {
+    position: fixed;
+    bottom: -40px;
+    right: -20px;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -4px;
+}
+
+
+/* ══════════════════════════════════════════
+   2. ORBS (background decoration)
+══════════════════════════════════════════ */
+
+.dashboard-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dashboard-orb1 {
+    width: 500px;
+    height: 500px;
+    background: rgba(56, 189, 248, 0.06);
+    top: -180px;
+    left: -120px;
+}
+
+.dashboard-orb2 {
+    width: 400px;
+    height: 400px;
+    background: rgba(167, 139, 250, 0.05);
+    bottom: 50px;
+    right: -100px;
+}
+
+.dashboard-orb3 {
+    width: 300px;
+    height: 300px;
+    background: rgba(52, 211, 153, 0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* ══════════════════════════════════════════
+   3. LAYOUT
+══════════════════════════════════════════ */
+
+.dashboard-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.dashboard-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ══════════════════════════════════════════
+   4. HEADER
+══════════════════════════════════════════ */
+
+.dashboard-header {
+    margin-bottom: 32px;
+}
+
+.dashboard-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 14px;
+}
+
+.dashboard-headline {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: #f0f8ff;
+    line-height: 1.15;
+    margin: 0 0 8px;
+}
+
+.dashboard-headline-accent {
+    color: #38bdf8;
+    font-style: italic;
+}
+
+.dashboard-subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* ══════════════════════════════════════════
+   5. USER INFO
+══════════════════════════════════════════ */
+
+.dashboard-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.dashboard-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #38bdf8;
+    color: #0c1f2e;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dashboard-user-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f0f8ff;
+}
+
+.dashboard-user-role {
+    font-size: 11px;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+}
+
+
+/* ══════════════════════════════════════════
+   6. TOP STATS ROW
+══════════════════════════════════════════ */
+
+.dashboard-top-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.dashboard-top-stat {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 18px 24px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.dashboard-top-stat-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f0f8ff;
+    line-height: 1;
+}
+
+.dashboard-top-stat-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 6px;
+}
+
+
+/* ══════════════════════════════════════════
+   7. SECTION TITLE
+══════════════════════════════════════════ */
+
+.dashboard-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ══════════════════════════════════════════
+   8. LOADER & EMPTY STATE
+══════════════════════════════════════════ */
+
+.dashboard-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    gap: 10px;
+}
+
+.dashboard-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(56, 189, 248, 0.2);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: dashboard-spin 0.8s linear infinite;
+}
+
+@keyframes dashboard-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dashboard-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 15px;
+}
+
+.dashboard-empty-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+
+/* ══════════════════════════════════════════
+   9. STAT CARD
+══════════════════════════════════════════ */
+
+.dashboard-stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dashboard-stat-card-accent {
+    border-color: rgba(56, 189, 248, 0.2);
+    background: rgba(56, 189, 248, 0.06);
+}
+
+.dashboard-stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f0f8ff;
+    line-height: 1;
+}
+
+.dashboard-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* ══════════════════════════════════════════
+   10. PROGRESS BAR
+══════════════════════════════════════════ */
+
+.dashboard-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dashboard-progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.dashboard-progress-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+.dashboard-progress-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.dashboard-progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.dashboard-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ══════════════════════════════════════════
+   11. PROJECT CARD
+══════════════════════════════════════════ */
+
+.dashboard-project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dashboard-project-card:hover,
+.dashboard-project-card-open {
+    border-color: rgba(56, 189, 248, 0.25);
+    background: rgba(56, 189, 248, 0.03);
+}
+
+.dashboard-project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.dashboard-project-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-project-icon {
+    color: #38bdf8;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.dashboard-project-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f0f8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-project-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-project-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.dashboard-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.dashboard-pill-blue {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+}
+
+.dashboard-chevron {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+
+/* ══════════════════════════════════════════
+   12. PROJECT BODY (collapsible)
+══════════════════════════════════════════ */
+
+.dashboard-project-body {
+    padding: 0 22px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: dashboard-fade-slide 0.25s ease both;
+}
+
+@keyframes dashboard-fade-slide {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ══════════════════════════════════════════
+   13. PEOPLE ROW
+══════════════════════════════════════════ */
+
+.dashboard-people-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+}
+
+.dashboard-person {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.dashboard-person-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dashboard-person-role {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-left: 2px;
+}
+
+
+/* ══════════════════════════════════════════
+   14. STATS GRID
+══════════════════════════════════════════ */
+
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+
+/* ══════════════════════════════════════════
+   15. RECENT MEETINGS & REPORTS
+══════════════════════════════════════════ */
+
+.dashboard-recent-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.dashboard-recent-block {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.dashboard-recent-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 8px;
+}
+
+.dashboard-recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.dashboard-recent-item:last-child {
+    border-bottom: none;
+}
+
+.dashboard-recent-name {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.dashboard-recent-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.dashboard-recent-badge-completed {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+.dashboard-recent-badge-planned {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+
+/* ══════════════════════════════════════════
+   16. RESPONSIVE
+══════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+    .dashboard-recent-row {
+        grid-template-columns: 1fr;
+    }
+}
