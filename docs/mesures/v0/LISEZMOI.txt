@@ -1,0 +1,6 @@
+Mesures "avant" sur le commit d6a2093 (depot recree le 05/12/2026)
+Outils : npm audit (backend, frontend, toutes dependances et prod seules), ESLint frontend
+Date, Node et npm : voir date.txt. npm audit depend de la date (base d'avis de securite mise a jour en continu).
+Resultats : backend toutes 15 (3 critiques), backend prod 14, frontend toutes 18 (1 critique), frontend prod 5
+ESLint frontend : 21 erreurs + 5 avertissements = 26. ESLint backend : non configure. Tests : 0.
+A copier dans docs/mesures/v0/ du depot.
