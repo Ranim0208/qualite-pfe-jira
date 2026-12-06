@@ -17,12 +17,12 @@ export function generateAndOpenSprintReport(sprint, userStories) {
       const sc = getStatusColor(us.status);
       return `
       <tr>
-        <td style="padding:12px 16px; font-weight:600; color:#0f172a;">${us.title}</td>
-        <td style="padding:12px 16px; color:#475569; font-size:13px;">${us.description || "—"}</td>
+        <td style="padding:12px 16px; font-weight:600; color:#0f172a;">${escapeHtml(us.title)}</td>
+        <td style="padding:12px 16px; color:#475569; font-size:13px;">${escapeHtml(us.description || "—")}</td>
         <td style="padding:12px 16px; text-align:center;">
           <span style="background:${sc.bg};color:${sc.color};border:1px solid ${sc.border};
             padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;
-            text-transform:uppercase;letter-spacing:.5px;">${us.status}</span>
+            text-transform:uppercase;letter-spacing:.5px;">${escapeHtml(us.status)}</span>
         </td>
         <td style="padding:12px 16px; color:#94a3b8; font-size:12px;">${formatDate(us.createdAt)}</td>
       </tr>
@@ -35,7 +35,7 @@ export function generateAndOpenSprintReport(sprint, userStories) {
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <title>Sprint Report — ${sprint.name}</title>
+  <title>Sprint Report — ${escapeHtml(sprint.name)}</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -54,9 +54,9 @@ export function generateAndOpenSprintReport(sprint, userStories) {
         ● Sprint Progress Report
       </div>
       <h1 style="font-family:'DM Serif Display',serif;font-size:36px;font-weight:400;color:#f0f8ff;line-height:1.2;margin-bottom:12px;">
-        ${sprint.name}
+        ${escapeHtml(sprint.name)}
       </h1>
-      ${sprint.goal ? `<p style="font-size:14px;color:rgba(255,255,255,.55);max-width:600px;line-height:1.6;">🎯 ${sprint.goal}</p>` : ""}
+      ${sprint.goal ? `<p style="font-size:14px;color:rgba(255,255,255,.55);max-width:600px;line-height:1.6;">🎯 ${escapeHtml(sprint.goal)}</p>` : ""}
       <div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap;">
         <span style="background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);color:#38bdf8;
           padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">
@@ -173,8 +173,8 @@ export function generateAndOpenReport(data) {
           const sc = getStatusColor(us.status);
           return `
         <tr>
-          <td style="padding:12px 16px; font-weight:600; color:#0f172a;">${us.title}</td>
-          <td style="padding:12px 16px; color:#475569; font-size:13px;">${us.description || "—"}</td>
+          <td style="padding:12px 16px; font-weight:600; color:#0f172a;">${escapeHtml(us.title)}</td>
+          <td style="padding:12px 16px; color:#475569; font-size:13px;">${escapeHtml(us.description || "—")}</td>
           <td style="padding:12px 16px; text-align:center;">
             <span style="
               background:${sc.bg};
@@ -186,7 +186,7 @@ export function generateAndOpenReport(data) {
               font-weight:700;
               text-transform:uppercase;
               letter-spacing:.5px;
-            ">${us.status}</span>
+            ">${escapeHtml(us.status)}</span>
           </td>
           <td style="padding:12px 16px; color:#94a3b8; font-size:12px;">${formatDate(us.createdAt)}</td>
         </tr>
@@ -203,8 +203,8 @@ export function generateAndOpenReport(data) {
               <div style="font-size:11px; color:#38bdf8; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
                 Sprint ${si + 1}
               </div>
-              <div style="font-size:18px; font-weight:700; color:#f0f8ff;">${sprint.name}</div>
-              ${sprint.goal ? `<div style="font-size:13px; color:rgba(255,255,255,.6); margin-top:4px;">🎯 ${sprint.goal}</div>` : ""}
+              <div style="font-size:18px; font-weight:700; color:#f0f8ff;">${escapeHtml(sprint.name)}</div>
+              ${sprint.goal ? `<div style="font-size:13px; color:rgba(255,255,255,.6); margin-top:4px;">🎯 ${escapeHtml(sprint.goal)}</div>` : ""}
             </div>
             <div style="display:flex; gap:24px; text-align:center;">
               <div>
@@ -254,7 +254,7 @@ export function generateAndOpenReport(data) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Report — ${project.title}</title>
+  <title>Report — ${escapeHtml(project.title)}</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -275,10 +275,10 @@ export function generateAndOpenReport(data) {
         ● Global Project Report
       </div>
       <h1 style="font-family:'DM Serif Display',serif; font-size:36px; font-weight:400; color:#f0f8ff; line-height:1.2; margin-bottom:12px;">
-        ${project.title}
+        ${escapeHtml(project.title)}
       </h1>
       <p style="font-size:14px; color:rgba(255,255,255,.55); max-width:600px; line-height:1.6;">
-        ${project.description || ""}
+        ${escapeHtml(project.description || "")}
       </p>
       <div style="margin-top:24px; display:flex; gap:8px; flex-wrap:wrap;">
         <span style="background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);color:#38bdf8;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">
@@ -406,4 +406,14 @@ function sprintStatus(start, end) {
   if (now < s) return { label: "Planned", color: "#64748b" };
   if (now > e) return { label: "Completed", color: "#059669" };
   return { label: "In Progress", color: "#2563eb" };
+}
+
+// Echappe les caracteres HTML pour eviter l'injection dans les rapports generes
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
