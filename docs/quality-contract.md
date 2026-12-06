@@ -18,5 +18,5 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 
 - Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (mesure du 6 décembre 2026, à mettre à jour après la re-mesure finale). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
 - Routes protégées : scan de toutes les routes de l'API sans jeton, hors inscription et connexion, publiques par conception (`docs/mesures/v0/scan-routes-sans-token.csv` et `docs/mesures/v1/scan-routes-sans-token.csv`).
-- Tests : les 12 tests portent sur l'authentification, les routes protégées et la configuration CORS. La couverture des lignes reste faible (15,92 % mesurée avec Jest), le taux de réussite seul ne suffit donc pas à conclure sur la fiabilité.
+- Tests : les 12 tests portent sur l'authentification, les routes protégées et la configuration CORS. La couverture reste faible (16,85 % des lignes et 15,92 % des instructions, mesurées avec Jest), le taux de réussite seul ne suffit donc pas à conclure sur la fiabilité.
 - La disponibilité sur staging, l'ergonomie, l'efficience et la satisfaction demandent un environnement de staging et des tests utilisateurs, qui ne sont pas encore en place.
