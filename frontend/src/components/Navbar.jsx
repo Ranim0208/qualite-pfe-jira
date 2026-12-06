@@ -30,7 +30,7 @@ export default function Navbar() {
 
   const handleLogout = () => {
     localStorage.clear();
-    navigate("/");
+    void navigate("/");
   };
 
   const openUpload = () => {
