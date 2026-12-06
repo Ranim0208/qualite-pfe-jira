@@ -17,6 +17,11 @@ describe("API - perimetre B", () => {
     expect(res.status).toBe(401);
   });
 
+  test("liste des utilisateurs par role sans jeton renvoie 401", async () => {
+    const res = await request(app).get("/api/users/role/supervisor");
+    expect(res.status).toBe(401);
+  });
+
   test("login sans mot de passe est refuse", async () => {
     const res = await request(app).post("/api/auth/login").send({ email: "a@b.com" });
     expect(res.status).toBeGreaterThanOrEqual(400);
