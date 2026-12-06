@@ -1,4 +1,5 @@
 import Axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 // header avec token
 export const header = () => ({
@@ -10,7 +11,7 @@ export const header = () => ({
 // LOGIN
 export const login = async (credentials) => {
   const result = await Axios.post(
-    "http://localhost:5000/api/auth/login",
+    `${API_URL}/api/auth/login`,
     credentials,
   );
   return result.data;
@@ -19,7 +20,7 @@ export const login = async (credentials) => {
 // SIGNUP
 export const signup = async (user) => {
   const result = await Axios.post(
-    "http://localhost:5000/api/auth/signup",
+    `${API_URL}/api/auth/signup`,
     user,
   );
   return result.data;
