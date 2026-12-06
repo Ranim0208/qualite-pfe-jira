@@ -192,7 +192,7 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #38bdf8;
+    color: #0369a1;
     background: rgba(56, 189, 248, 0.1);
     border: 1px solid rgba(56, 189, 248, 0.25);
     padding: 4px 12px;
@@ -212,7 +212,7 @@ body {
 
 .auth-subtitle {
     font-size: 13px;
-    color: #94a3b8;
+    color: #64748b;
     margin-bottom: 10px;
 }
 
