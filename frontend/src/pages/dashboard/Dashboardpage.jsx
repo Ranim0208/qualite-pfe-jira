@@ -206,7 +206,7 @@ export default function DashboardPage() {
         setLoading(false);
       }
     };
-    load();
+    void load();
   }, []);
 
   // Global totals
