@@ -87,9 +87,7 @@ export default function AuthPage() {
               onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
             />
 
-            <select
-              required
-              value={signupForm.role}
+            <select aria-label="Select your role" required value={signupForm.role}
               onChange={(e) => setSignupForm({ ...signupForm, role: e.target.value })}
             >
               <option value="" disabled hidden>Select your role</option>

@@ -95,7 +95,7 @@ export default function Navbar() {
           </span>
 
           {/* ── MOBILE TOGGLE ── */}
-          <button className="navbar-toggler pfe-toggler" type="button"
+          <button className="navbar-toggler pfe-toggler" type="button" aria-label="Toggle navigation"
             data-bs-toggle="collapse" data-bs-target="#pfeNavbar">
             <span className="pfe-toggler-icon">
               <span></span><span></span><span></span>
