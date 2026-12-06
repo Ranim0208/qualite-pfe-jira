@@ -1,0 +1,26 @@
+# Usage de l'IA dans le projet
+
+Pour la partie Qualité du Logiciel, nous avons utilisé Claude (Anthropic) comme assistant. Ce document explique à quoi il a servi et comment nous nous assurons que le travail reste le nôtre.
+
+## À quoi l'IA a servi
+
+- **Comprendre** : la norme ISO 25010, la démarche DMAIC, les règles et les messages de SonarQube.
+- **Mettre en place les outils de mesure** : SonarQube, Lighthouse, npm audit, gitleaks, Jest, et un script qui rejoue toutes les mesures en une commande.
+- **Lire les résultats** : repérer ce qui compte vraiment et distinguer les vrais problèmes des faux positifs.
+- **Proposer du code** : des corrections et des tests pour le périmètre B.
+
+## Exemples de prompts utilisés
+
+Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous sont donc représentatifs de nos demandes, reformulés, et ne sont pas des citations exactes.
+
+- **Configuration des outils** : « Comment lancer SonarQube avec Docker et analyser seulement les dossiers backend et frontend/src ? »
+- **Analyse des métriques** : « Voici les mesures SonarQube du périmètre B. Que signifient la complexité et les code smells, et lesquels sont prioritaires ? »
+- **Interprétation des résultats** : « SonarQube signale 44 bugs alors qu'on en avait 21 avant. Comment vérifier si c'est le code ou la façon de mesurer ? »
+- **Documentation** : « Relis ce document de mesures. Chaque chiffre a-t-il sa valeur, son outil, sa commande et son interprétation ? »
+
+## Comment nous vérifions
+
+- Aucun chiffre ne vient de l'IA. Chaque valeur sort d'une commande lancée sur le dépôt, et le résultat est gardé dans `docs/mesures/`.
+- Les corrections sont relues, testées (tests automatiques et build), puis intégrées par pull request.
+- Une proposition de l'IA peut être fausse ou incomplète. Quand un résultat nous surprend, nous cherchons d'abord pourquoi avant de le publier : un écart de bugs entre deux scans, par exemple, s'expliquait par des conditions de scan différentes et non par le code.
+- Aucun mot de passe ni jeton n'est partagé avec l'outil, ni versionné dans Git.
