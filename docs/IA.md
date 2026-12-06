@@ -7,7 +7,7 @@ Pour la partie Qualité du Logiciel, nous avons utilisé Claude (Anthropic) comm
 - **Comprendre** : la norme ISO 25010, la démarche DMAIC, les règles et les messages de SonarQube.
 - **Mettre en place les outils de mesure** : SonarQube, Lighthouse, npm audit, gitleaks, Jest, et un script qui rejoue toutes les mesures en une commande.
 - **Lire les résultats** : repérer ce qui compte vraiment et distinguer les vrais problèmes des faux positifs.
-- **Proposer du code** : des corrections et des tests pour le périmètre B.
+- **Proposer du code** : des corrections et des tests pour les périmètres B et A (promesses non attendues, tests d'accès aux routes).
 
 ## Exemples de prompts utilisés
 
@@ -17,10 +17,12 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Analyse des métriques** : « Voici les mesures SonarQube du périmètre B. Que signifient la complexité et les code smells, et lesquels sont prioritaires ? »
 - **Interprétation des résultats** : « SonarQube signale 44 bugs alors qu'on en avait 21 avant. Comment vérifier si c'est le code ou la façon de mesurer ? »
 - **Documentation** : « Relis ce document de mesures. Chaque chiffre a-t-il sa valeur, son outil, sa commande et son interprétation ? »
+- **Correction de bugs (périmètre A)** : « SonarQube signale 10 bugs de la règle S9383 dans le périmètre A. Que signifie une promesse non attendue et quelle correction choisir ? »
+- **Bruit de mesure** : « Le score Lighthouse de performance passe de 76 à 93 sans changer le code. Est-ce une régression ou du bruit de mesure ? »
 
 ## Comment nous vérifions
 
 - Aucun chiffre ne vient de l'IA. Chaque valeur sort d'une commande lancée sur le dépôt, et le résultat est gardé dans `docs/mesures/`.
 - Les corrections sont relues, testées (tests automatiques et build), puis intégrées par pull request.
-- Une proposition de l'IA peut être fausse ou incomplète. Quand un résultat nous surprend, nous cherchons d'abord pourquoi avant de le publier : un écart de bugs entre deux scans, par exemple, s'expliquait par des conditions de scan différentes et non par le code.
+- Une proposition de l'IA peut être fausse ou incomplète. Quand un résultat nous surprend, nous cherchons d'abord pourquoi avant de le publier : un écart de bugs entre deux scans, par exemple, s'expliquait par des conditions de scan différentes et non par le code. De même, le score Lighthouse de performance de A variait de 76 à 94 pour le même code (charge de la machine) : nous avons fait plusieurs mesures et retenu la médiane.
 - Aucun mot de passe ni jeton n'est partagé avec l'outil, ni versionné dans Git.
