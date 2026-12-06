@@ -53,7 +53,7 @@ export default function UserStoryPage() {
       window.location.href = "/";
       return;
     }
-    fetchStories();
+    void fetchStories();
   }, []);
 
   const fetchStories = async () => {
@@ -107,7 +107,7 @@ export default function UserStoryPage() {
       }
 
       closeModal();
-      fetchStories();
+      void fetchStories();
     } catch (err) {
       toastError(err);
     }
@@ -118,7 +118,7 @@ export default function UserStoryPage() {
       await deleteUserStory(confirmId);
       addToast("User story deleted ✓", "success");
       setConfirmId(null);
-      fetchStories();
+      void fetchStories();
     } catch (err) {
       toastError(err);
     }
