@@ -27,4 +27,14 @@ describe("API - perimetre B", () => {
     expect(res.status).toBeGreaterThanOrEqual(400);
     expect(res.status).toBeLessThan(500);
   });
+
+  test("CORS autorise l'origine du frontend", async () => {
+    const res = await request(app).get("/health").set("Origin", "http://localhost:5173");
+    expect(res.headers["access-control-allow-origin"]).toBe("http://localhost:5173");
+  });
+
+  test("CORS refuse une origine inconnue", async () => {
+    const res = await request(app).get("/health").set("Origin", "http://site-inconnu.example");
+    expect(res.headers["access-control-allow-origin"]).toBeUndefined();
+  });
 });
