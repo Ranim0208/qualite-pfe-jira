@@ -26,3 +26,15 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - Les corrections sont relues, testées (tests automatiques et build), puis intégrées par pull request.
 - Une proposition de l'IA peut être fausse ou incomplète. Quand un résultat nous surprend, nous cherchons d'abord pourquoi avant de le publier : un écart de bugs entre deux scans, par exemple, s'expliquait par des conditions de scan différentes et non par le code. De même, le score Lighthouse de performance de A variait de 76 à 94 pour le même code (charge de la machine) : nous avons fait plusieurs mesures et retenu la médiane.
 - Aucun mot de passe ni jeton n'est partagé avec l'outil, ni versionné dans Git.
+## Analyse des défauts : Pareto, points chauds, DORA, Ishikawa A
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : écrire le script `analyse/analyse_pareto_dora.py` (Pareto, points chauds, DORA) et `analyse/ishikawa_A.py`, proposer la méthode de regroupement des défauts et la première version des quatre documents (`docs/pareto.md`, `docs/points-chauds.md`, `docs/dora.md`, `docs/ishikawa-A.md`).
+- **Ce qui vient des mesures, pas de l'IA** : tous les chiffres. Ils sortent des fichiers de `docs/mesures/` (SonarQube, ESLint, Lighthouse, scan de routes) et de `git log` sur les dépôts d'origine `souaryned/pfe-backend` et `inesCherif/FrontendPFE`.
+- **Erreurs de l'IA rattrapées** :
+  - Le premier calcul comptait **3 routes ouvertes** au lieu d'**1** : les routes d'inscription et de connexion (statut 400, publiques par conception) étaient comptées. Corrigé en comparant avec le contrat de qualité (50 sur 51 routes protégées).
+  - La première règle « livraison problématique » attribuait un même commit correctif à **plusieurs** PR : le taux d'échec sortait à 42 % (backend) et 40 % (frontend). Corrigé en attribuant chaque correctif à une seule PR, la plus récente : 26 % et 16 %.
+  - Une cause de l'Ishikawa disait « 6 bugs sur 9 sont des `fetchTasks()` après une action ». La vérification ligne par ligne dans `useMyProject.js` donne **4** (5 appels `fetchTasks()`, dont un dans un `useEffect`). Corrigé.
+  - L'IA proposait la règle ESLint `no-floating-promises` comme si elle existait dans ESLint de base. Elle appartient à typescript-eslint ; le texte a été précisé.
+- **Choix gardés par l'équipe** : l'échelle de gravité (Info 1 à Critique 4), le seuil de complexité 30 du contrat, la médiane des commits comme seuil de fréquence, la fenêtre de 48 h pour les correctifs. Ce sont des choix discutables, signalés dans la section « Limites » de chaque document.
+- **Ce que nous avons appris** : un indicateur qui semble excellent (délai médian de quelques minutes) peut cacher l'inverse (aucune relecture). Il faut toujours vérifier ce qu'un chiffre mesure vraiment avant de le présenter.
