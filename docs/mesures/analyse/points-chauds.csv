@@ -1,0 +1,40 @@
+perimetre,fichier,ncloc,complexite,commits,quadrant
+B,frontend/src/components/Navbar.jsx,323,44,14,Point chaud
+A,backend/controllers/dashboard.js,334,92,5,Point chaud
+B,backend/controllers/reports.js,261,39,7,Point chaud
+A,backend/controllers/project.js,165,33,8,Point chaud
+A,frontend/src/pages/student/myproject/hooks/useMyProject.js,475,85,3,Point chaud
+B,frontend/src/pages/student/myproject/tabs/TabReports.jsx,305,55,3,Point chaud
+A,backend/controllers/sprint.js,160,35,3,Point chaud
+B,frontend/src/utils/Reportgenerator.js,387,35,3,Point chaud
+B,frontend/src/pages/student/UserStoryPage.jsx,193,27,5,"Souvent modifié, simple"
+B,frontend/src/pages/auth/AuthPage.jsx,160,21,5,"Souvent modifié, simple"
+B,backend/controllers/userStory.js,110,20,5,"Souvent modifié, simple"
+A,frontend/src/pages/dashboard/Dashboardpage.jsx,290,47,2,Complexe mais stable
+A,frontend/src/pages/student/myproject/MyProjectPage.jsx,174,25,2,Sain
+B,backend/server.js,23,5,8,"Souvent modifié, simple"
+A,frontend/src/pages/student/myproject/tabs/TabProject.jsx,81,16,2,Sain
+A,frontend/src/components/sprint/SprintModal.jsx,91,15,2,Sain
+B,frontend/src/services/reportService.js,46,10,3,"Souvent modifié, simple"
+A,frontend/src/services/projectService.js,55,9,3,"Souvent modifié, simple"
+B,backend/middlewares/auth.js,36,11,2,Sain
+A,frontend/src/components/sprint/SprintProgress.jsx,54,18,1,Sain
+B,frontend/src/components/userStory/UserStoryBoard.jsx,48,9,2,Sain
+B,frontend/src/components/userStory/UserStoryModal.jsx,76,15,1,Sain
+B,backend/app.js,44,2,6,"Souvent modifié, simple"
+B,frontend/src/components/userStory/UserStoryCard.jsx,41,6,2,Sain
+A,frontend/src/components/sprint/SprintStatusBadge.jsx,9,7,1,Sain
+A,frontend/src/pages/student/myproject/tabs/TabSprints.jsx,38,6,1,Sain
+B,backend/validators/userStory.js,22,3,2,Sain
+A,frontend/src/services/sprintService.js,23,5,1,Sain
+B,backend/controllers/auth.js,56,5,1,Sain
+B,frontend/src/services/userStoryService.js,20,5,1,Sain
+A,frontend/src/components/sprint/SprintCard.jsx,55,4,1,Sain
+B,backend/routes/auth.js,24,2,2,Sain
+A,backend/validators/project.js,21,3,1,Sain
+A,backend/validators/sprint.js,23,3,1,Sain
+B,frontend/src/services/authService.js,20,3,1,Sain
+B,backend/validators/report.js,24,3,1,Sain
+B,frontend/src/components/userStory/UserStoryHeader.jsx,42,3,1,Sain
+B,frontend/src/components/userStory/StatusBadge.jsx,19,2,1,Sain
+A,frontend/src/services/Dashboardservice.js,9,4,0,Sain
