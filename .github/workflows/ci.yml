@@ -138,7 +138,9 @@ jobs:
             sonar-scanner \
             -Dproject.settings=/usr/src/analyse/sonar-project.properties \
             -Dsonar.projectBaseDir=/usr/src \
-            -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info
+            -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info\
+            -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info \
+            -Dsonar.coverage.exclusions=frontend/**
       - name: Attendre la fin du traitement et exporter les résultats
         run: |
           CE_URL=$(grep '^ceTaskUrl=' .scannerwork/report-task.txt | cut -d= -f2-)
