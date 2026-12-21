@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { parseApiError } from "../utils/Apierror.js";
+import { parseApiError } from "../utils/apiError.js";
 
 export function useToast() {
   const [toasts, setToasts] = useState([]);
