@@ -77,6 +77,94 @@ jobs:
           path: backend/coverage
           retention-days: 14
           if-no-files-found: warn
+  sonarqube:
+    name: Analyse SonarQube
+    runs-on: ubuntu-24.04
+    needs: backend-tests
+    timeout-minutes: 20
+    services:
+      sonarqube:
+        image: sonarqube:26.12.0.136340-community
+        ports:
+          - 9000:9000
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    env:
+      SONAR_HOST_URL: http://localhost:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Installer les dépendances (comme pour nos mesures locales)
+        run: |
+          npm ci --prefix backend
+          npm ci --prefix frontend
+      - name: Récupérer la couverture du backend
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage
+      - name: Adapter les chemins de couverture à la racine du dépôt
+        run: sed -i 's#^SF:#SF:backend/#' backend/coverage/lcov.info
+      - name: Attendre le démarrage de SonarQube
+        run: |
+          for i in $(seq 1 60); do
+            s=$(curl -s "$SONAR_HOST_URL/api/system/status" | jq -r .status 2>/dev/null || true)
+            echo "statut=$s"
+            [ "$s" = "UP" ] && exit 0
+            sleep 5
+          done
+          echo "SonarQube n'a pas démarré"
+          exit 1
+      - name: Créer un jeton temporaire (jamais stocké)
+        run: |
+          NEWPWD="Ci-$(openssl rand -hex 16)"
+          echo "::add-mask::$NEWPWD"
+          curl -sf -u admin:admin -X POST "$SONAR_HOST_URL/api/users/change_password" \
+            --data-urlencode "login=admin" \
+            --data-urlencode "previousPassword=admin" \
+            --data-urlencode "password=$NEWPWD"
+          TOKEN=$(curl -sf -u "admin:$NEWPWD" -X POST "$SONAR_HOST_URL/api/user_tokens/generate" \
+            --data-urlencode "name=ci-$GITHUB_RUN_ID" | jq -r .token)
+          echo "::add-mask::$TOKEN"
+          echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - name: Analyse (même scanner que nos mesures locales)
+        run: |
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE:/usr/src" \
+            -e SONAR_HOST_URL -e SONAR_TOKEN \
+            sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0 \
+            sonar-scanner \
+            -Dproject.settings=/usr/src/analyse/sonar-project.properties \
+            -Dsonar.projectBaseDir=/usr/src \
+            -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info
+      - name: Attendre la fin du traitement et exporter les résultats
+        run: |
+          CE_URL=$(grep '^ceTaskUrl=' .scannerwork/report-task.txt | cut -d= -f2-)
+          for i in $(seq 1 60); do
+            st=$(curl -s -H "Authorization: Bearer $SONAR_TOKEN" "$CE_URL" | jq -r .task.status)
+            echo "traitement=$st"
+            [ "$st" = "SUCCESS" ] && break
+            [ "$st" = "FAILED" ] && exit 1
+            sleep 5
+          done
+          mkdir -p resultats-sonar
+          curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+            "$SONAR_HOST_URL/api/measures/component?component=qualite-pfe-jira&metricKeys=bugs,vulnerabilities,code_smells,coverage,ncloc,cognitive_complexity" \
+            > resultats-sonar/mesures.json
+          curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+            "$SONAR_HOST_URL/api/issues/search?componentKeys=qualite-pfe-jira&types=BUG,VULNERABILITY&ps=500" \
+            > resultats-sonar/issues.json
+          jq -r '.issues[] | [.type, .severity, .rule, .component, .line, .message] | @csv' \
+            resultats-sonar/issues.json > resultats-sonar/issues.csv
+          cat resultats-sonar/mesures.json
+      - name: Publier les résultats
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonarqube-resultats
+          path: resultats-sonar
+          retention-days: 30
 
   ci-ok:
     name: CI OK
