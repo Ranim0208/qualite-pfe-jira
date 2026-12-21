@@ -153,6 +153,11 @@ jobs:
           curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
             "$SONAR_HOST_URL/api/measures/component?component=qualite-pfe-jira&metricKeys=bugs,vulnerabilities,code_smells,coverage,ncloc,cognitive_complexity" \
             > resultats-sonar/mesures.json
+          curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+            "$SONAR_HOST_URL/api/issues/search?componentKeys=qualite-pfe-jira&types=BUG,VULNERABILITY&ps=500" \
+            > resultats-sonar/issues.json
+          jq -r '.issues[] | [.type, .severity, .rule, .component, .line, .message] | @csv' \
+            resultats-sonar/issues.json > resultats-sonar/issues.csv
           cat resultats-sonar/mesures.json
       - name: Publier les résultats
         uses: actions/upload-artifact@v4
