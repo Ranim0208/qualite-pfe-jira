@@ -151,7 +151,7 @@ jobs:
           done
           mkdir -p resultats-sonar
           curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
-            "$SONAR_HOST_URL/api/measures/component?component=qualite-pfe-jira&metricKeys=bugs,vulnerabilities,code_smells,coverage,ncloc,cognitive_complexity" \
+            "$SONAR_HOST_URL/api/measures/component?component=qualite-pfe-jira&metricKeys=bugs,vulnerabilities,code_smells,coverage,ncloc,complexity,cognitive_complexity,sqale_index,sqale_debt_ratio,duplicated_lines_density,reliability_rating,security_rating,sqale_rating" \
             > resultats-sonar/mesures.json
           curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
             "$SONAR_HOST_URL/api/issues/search?componentKeys=qualite-pfe-jira&types=BUG,VULNERABILITY&ps=500" \
