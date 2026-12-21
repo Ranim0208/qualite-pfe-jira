@@ -157,6 +157,12 @@ jobs:
             -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info \
             -Dsonar.coverage.exclusions=frontend/**\
             -Dsonar.qualitygate.wait=true
+      - name: Détail du Quality Gate
+        if: always()
+        run: |
+          curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+            "$SONAR_HOST_URL/api/qualitygates/project_status?projectKey=qualite-pfe-jira" \
+            | jq '.projectStatus | {status, conditions: [.conditions[] | {metricKey, status, actualValue, errorThreshold}]}'
       - name: Attendre la fin du traitement et exporter les résultats
         if: always()
         run: |
