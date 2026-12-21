@@ -189,10 +189,10 @@ jobs:
   ci-ok:
     name: CI OK
     runs-on: ubuntu-24.04
-    needs: [frontend, backend-tests]
+    needs: [frontend, backend-tests, sonarqube]
     if: always()
     steps:
       - name: Vérifier que tous les jobs ont réussi
         run: |
-          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }}"
-          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ]
+          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }}"
+          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ]
