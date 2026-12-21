@@ -129,6 +129,21 @@ jobs:
             --data-urlencode "name=ci-$GITHUB_RUN_ID" | jq -r .token)
           echo "::add-mask::$TOKEN"
           echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - name: Créer le Quality Gate (seuils versionnés)
+        run: |
+          GATE=$(jq -r .nom analyse/quality-gate.json)
+          AUTH="Authorization: Bearer $SONAR_TOKEN"
+          curl -sS --fail-with-body -X POST -H "$AUTH" "$SONAR_HOST_URL/api/qualitygates/create" \
+            --data-urlencode "name=$GATE"
+          jq -c '.conditions[]' analyse/quality-gate.json | while read -r c; do
+            curl -sS --fail-with-body -X POST -H "$AUTH" "$SONAR_HOST_URL/api/qualitygates/create_condition" \
+              --data-urlencode "gateName=$GATE" \
+              --data-urlencode "metric=$(echo "$c" | jq -r .metric)" \
+              --data-urlencode "op=$(echo "$c" | jq -r .op)" \
+              --data-urlencode "error=$(echo "$c" | jq -r .error)"
+          done
+          curl -sS --fail-with-body -X POST -H "$AUTH" "$SONAR_HOST_URL/api/qualitygates/set_as_default" \
+            --data-urlencode "name=$GATE"
       - name: Analyse (même scanner que nos mesures locales)
         run: |
           docker run --rm --network host \
@@ -140,8 +155,16 @@ jobs:
             -Dsonar.projectBaseDir=/usr/src \
             -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info\
             -Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info \
-            -Dsonar.coverage.exclusions=frontend/**
+            -Dsonar.coverage.exclusions=frontend/**\
+            -Dsonar.qualitygate.wait=true
+      - name: Détail du Quality Gate
+        if: always()
+        run: |
+          curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+            "$SONAR_HOST_URL/api/qualitygates/project_status?projectKey=qualite-pfe-jira" \
+            | jq '.projectStatus | {status, conditions: [.conditions[] | {metricKey, status, actualValue, errorThreshold}]}'
       - name: Attendre la fin du traitement et exporter les résultats
+        if: always()
         run: |
           CE_URL=$(grep '^ceTaskUrl=' .scannerwork/report-task.txt | cut -d= -f2-)
           for i in $(seq 1 60); do
@@ -162,6 +185,7 @@ jobs:
             resultats-sonar/issues.json > resultats-sonar/issues.csv
           cat resultats-sonar/mesures.json
       - name: Publier les résultats
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sonarqube-resultats
@@ -171,10 +195,10 @@ jobs:
   ci-ok:
     name: CI OK
     runs-on: ubuntu-24.04
-    needs: [frontend, backend-tests]
+    needs: [frontend, backend-tests, sonarqube]
     if: always()
     steps:
       - name: Vérifier que tous les jobs ont réussi
         run: |
-          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }}"
-          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ]
+          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }}"
+          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ]
