@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "../config.js";
 import axios from "axios";
 
-const API = "http://localhost:5000/api/sprints";
+const API = `${API_BASE_URL}/api/sprints`;
 
 const getAuthHeaders = () => ({
   headers: {
