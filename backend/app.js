@@ -45,7 +45,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/users", userRoutes);
 // ----------- STATIC FILES -----------
 app.use("/generated", express.static(path.join(__dirname, "generated")));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 
 // ----------- HEALTH CHECK -----------
 app.get("/health", (req, res) =>
