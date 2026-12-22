@@ -28,9 +28,11 @@ export const createTask = async (req, res, next) => {
     }
 
     // 🔥 Check if same title already exists inside the same userStory
+    // Le titre est échappé : sinon "." ou "(" seraient lus comme des symboles de regex.
+    const titreEchappe = String(title).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const existingTask = await Task.findOne({
       userStory,
-      title: { $regex: `^${title}$`, $options: "i" }, // case-insensitive match
+      title: { $regex: `^${titreEchappe}$`, $options: "i" }, // case-insensitive match
     });
 
     if (existingTask) {

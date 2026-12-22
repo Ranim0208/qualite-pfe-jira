@@ -106,10 +106,8 @@ describe("createTask", () => {
     expect(res.status).toHaveBeenCalledWith(201);
   });
 
-  // Défaut B4 (docs/ishikawa-C.md) : le titre est utilisé comme expression régulière.
-  // test.failing : le test réussit tant que le défaut existe. Quand C1 le corrige,
-  // Jest signale l'échec : il faut alors retirer ".failing".
-  test.failing("B4 : un titre « . » n'est pas un doublon d'un titre d'un caractère", async () => {
+  // Défaut B4 (docs/ishikawa-C.md), corrigé : le titre est échappé avant la recherche de doublon.
+  test("B4 : un titre « . » n'est pas un doublon d'un titre d'un caractère", async () => {
     UserStory.findById.mockResolvedValue({ _id: US });
     Task.findOne.mockImplementation(baseDeTitres(["A"]));
     Task.create.mockResolvedValue({ _id: TASK });
@@ -118,7 +116,7 @@ describe("createTask", () => {
     expect(res.status).toHaveBeenCalledWith(201);
   });
 
-  test.failing("B4 : un titre avec une parenthèse non fermée est accepté", async () => {
+  test("B4 : un titre avec une parenthèse non fermée est accepté", async () => {
     UserStory.findById.mockResolvedValue({ _id: US });
     Task.findOne.mockImplementation(baseDeTitres([]));
     Task.create.mockResolvedValue({ _id: TASK });
