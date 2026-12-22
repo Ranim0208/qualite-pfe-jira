@@ -3,10 +3,12 @@
 > Responsable : Ryned. Données : `docs/mesures/analyse/dora.json`.
 > Source : historique Git des deux dépôts **d'origine**, branche `main`. Ce dépôt ne contient qu'un commit (`v0-baseline`) et ne peut pas servir à mesurer le processus passé.
 
+> **Comptage.** « Pull request fusionnée » = commit de fusion intitulé *Merge pull request* sur la branche `main` (premier parent). Les fusions manuelles (`Merge branch …`, 2 par dépôt) ne sont pas comptées : elles n'ont pas de relecture possible. Le plan d'équipe parle de « 26 fusions » : ce chiffre ne se retrouve dans aucun comptage (19 + 25 = **44** PR ; 21 + 27 = 48 fusions en comptant les fusions manuelles). C'est probablement le taux de 26 % du backend confondu avec un nombre de fusions.
+
 | Dépôt d'origine | Période | Commits (hors fusions) | Pull requests fusionnées |
 |-----------------|---------|------------------------|--------------------------|
 | `souaryned/pfe-backend` | 20/11/2025 → 29/03/2026 (129 jours) | 31 | 19 |
-| `inesCherif/FrontendPFE` | 18/03/2026 → 29/03/2026 (10 jours) | 29 | 25 |
+| `inesCherif/FrontendPFE` | 18/03/2026 → 29/03/2026 (11 jours calendaires) | 29 | 25 |
 
 ## Commande (rejouable)
 
@@ -22,7 +24,7 @@ python analyse/analyse_pareto_dora.py --backend ../pfe-backend --frontend ../Fro
 |-----------------|---------|----------|-----------------------|
 | **Fréquence de déploiement** | 0 automatisé | 0 automatisé | Aucun tag, aucune release, aucun pipeline (`.github/`), aucun `Dockerfile` dans l'historique. Seule mise en service : la démonstration de fin de projet, **1 fois en environ 4 mois** (date exacte à confirmer avec Mehdi). |
 | **Délai de mise en production** (commit → état livrable) | médiane **6 min**, max 24,1 h | médiane **< 1 min**, max 6,1 h | « État livrable » = fusionné dans `main`, faute de production. Délai = date de fusion de la PR − date de chaque commit qu'elle apporte. |
-| **Taux de déploiements problématiques** | **5 / 19 = 26 %** | **4 / 25 = 16 %** | Une livraison (PR) est problématique si un commit correctif (`fix`, `correction`, `Delete .env`…) modifie ses fichiers dans les 48 h. Chaque correctif est attribué à une seule PR, la plus récente. **Total : 9 / 44 = 20 %**, environ une livraison sur cinq. |
+| **Taux de déploiements problématiques** | **5 / 19 = 26 %** (IC 95 % : 12 à 49 %) | **4 / 25 = 16 %** (IC 95 % : 6 à 35 %) | Une livraison (PR) est problématique si un commit correctif (`fix`, `correction`, `Delete .env`…) modifie ses fichiers dans les 48 h. Chaque correctif est attribué à une seule PR, la plus récente. **Total : 9 / 44 = 20 %** (IC 95 % : 11 à 35 %), environ une livraison sur cinq. Les intervalles sont larges : avec si peu de livraisons, on ne peut pas affirmer que le backend est plus fragile que le frontend. |
 | **Temps de rétablissement** | médiane **6,1 h** | médiane **10,6 h** | Durée entre la fusion problématique et son premier correctif. |
 
 ### Livraisons problématiques détectées (à valider par l'équipe)
@@ -58,5 +60,7 @@ Un fichier `.env` contenant des **secrets** (`JWT_SECRET`, chaîne de connexion 
 
 - **Fréquence de déploiement** : déduite de l'absence d'outillage. La date de la démonstration est à confirmer avec Mehdi.
 - **Échecs détectés par les messages de commit** : un correctif mal nommé (« r », « message ») est invisible, et un commit qualifié de « fix » peut ne pas corriger une livraison précédente. Les 9 cas sont listés ci-dessus pour que l'équipe les valide un par un.
-- **Fenêtre de 48 h** : c'est un choix. Avec 24 h, le taux baisse ; avec 72 h, il monte.
+- **Fenêtre de 48 h** : c'est un choix, testé. Avec 24 h, le résultat est identique (9 / 44) ; avec 72 h, il passe à 10 / 44 (23 %, un correctif de plus dans le backend). Le résultat est donc stable (`sensibilite_fenetre` dans `dora.json`).
+- **Petits échantillons** : 19 et 25 livraisons, 5 et 4 échecs. Les médianes de rétablissement (6,1 h et 10,6 h) reposent sur 5 et 4 cas : à lire comme un ordre de grandeur.
+- **Périodes très différentes** : 129 jours pour le backend, 11 jours calendaires pour le frontend. On ne compare pas les fréquences entre dépôts.
 - **Comparaison v1** : à refaire après la mise en place du pipeline, sur l'historique de ce dépôt, avec les mêmes définitions (fusion = livraison, correctif sous 48 h = échec).

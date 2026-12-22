@@ -262,7 +262,7 @@ def commits(repo, *rev):
     return res
 
 
-def dora(repo, nom):
+def dora(repo, nom, fenetre_h=48):
     tous = commits(repo, "main")
     simples = [c for c in tous if len(c["parents"]) < 2]
     prs = [c for c in commits(repo, "main", "--first-parent", "--merges")
@@ -282,13 +282,13 @@ def dora(repo, nom):
         dernier = max(c["auteur_date"] for c in inclus)
         attente.append((m["date"] - dernier).total_seconds() / 60)
         auto += m["auteur"] in {c["auteur"] for c in inclus}
-    # Livraison problematique : un commit correctif posterieur (48 h max) modifie ses fichiers.
+    # Livraison problematique : un commit correctif posterieur (fenetre_h heures max, 48 par defaut) modifie ses fichiers.
     # Chaque correctif est attribue a UNE seule livraison : la plus recente avant lui.
     echecs = {}
     for c in simples:
         if not any(k in c["sujet"].lower() for k in CORRECTIF):
             continue
-        avant = [m for m in livraisons if m["date"] < c["date"] <= m["date"] + timedelta(hours=48)
+        avant = [m for m in livraisons if m["date"] < c["date"] <= m["date"] + timedelta(hours=fenetre_h)
                  and c["h"] not in m["inclus"] and c["fichiers"] & m["fichiers_pr"]]
         if avant:
             m = max(avant, key=lambda m: m["date"])
@@ -313,6 +313,15 @@ def dora(repo, nom):
         "echecs": [f"{m['sujet']} ({m['date']:%Y-%m-%d %H:%M}) -> {c['h'][:7]} \"{c['sujet']}\" "
                    f"({c['date']:%Y-%m-%d %H:%M})" for m, c in echecs],
     }
+
+
+def intervalle_wilson(k, n, z=1.96):
+    """Intervalle de confiance a 95 % d'une proportion (methode de Wilson), en pourcentage entier."""
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
+    return [round(100 * (c - r) / d), round(100 * (c + r) / d)]
 
 
 def ecrire_csv(path, rows, champs):
@@ -341,6 +350,19 @@ def main():
                ["perimetre", "fichier", "ncloc", "complexite", "commits", "quadrant"])
 
     d = [dora(a.backend, "pfe-backend"), dora(a.frontend, "FrontendPFE")]
+    for r_ in d:
+        r_["intervalle_95_taux_echec_pct"] = intervalle_wilson(r_["livraisons_problematiques"], r_["pr_fusionnees"])
+    total = {"livraisons_problematiques": sum(r_["livraisons_problematiques"] for r_ in d),
+             "pr_fusionnees": sum(r_["pr_fusionnees"] for r_ in d)}
+    total["taux_echec_pct"] = round(100 * total["livraisons_problematiques"] / total["pr_fusionnees"], 1)
+    total["intervalle_95_taux_echec_pct"] = intervalle_wilson(total["livraisons_problematiques"], total["pr_fusionnees"])
+    # Sensibilite au choix de la fenetre de 48 h
+    sens = {}
+    for h in (24, 48, 72):
+        r2 = [dora(a.backend, "pfe-backend", h), dora(a.frontend, "FrontendPFE", h)]
+        sens[f"{h} h"] = {"backend": r2[0]["livraisons_problematiques"], "frontend": r2[1]["livraisons_problematiques"],
+                          "total": r2[0]["livraisons_problematiques"] + r2[1]["livraisons_problematiques"]}
+    d = {"depots": d, "total": total, "sensibilite_fenetre": sens}
     (OUT / "dora.json").write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(json.dumps({"pareto": p, "mediane_commits": med, "points_chauds": pc[:14], "dora": d},
