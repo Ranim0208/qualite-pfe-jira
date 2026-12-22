@@ -38,3 +38,14 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
   - L'IA proposait la règle ESLint `no-floating-promises` comme si elle existait dans ESLint de base. Elle appartient à typescript-eslint ; le texte a été précisé.
 - **Choix gardés par l'équipe** : l'échelle de gravité (Info 1 à Critique 4), le seuil de complexité 30 du contrat, la médiane des commits comme seuil de fréquence, la fenêtre de 48 h pour les correctifs. Ce sont des choix discutables, signalés dans la section « Limites » de chaque document.
 - **Ce que nous avons appris** : un indicateur qui semble excellent (délai médian de quelques minutes) peut cacher l'inverse (aucune relecture). Il faut toujours vérifier ce qu'un chiffre mesure vraiment avant de le présenter.
+
+
+## CI, Quality Gate, Sigma, corrections et rapport (périmètre B et CI)
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : aide à l'écriture du pipeline GitHub Actions et du Quality Gate, du script `sigma/sigma.py`, des corrections de sécurité et des tests du périmètre B, aide à la rédaction et à la relecture du rapport.
+- **Gardé** : le code qui passe les tests, le build et l'analyse SonarQube de la CI.
+- **Modifié** : le pipeline, complété après lecture des premières exécutions (export des anomalies, couverture limitée au backend, détail du Quality Gate).
+- **Rejeté** : convertir les alertes SonarQube en défauts Sigma, car le nombre d'opportunités n'est pas défini.
+- **Limite constatée** : l'IA peut affirmer quelque chose de faux avec assurance. Elle indiquait que l'adresse de l'API n'était plus écrite en dur, alors que 7 fichiers la gardaient. Corrigé après une recherche dans tout le code (PR #59).
+- **Ce que nous avons appris** : demander la preuve de chaque affirmation (commit, fichier, commande) et tester le code avant de le garder.
