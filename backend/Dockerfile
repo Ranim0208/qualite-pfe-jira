@@ -9,7 +9,14 @@ FROM node:22-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
-COPY . .
+COPY package.json app.js server.js swagger.js ./
+COPY controllers ./controllers
+COPY middlewares ./middlewares
+COPY models ./models
+COPY routes ./routes
+COPY scripts ./scripts
+COPY utils ./utils
+COPY validators ./validators
 RUN mkdir -p uploads/reports && chown -R node:node uploads
 USER node
 EXPOSE 5000
