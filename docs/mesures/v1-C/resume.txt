@@ -1,0 +1,13 @@
+Commit mesure : 62d59ed (2026-12-23 20:10 UTC), version v1
+SonarQube projet : lignes 15836, bugs 21, vulnerabilites 1, code smells 110, complexite 1820, couverture 0.0 %
+SonarQube perimetre C (9 fichiers) : lignes 2791, bugs 0, vulnerabilites 0, code smells 33, complexite 278
+Problemes ouverts du perimetre C : 0 bugs, 0 vulnerabilites
+npm audit backend : toutes 31 (critiques 4), production 13
+npm audit frontend : toutes 19 (critiques 2), production 5
+ESLint frontend (tout le frontend) : 20 erreurs, 5 avertissements
+ESLint perimetre C (5 fichiers) : 2 erreurs, 0 avertissements
+ECHEC : gitleaks (secrets)
+ECHEC : Scan des routes sans jeton
+Jest : Tests:       1 todo, 65 passed, 66 total
+Couverture : All files                  |   25.23 |    12.08 |   16.27 |   26.61 |
+Couverture controleur task.js : task.js                  |    97.7 |       94 |     100 |    97.7 | 105-106
