@@ -264,16 +264,16 @@ describe("deleteTask", () => {
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
-  // Défaut B2 : updateTask et getTaskHistory vérifient la user story de l'URL, pas deleteTask.
-  test.failing("B2 : refuse de supprimer une tâche d'une autre user story que celle de l'URL", async () => {
+  // Défaut B2, corrigé : deleteTask vérifie maintenant la user story de l'URL, comme updateTask.
+  test("B2 : refuse de supprimer une tâche d'une autre user story que celle de l'URL", async () => {
     Task.findById.mockResolvedValue(tache());
     const res = reponse();
     await deleteTask(requete("student", { userstoryId: AUTRE_US, taskId: TASK }), res, jest.fn());
     expect(Task.findByIdAndDelete).not.toHaveBeenCalled();
   });
 
-  // Défaut B3 : le message d'erreur brut est renvoyé au client au lieu de passer par le gestionnaire commun.
-  test.failing("B3 : une erreur de base de données passe par le gestionnaire d'erreurs commun", async () => {
+  // Défaut B3, corrigé : l'erreur passe par le gestionnaire commun au lieu d'exposer son message.
+  test("B3 : une erreur de base de données passe par le gestionnaire d'erreurs commun", async () => {
     Task.findById.mockRejectedValue(new Error("détail interne de la base"));
     const res = reponse();
     const next = jest.fn();
