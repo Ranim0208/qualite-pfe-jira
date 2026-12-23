@@ -724,7 +724,6 @@
 .tk-btn-submit {
   padding: 10px 22px;
   border-radius: 10px;
-  border: none;
   background: linear-gradient(135deg, #19334c, #1e3d5a);
   border: 1.5px solid rgba(56, 189, 248, 0.4);
   color: #38bdf8;
