@@ -188,9 +188,9 @@ export const getTaskHistory = async (req, res, next) => {
   }
 };
 
-export const deleteTask = async (req, res) => {
+export const deleteTask = async (req, res, next) => {
   try {
-    const { taskId } = req.params;
+    const { taskId, userstoryId } = req.params;
     const role = req.auth.role;
     const userId = req.auth.userId;
 
@@ -206,6 +206,14 @@ export const deleteTask = async (req, res) => {
       return res.status(404).json({ error: "Task non trouvée" });
     }
 
+    if (task.userStory.toString() !== userstoryId) {
+      throw new AppError(
+        "VALIDATION_ERROR",
+        "Cette task n'appartient pas à cette user story",
+        400
+      );
+    }
+
     await Task.findByIdAndDelete(taskId);
 
     return res.status(200).json({
@@ -213,6 +221,6 @@ export const deleteTask = async (req, res) => {
       taskId,
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    next(err);
   }
 };
