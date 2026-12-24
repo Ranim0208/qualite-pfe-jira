@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+# Faux positifs : le mot de passe vient d'une variable (SONAR_READ ou NEWPWD),
+# ou c'est le mot de passe par défaut d'un SonarQube jetable en CI.
+[[allowlists]]
+description = "Identifiants lus dans des variables ou SonarQube jetable"
+regexTarget = "line"
+regexes = ['''\$\(\$env:SONAR_READ\):''', '''admin:\$NEWPWD''', '''-u admin:admin ''']
