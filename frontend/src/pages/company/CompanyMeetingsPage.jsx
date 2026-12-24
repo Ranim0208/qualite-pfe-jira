@@ -18,7 +18,7 @@ export default function CompanyMeetingsPage() {
       window.location.href = "/";
       return;
     }
-    fetchData();
+    void fetchData();
   }, []);
 
   const fetchData = async () => {
