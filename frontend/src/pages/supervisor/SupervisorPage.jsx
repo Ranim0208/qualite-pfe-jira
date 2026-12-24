@@ -90,7 +90,7 @@ export default function SupervisorPage() {
   }, [selectedId, projects])
 
   useEffect(() => {
-    loadProjectData()
+    void loadProjectData()
   }, [loadProjectData])
 
   const loadReports = async (projectId) => {
