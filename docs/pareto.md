@@ -26,14 +26,14 @@ Le script lit uniquement les mesures déjà versionnées dans `docs/mesures/` et
 
 | Motif | Fréquence | Source (outil) | Gravité | Score pondéré | Statut |
 |-------|-----------|----------------|---------|---------------|--------|
-| Promesses non attendues (S9383) | **39** (A 10, B 7, C 8, D 14) | SonarQube, `sonarqube-bugs-vulns-*.csv` | Majeur | **117** | Corrigé pour A, B, C (0). D à corriger (14 ; PR #73 et #83 en cours de fusion sur `develop`) |
-| Règles ESLint non respectées | **20** (15 erreurs, 5 avertissements) | ESLint, `eslint-frontend.json` de chaque périmètre | Mineur / Info | **35** | C : 2 erreurs restantes. A, B, D non traités |
+| Promesses non attendues (S9383) | **39** (A 10, B 7, C 8, D 14) | SonarQube, `sonarqube-bugs-vulns-*.csv` | Majeur | **117** | Corrigé partout : 0 bug sur `develop` (PR #61, #73, #83) |
+| Règles ESLint non respectées | **20** (15 erreurs, 5 avertissements) | ESLint, `eslint-frontend.json` de chaque périmètre | Mineur / Info | **35** | 20 erreurs restantes. `npm run lint` est dans la CI mais non bloquant |
 | Fichiers trop complexes (complexité > 30) | **18** (A+B 9, C 2, D 7) | SonarQube, `sonarqube-perimetre-*.csv` | Majeur | **54** | Non traité |
-| URL de l'API écrite en dur | **10** (A+B 7, C+D 3) | `git grep localhost:5000 v0-baseline` | Mineur | **20** | B corrigé en partie, le reste non traité |
+| URL de l'API écrite en dur | **10** (A+B 7, C+D 3) | `git grep localhost:5000 v0-baseline` | Mineur | **20** | Corrigé (PR #59 : `API_BASE_URL` lue dans `VITE_API_URL`) |
 | Audits d'accessibilité échoués | **7** (A et B seulement) | Lighthouse, `v0/lighthouse-*.json` | Majeur | **21** | B corrigé (100/100), A conforme (95) |
 | API exposée (route ouverte, CORS `*`, injection HTML) | **3** | Scan de routes, SonarQube S5122, capture | Critique | **12** | Corrigé (B1, B2, B7) |
 | Autres bugs SonarQube (CSS dupliqué, S4656) | **1** | SonarQube | Majeur | **3** | Corrigé (C) |
-| Aucun test automatisé (couverture 0 %) | **1** (constat global) | Jest | Critique | **4** | Partiel : 65 tests |
+| Aucun test automatisé (couverture 0 %) | **1** (constat global) | Jest | Critique | **4** | Partiel : 82 tests |
 | **Total** | **99** | | | **266** | |
 
 ## Lecture
@@ -41,7 +41,7 @@ Le script lit uniquement les mesures déjà versionnées dans `docs/mesures/` et
 - **Un motif domine encore, et plus qu'avant.** Les promesses non attendues passent de 32 % (A+B) à **39 %** des occurrences et **44 %** du score pondéré. C et D confirment le diagnostic : 22 bugs de plus viennent de la même règle S9383, dans les pages de tâches, de réunions et de validations.
 - **Trois motifs font 78 % des occurrences** (S9383, ESLint, complexité) et 77 % du score. Le seuil de 80 % est franchi avec le 4e motif dans les deux vues (88 % et 85 %). La concentration est meilleure qu'avec A+B seuls (5 motifs sur 7).
 - **ESLint monte au 2e rang en fréquence** (20), parce que C et D ajoutent 9 règles non respectées. En vue pondérée il redescend au 3e rang : la complexité (54) pèse plus lourd que lui (35).
-- **Un défaut de processus, pas une suite d'erreurs isolées.** Une seule règle (`no-floating-promises` en CI) aurait évité 39 bugs sur les 47 du projet. C'est la priorité de verrouillage.
+- **Un défaut de processus, pas une suite d'erreurs isolées.** Une seule règle (`no-floating-promises`) aurait évité 39 bugs sur les 47 du projet. Le retour de ces bugs est maintenant bloqué par le Quality Gate à 0 bug (PR #84).
 - **La fréquence seule sous-estime la sécurité.** L'API exposée ne compte que 3 occurrences, mais chacune est critique ; la vue pondérée corrige en partie ce biais.
 - **Le Pareto classe les symptômes, l'Ishikawa remonte aux causes** : l'absence de tests n'apparaît qu'une fois, mais reste une cause racine dans les Ishikawa A, B et C (`docs/ishikawa-C.md`).
 
@@ -49,9 +49,9 @@ Le script lit uniquement les mesures déjà versionnées dans `docs/mesures/` et
 
 | Priorité | Motif | Pourquoi |
 |----------|-------|----------|
-| 1 | Promesses non attendues | Rang 1 dans les deux vues. Fait pour A, B, C ; finir D, puis verrouiller par une règle en CI. |
+| 1 | Promesses non attendues | Rang 1 dans les deux vues. **Fait** et verrouillé par le Quality Gate à 0 bug (PR #84). |
 | 2 | Fichiers trop complexes | Rang 3 en fréquence, 2 en pondéré, non traité. Cibler les points chauds (`docs/points-chauds.md`), pas les 18 fichiers. |
-| 3 | ESLint | Brancher `npm run lint` dans le pipeline (même action que la priorité 1). |
+| 3 | ESLint | `npm run lint` est déjà dans la CI mais non bloquant (`continue-on-error`). Corriger les 20 erreurs, puis le rendre bloquant. |
 | Laissé en l'état | `Dashboardpage.jsx` (complexité 47) | Complexe mais rarement modifié (2 commits) : voir `docs/points-chauds.md`. |
 
 ## Limites
