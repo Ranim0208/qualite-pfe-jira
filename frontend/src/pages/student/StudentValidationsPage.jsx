@@ -37,7 +37,7 @@ export default function StudentValidationsPage() {
   }, []);
 
   useEffect(() => {
-    fetchProjects();
+    void fetchProjects();
   }, [fetchProjects]);
 
   const fetchTasksForValidation = useCallback(async () => {
@@ -72,7 +72,7 @@ export default function StudentValidationsPage() {
   }, [selectedProject]);
 
   useEffect(() => {
-    fetchTasksForValidation();
+    void fetchTasksForValidation();
   }, [fetchTasksForValidation]);
 
   return (

@@ -30,7 +30,7 @@ export default function SupervisorMeetingsPage() {
       window.location.href = "/";
       return;
     }
-    fetchData();
+    void fetchData();
   }, []);
 
   const fetchData = async () => {
@@ -69,7 +69,7 @@ export default function SupervisorMeetingsPage() {
         "success",
       );
       closeEvaluation();
-      fetchData();
+      void fetchData();
     } catch (err) {
       toastError(err);
     }
