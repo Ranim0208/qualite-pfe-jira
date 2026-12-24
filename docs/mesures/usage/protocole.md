@@ -12,7 +12,7 @@ Ce protocole mesure la qualité à l'utilisation (ISO/IEC 25019) sur l'environne
 ## Participants
 
 - Au moins 5 personnes extérieures à l'équipe, sans nom dans les résultats (P1 à P5).
-- P0 est un essai pilote automatisé (navigateur piloté par un script, base compatible MongoDB), fait le 24/12/2026. Il vérifie que les 7 scénarios sont faisables. Il ne donne aucune durée humaine et **n'entre pas dans les résultats**.
+- P0 est un essai pilote. Les 7 scénarios ont d'abord été déroulés par un script, puis chronométrés par un membre de l'équipe sur le staging, le 24/12/2026. Il vérifie le protocole et **n'entre pas dans les résultats**.
 
 ## Conditions identiques pour tous
 

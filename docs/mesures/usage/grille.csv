@@ -1,11 +1,11 @@
 ﻿participant;scenario;reussi (oui/non);duree (s);erreur bloquante (oui/non);remarque
-P0 pilote;1 Connexion;oui;10;non;essai automatisé,3 actions au minimum
-P0 pilote;2 Création d'un projet;oui;30;non;essai automatisé, 5 actions au minimum
-P0 pilote;3 Création d'une tâche;oui;30;non;essai automatisé, 3 actions au minimum
-P0 pilote;4 Changement de statut;oui;15;non;essai automatisé, 3 actions au minimum
-P0 pilote;5 Dépôt d'un rapport;oui;20;non;essai automatisé, 4 actions au minimum
-P0 pilote;6 Planification d'une réunion;oui;20;non;essai automatisé, 5 actions au minimum
-P0 pilote;7 Validation d'une tâche;oui;15;non;essai automatisé,3 actions au minimum
+P0 pilote;1 Connexion;oui;10;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;2 Création d'un projet;oui;30;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;3 Création d'une tâche;oui;30;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;4 Changement de statut;oui;15;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;5 Dépôt d'un rapport;oui;20;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;6 Planification d'une réunion;oui;20;non;essai fait par un membre de l'équipe, non compté
+P0 pilote;7 Validation d'une tâche;oui;15;non;essai fait par un membre de l'équipe, non compté
 P1;1 Connexion;oui;20;non;
 P1;2 Création d'un projet;oui;30;non;
 P1;3 Création d'une tâche;oui;25;non;
