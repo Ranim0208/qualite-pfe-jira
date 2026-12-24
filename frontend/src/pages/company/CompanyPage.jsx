@@ -61,7 +61,7 @@ export default function CompanyPage() {
         setLoading(false)
       }
     }
-    fetchProjects()
+    void fetchProjects()
   }, [])
 
   // ── 2. Charger les données du projet sélectionné ──
@@ -90,7 +90,7 @@ export default function CompanyPage() {
   }, [selectedId, projects])
 
   useEffect(() => {
-    loadProjectData()
+    void loadProjectData()
   }, [loadProjectData])
 
   const loadReports = async (projectId) => {
