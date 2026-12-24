@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config.js";
 import { useEffect, useState, useCallback } from "react"
 import { Eye, FileText, BookOpen, ChevronDown, ChevronRight } from "lucide-react"
 import Navbar from "../../components/Navbar"
@@ -8,7 +9,7 @@ import { listProjectReports } from "../../services/reportService"
 import "../../styles/student.css"
 import "../../styles/supervisor.css"
 
-const API = "http://localhost:5000/api"
+const API = `${API_BASE_URL}/api`
 
 export default function SupervisorPage() {
   const [projects,        setProjects]        = useState([])

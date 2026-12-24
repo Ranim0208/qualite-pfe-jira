@@ -48,3 +48,13 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Vérifications** : mesures SonarQube, `npm run build`, test V3 en échec avant correction puis réussi, suite complète (70 réussis, 1 todo).
 - **Erreur de l'IA relevée** : elle annonçait 7 fichiers à corriger ; `git diff --stat` en montre 6.
 - **Limite** : `listMeetings` n'est pas encore corrigé.
+
+## CI, Quality Gate, Sigma, corrections et rapport (périmètre B et CI)
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : aide à l'écriture du pipeline GitHub Actions et du Quality Gate, du script `sigma/sigma.py`, des corrections de sécurité et des tests du périmètre B, aide à la rédaction et à la relecture du rapport.
+- **Gardé** : le code qui passe les tests, le build et l'analyse SonarQube de la CI.
+- **Modifié** : le pipeline, complété après lecture des premières exécutions (export des anomalies, couverture limitée au backend, détail du Quality Gate).
+- **Rejeté** : convertir les alertes SonarQube en défauts Sigma, car le nombre d'opportunités n'est pas défini.
+- **Limite constatée** : l'IA peut affirmer quelque chose de faux avec assurance. Elle indiquait que l'adresse de l'API n'était plus écrite en dur, alors que 7 fichiers la gardaient. Corrigé après une recherche dans tout le code (PR #59).
+- **Ce que nous avons appris** : demander la preuve de chaque affirmation (commit, fichier, commande) et tester le code avant de le garder.
