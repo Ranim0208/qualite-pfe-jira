@@ -204,13 +204,34 @@ jobs:
           docker run --rm -v "$GITHUB_WORKSPACE:/repo" zricethezav/gitleaks:v8.28.0 \
             detect --source /repo --redact -v
 
+  images:
+    name: Images Docker (build et demarrage)
+    runs-on: ubuntu-24.04
+    needs: [frontend, backend-tests]
+    timeout-minutes: 20
+    env:
+      JWT_SECRET: secret-de-test-ci-uniquement
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire les images
+        run: docker compose build
+      - name: Demarrer l'application complete
+        run: docker compose up -d --wait --wait-timeout 180
+      - name: Verifier que l'API et le frontend repondent
+        run: |
+          curl -sf http://localhost:5000/health
+          curl -sf http://localhost:5173/ > /dev/null
+      - name: Journaux en cas d'echec
+        if: failure()
+        run: docker compose logs --no-color
+
   ci-ok:
     name: CI OK
     runs-on: ubuntu-24.04
-    needs: [frontend, backend-tests, sonarqube, gitleaks]
+    needs: [frontend, backend-tests, sonarqube, gitleaks, images]
     if: always()
     steps:
       - name: Vérifier que tous les jobs ont réussi
         run: |
-          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }}"
-          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ] && [ "${{ needs.gitleaks.result }}" = "success" ]
+          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }} images=${{ needs.images.result }}"
+          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ] && [ "${{ needs.gitleaks.result }}" = "success" ] && [ "${{ needs.images.result }}" = "success" ]
