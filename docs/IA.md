@@ -26,6 +26,7 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - Les corrections sont relues, testées (tests automatiques et build), puis intégrées par pull request.
 - Une proposition de l'IA peut être fausse ou incomplète. Quand un résultat nous surprend, nous cherchons d'abord pourquoi avant de le publier : un écart de bugs entre deux scans, par exemple, s'expliquait par des conditions de scan différentes et non par le code. De même, le score Lighthouse de performance de A variait de 76 à 94 pour le même code (charge de la machine) : nous avons fait plusieurs mesures et retenu la médiane.
 - Aucun mot de passe ni jeton n'est partagé avec l'outil, ni versionné dans Git.
+
 ## Analyse des défauts : Pareto, points chauds, DORA, Ishikawa A
 
 - **Outil** : Claude (Anthropic).
@@ -39,6 +40,14 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Choix gardés par l'équipe** : l'échelle de gravité (Info 1 à Critique 4), le seuil de complexité 30 du contrat, la médiane des commits comme seuil de fréquence, la fenêtre de 48 h pour les correctifs. Ce sont des choix discutables, signalés dans la section « Limites » de chaque document.
 - **Ce que nous avons appris** : un indicateur qui semble excellent (délai médian de quelques minutes) peut cacher l'inverse (aucune relecture). Il faut toujours vérifier ce qu'un chiffre mesure vraiment avant de le présenter.
 
+## Périmètre D (Réunions, Validations) : Maycem
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : guidage pas à pas des commandes Git, Docker et SonarQube ; adaptation du script de mesure (`mesurer-D.ps1`) ; correction des 14 bugs S9383 ; lignes du plan d'action ; repérage du défaut d'accès aux réunions (V3), test et correction ; job gitleaks et règle d'exception ; textes des PR.
+- **Ce que j'ai fait** : exécuté les commandes, appliqué les modifications, vérifié les résultats et envoyé les PR.
+- **Vérifications** : mesures SonarQube, `npm run build`, test V3 en échec avant correction puis réussi, suite complète (70 réussis, 1 todo).
+- **Erreur de l'IA relevée** : elle annonçait 7 fichiers à corriger ; `git diff --stat` en montre 6.
+- **Limite** : `listMeetings` n'est pas encore corrigé.
 
 ## CI, Quality Gate, Sigma, corrections et rapport (périmètre B et CI)
 
