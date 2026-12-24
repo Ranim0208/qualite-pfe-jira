@@ -3,6 +3,7 @@ name: qualite-pfe
 services:
   mongo:
     image: mongo:7.0
+    restart: ${RESTART_POLICY:-no}
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -14,13 +15,14 @@ services:
 
   backend:
     build: ./backend
+    restart: ${RESTART_POLICY:-no}
     environment:
-      MONGO_URI: mongodb://mongo:27017/pfe
+      MONGO_URI: mongodb://mongo:27017/${MONGO_DB:-pfe}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET doit etre defini dans .env}
       PORT: 5000
-      CORS_ORIGIN: http://localhost:5173
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
     ports:
-      - "5000:5000"
+      - "${BACKEND_PORT:-5000}:5000"
     volumes:
       - uploads:/app/uploads
     depends_on:
@@ -29,12 +31,13 @@ services:
     networks: [interne]
 
   frontend:
+    restart: ${RESTART_POLICY:-no}
     build:
       context: ./frontend
       args:
-        VITE_API_URL: http://localhost:5000
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
     ports:
-      - "5173:8080"
+      - "${FRONTEND_PORT:-5173}:8080"
     depends_on:
       backend:
         condition: service_healthy
