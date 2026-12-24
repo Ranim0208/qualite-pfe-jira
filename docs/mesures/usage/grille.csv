@@ -1,18 +1,18 @@
 ﻿participant;scenario;reussi (oui/non);duree (s);erreur bloquante (oui/non);remarque
-P0 pilote;1 Connexion;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
-P0 pilote;2 Création d'un projet;oui;;non;essai automatisé, durée non mesurée, 5 actions au minimum
-P0 pilote;3 Création d'une tâche;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
-P0 pilote;4 Changement de statut;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
-P0 pilote;5 Dépôt d'un rapport;oui;;non;essai automatisé, durée non mesurée, 4 actions au minimum
-P0 pilote;6 Planification d'une réunion;oui;;non;essai automatisé, durée non mesurée, 5 actions au minimum
-P0 pilote;7 Validation d'une tâche;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
-P1;1 Connexion;;;;
-P1;2 Création d'un projet;;;;
-P1;3 Création d'une tâche;;;;
-P1;4 Changement de statut;;;;
-P1;5 Dépôt d'un rapport;;;;
-P1;6 Planification d'une réunion;;;;
-P1;7 Validation d'une tâche;;;;
+P0 pilote;1 Connexion;oui;10;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;2 Création d'un projet;oui;30;non;essai automatisé, durée non mesurée, 5 actions au minimum
+P0 pilote;3 Création d'une tâche;oui;30;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;4 Changement de statut;oui;15;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;5 Dépôt d'un rapport;oui;20;non;essai automatisé, durée non mesurée, 4 actions au minimum
+P0 pilote;6 Planification d'une réunion;oui;20;non;essai automatisé, durée non mesurée, 5 actions au minimum
+P0 pilote;7 Validation d'une tâche;oui;15;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P1;1 Connexion;oui;20;non;
+P1;2 Création d'un projet;oui;30;non;
+P1;3 Création d'une tâche;oui;25;non;
+P1;4 Changement de statut;oui;15;non;
+P1;5 Dépôt d'un rapport;oui;25;non;
+P1;6 Planification d'une réunion;oui;40;non;
+P1;7 Validation d'une tâche;oui;40;non;
 P2;1 Connexion;;;;
 P2;2 Création d'un projet;;;;
 P2;3 Création d'une tâche;;;;
