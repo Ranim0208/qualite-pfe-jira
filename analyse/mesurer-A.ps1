@@ -4,7 +4,7 @@ Mesures du perimetre A, rejouables a l'identique (avant et apres correction).
 Usage, depuis la racine du depot :
   $env:SONAR_READ  = "<jeton utilisateur SonarQube>"
   $env:SONAR_TOKEN = "<jeton d'analyse SonarQube>"      (seulement avec -Scan)
-  powershell -ExecutionPolicy Bypass -File .\analyse\mesurer-B.ps1 -Dossier docs\mesures\v1 -Version v1 -Scan
+  powershell -ExecutionPolicy Bypass -File .\analyse\mesurer-A.ps1 -Dossier docs\mesures\v1-A -Version v1 -Scan
 
 Pre-requis : Docker (SonarQube demarre), Node et npm, backend lance sur http://localhost:5000
 (pour le scan des routes), gitleaks (facultatif). Chaque etape est independante : un echec n'arrete pas les autres.
