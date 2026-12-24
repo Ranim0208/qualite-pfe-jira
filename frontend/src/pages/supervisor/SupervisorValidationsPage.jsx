@@ -38,7 +38,7 @@ export default function SupervisorValidationsPage() {
   }, []);
 
   useEffect(() => {
-    fetchProjects();
+    void fetchProjects();
   }, [fetchProjects]);
 
   const fetchTasksForValidation = useCallback(async () => {
@@ -73,7 +73,7 @@ export default function SupervisorValidationsPage() {
   }, [selectedProject]);
 
   useEffect(() => {
-    fetchTasksForValidation();
+    void fetchTasksForValidation();
   }, [fetchTasksForValidation]);
 
   const handleEvaluateSubmit = async (activeTask, data) => {
@@ -83,7 +83,7 @@ export default function SupervisorValidationsPage() {
         `Task manually successfully ${data.status.toLowerCase()} ✓`,
         "success",
       );
-      fetchTasksForValidation();
+      void fetchTasksForValidation();
     } catch (err) {
       addToast(
         err?.response?.data?.error || "Failed to evaluate task",

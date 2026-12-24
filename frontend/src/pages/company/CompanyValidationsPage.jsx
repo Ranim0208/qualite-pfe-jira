@@ -38,7 +38,7 @@ export default function CompanyValidationsPage() {
   }, []);
 
   useEffect(() => {
-    fetchProjects();
+    void fetchProjects();
   }, [fetchProjects]);
 
   const fetchTasksForValidation = useCallback(async () => {
@@ -73,7 +73,7 @@ export default function CompanyValidationsPage() {
   }, [selectedProject]);
 
   useEffect(() => {
-    fetchTasksForValidation();
+    void fetchTasksForValidation();
   }, [fetchTasksForValidation]);
 
   const handleEvaluateSubmit = async (activeTask, data) => {
@@ -83,7 +83,7 @@ export default function CompanyValidationsPage() {
         `Task manually successfully ${data.status.toLowerCase()} ✓`,
         "success",
       );
-      fetchTasksForValidation();
+      void fetchTasksForValidation();
     } catch (err) {
       addToast(
         err?.response?.data?.error || "Failed to evaluate task",

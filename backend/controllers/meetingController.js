@@ -34,7 +34,7 @@ export const createMeeting = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'étudiant propriétaire peut planifier une réunion",
-        403
+        403,
       );
     }
 
@@ -54,9 +54,9 @@ export const createMeeting = async (req, res, next) => {
       throw new AppError(
         "CONFLICT",
         `Une réunion existe déjà pour ce projet à la date ${new Date(
-          date
+          date,
         ).toLocaleDateString("fr-FR")}`,
-        409
+        409,
       );
     }
 
@@ -69,7 +69,7 @@ export const createMeeting = async (req, res, next) => {
       throw new AppError(
         "CONFLICT",
         `Une réunion avec l'agenda "${agenda}" existe déjà dans ce projet`,
-        409
+        409,
       );
     }
 
@@ -79,7 +79,7 @@ export const createMeeting = async (req, res, next) => {
         throw new AppError(
           "NOT_FOUND",
           "User Story référencée introuvable",
-          404
+          404,
         );
     }
     if (referencedTask) {
@@ -93,7 +93,7 @@ export const createMeeting = async (req, res, next) => {
         throw new AppError(
           "NOT_FOUND",
           "Version de rapport référencée introuvable",
-          404
+          404,
         );
     }
 
@@ -144,7 +144,7 @@ export const completeMeeting = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'étudiant propriétaire peut compléter la réunion",
-        403
+        403,
       );
     }
 
@@ -184,7 +184,7 @@ export const validateMeetingContent = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'encadrant universitaire peut valider le contenu",
-        403
+        403,
       );
     }
 
@@ -192,7 +192,7 @@ export const validateMeetingContent = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         "La réunion doit être complétée avant validation",
-        400
+        400,
       );
     }
 
@@ -246,6 +246,21 @@ export const getMeeting = async (req, res, next) => {
       .populate("referencedTask", "title")
       .populate("referencedReportVersion", "title");
     if (!meeting) throw new AppError("NOT_FOUND", "Réunion introuvable", 404);
+
+    // Seuls les membres du projet et l'admin peuvent lire la réunion
+    const project = await Project.findById(meeting.project);
+    const membres = {
+      student: project?.student,
+      supervisor: project?.supervisor,
+      company: project?.company,
+    };
+    const autorise =
+      req.auth.role === "admin" ||
+      String(membres[req.auth.role]) === req.auth.userId;
+    if (!autorise) {
+      throw new AppError("FORBIDDEN", "Accès refusé à cette réunion", 403);
+    }
+
     res.json(meeting);
   } catch (err) {
     next(err);
@@ -267,7 +282,7 @@ export const deleteMeeting = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul le propriétaire peut supprimer la réunion",
-        403
+        403,
       );
     }
 
@@ -302,7 +317,7 @@ export const updateMeeting = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'étudiant propriétaire peut modifier la réunion",
-        403
+        403,
       );
     }
 
@@ -310,7 +325,7 @@ export const updateMeeting = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         "Impossible de modifier la date d'une réunion déjà complétée",
-        400
+        400,
       );
     }
 
@@ -332,9 +347,9 @@ export const updateMeeting = async (req, res, next) => {
         throw new AppError(
           "CONFLICT",
           `Une autre réunion existe déjà pour ce projet à la date ${newDate.toLocaleDateString(
-            "fr-FR"
+            "fr-FR",
           )}`,
-          409
+          409,
         );
       }
     }
@@ -350,7 +365,7 @@ export const updateMeeting = async (req, res, next) => {
         throw new AppError(
           "CONFLICT",
           `Une autre réunion avec l'agenda "${updates.agenda}" existe déjà dans ce projet`,
-          409
+          409,
         );
       }
     }
@@ -403,7 +418,7 @@ export const updateMeetingStatus = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         "Corps de la requête invalide ou manquant",
-        400
+        400,
       );
     }
 
@@ -413,7 +428,7 @@ export const updateMeetingStatus = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         "Le champ 'status' est requis. Valeurs autorisées: PLANNED, COMPLETED",
-        400
+        400,
       );
     }
 
@@ -424,7 +439,7 @@ export const updateMeetingStatus = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'encadrant universitaire peut modifier le statut",
-        403
+        403,
       );
     }
 
@@ -432,7 +447,7 @@ export const updateMeetingStatus = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         `Statut invalide: "${status}". Valeurs autorisées: PLANNED, COMPLETED`,
-        400
+        400,
       );
     }
 
@@ -504,7 +519,7 @@ export const deleteMeetingByStudent = async (req, res, next) => {
       throw new AppError(
         "FORBIDDEN",
         "Seul l'étudiant propriétaire peut supprimer la réunion",
-        403
+        403,
       );
     }
 
@@ -515,7 +530,7 @@ export const deleteMeetingByStudent = async (req, res, next) => {
       throw new AppError(
         "BAD_REQUEST",
         "Impossible de supprimer une réunion déjà validée",
-        400
+        400,
       );
     }
 

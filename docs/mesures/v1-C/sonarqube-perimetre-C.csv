@@ -1,0 +1,10 @@
+﻿"fichier","ncloc","complexity","code_smells","bugs","vulnerabilities"
+"backend/models/task.js","58","0",,,
+"backend/controllers/task.js","190","30",,,
+"backend/routes/task.js","41","0",,,
+"frontend/src/components/tasks/TaskEvaluateModal.jsx","109","20","5",,
+"frontend/src/components/tasks/Taskmodals.jsx","293","51","13",,
+"frontend/src/styles/tasks.css","1163",,,,
+"frontend/src/services/taskService.js","17","6",,,
+"frontend/src/pages/student/TasksPage.jsx","775","147","13",,
+"frontend/src/components/tasks/TaskValidationHistoryModal.jsx","145","24","2",,
