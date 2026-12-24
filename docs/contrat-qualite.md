@@ -4,31 +4,30 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 
 ## Indicateurs, objectifs et mesures
 
-| Domaine      | Indicateur                      | Objectif                                      | Avant (v0)                          | Après (v1)                 |
-| ------------ | ------------------------------- | --------------------------------------------- | ----------------------------------- | -------------------------- |
-| Sécurité     | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                          |
-| Sécurité     | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                  |
-| Fiabilité    | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 12 sur 12                  |
-| Fiabilité    | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 82 réussis sur 83 (1 todo) |
-| Ergonomie    | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                 |
-| Efficience   | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                |
-| Satisfaction | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | Non mesurée                |
+| Domaine                | Indicateur                      | Objectif                                      | Avant (v0)                          | Après (v1)                 |
+| ---------------------- | ------------------------------- | --------------------------------------------- | ----------------------------------- | -------------------------- |
+| Sécurité               | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                          |
+| Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                  |
+| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 82 réussis sur 83 (1 todo) |
+| Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                 |
+| Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                |
+| Satisfaction           | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | Non mesurée                |
 
 ## Indicateurs de code mesurés par outil
 
 Ces indicateurs complètent le tableau ci-dessus. Règle de verdict : un écart par rapport à l'objectif est un défaut ; une valeur déjà conforme est un constat, pas un défaut.
 
-| Domaine        | Indicateur                                        | Outil       | Objectif                                         | Avant (v0) A / B                | Après (v1) A / B                                      |
-| -------------- | ------------------------------------------------- | ----------- | ------------------------------------------------ | ------------------------------- | ----------------------------------------------------- |
-| Fiabilité      | Bugs ouverts                                      | SonarQube   | 0                                                | 10 / 7                          | 0 / 0                                                 |
-| Sécurité       | Vulnérabilités ouvertes                           | SonarQube   | 0                                                | 0 / 1 (CORS, S5122)             | 0 / 0                                                 |
-| Sécurité       | Injection HTML dans les rapports                  | Test manuel | Aucune                                           | B : exécutée                    | B : bloquée (captures avant/après)                    |
-| Sécurité       | Secrets réels dans le code                        | gitleaks    | 0                                                | À relire                        | 0 détecté (faux positifs exclus par `.gitleaks.toml`) |
-| Sécurité       | Failles des dépendances critiques                 | npm audit   | 0                                                | Backend 3, frontend 1           | Constat daté, voir règle 4                            |
-| Ergonomie      | Accessibilité (Lighthouse)                        | Lighthouse  | Au moins 90                                      | A : 95 / B : 78 et 77           | A : 95 / B : 100 et 100                               |
-| Maintenabilité | Complexité par fichier                            | SonarQube   | Au plus 30 (proposition, à valider en équipe)    | A : 92, 85, 47 / B : 55, 39, 35 | Non traité                                            |
-| Maintenabilité | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | B : 16,85 %                                           |
-| Performance    | Score de performance, médiane de plusieurs essais | Lighthouse  | Pas de cible                                     | A : 86                          | A : 90, bruit de mesure (essais de 76 à 94)           |
+| Domaine                | Indicateur                                        | Outil       | Objectif                                         | Avant (v0) A / B                | Après (v1) A / B                                      |
+| ---------------------- | ------------------------------------------------- | ----------- | ------------------------------------------------ | ------------------------------- | ----------------------------------------------------- |
+| Fiabilité              | Bugs ouverts                                      | SonarQube   | 0                                                | 10 / 7                          | 0 / 0                                                 |
+| Sécurité               | Vulnérabilités ouvertes                           | SonarQube   | 0                                                | 0 / 1 (CORS, S5122)             | 0 / 0                                                 |
+| Sécurité               | Injection HTML dans les rapports                  | Test manuel | Aucune                                           | B : exécutée                    | B : bloquée (captures avant/après)                    |
+| Sécurité               | Secrets réels dans le code                        | gitleaks    | 0                                                | À relire                        | 0 détecté (faux positifs exclus par `.gitleaks.toml`) |
+| Sécurité               | Failles des dépendances critiques                 | npm audit   | 0                                                | Backend 3, frontend 1           | Constat daté, voir règle 4                            |
+| Capacité d'interaction | Accessibilité (Lighthouse)                        | Lighthouse  | Au moins 90                                      | A : 95 / B : 78 et 77           | A : 95 / B : 100 et 100                               |
+| Maintenabilité         | Complexité par fichier                            | SonarQube   | Au plus 30 (proposition, à valider en équipe)    | A : 92, 85, 47 / B : 55, 39, 35 | Non traité                                            |
+| Maintenabilité         | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | B : 16,85 %                                           |
+| Performance            | Score de performance, médiane de plusieurs essais | Lighthouse  | Pas de cible                                     | A : 86                          | A : 90, bruit de mesure (essais de 76 à 94)           |
 
 ## Périmètre D (Réunions, Validations)
 
@@ -47,7 +46,7 @@ Mesure « après » : commit `1228540` (`docs/mesures/v1/perimetre-D/`).
 - **0 secret** : un secret publié dans Git reste dans l'historique ; contrôle par gitleaks en CI.
 - **Couverture 50 % et complexité 30** : propositions de l'équipe, pas des valeurs imposées par une norme.
 
-Référence : ISO/IEC 25010:2011 (qualité du produit et qualité à l'utilisation).
+Référence : ISO/IEC 25010:2023 pour la qualité du produit. Les termes de qualité à l'utilisation (efficacité, efficience, satisfaction) suivent l'édition 2011.
 
 ## Règles de mesure
 
