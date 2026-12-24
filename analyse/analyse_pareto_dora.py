@@ -1,4 +1,4 @@
-"""Pareto (A et B), points chauds et indicateurs DORA - etat zero.
+"""Pareto (A, B, C et D), points chauds (A et B) et indicateurs DORA - etat zero.
 
 Usage (depuis la racine du depot) :
     python analyse/analyse_pareto_dora.py --backend <clone pfe-backend> --frontend <clone FrontendPFE>
@@ -9,7 +9,8 @@ Les deux clones sont les depots d'origine (avant le tag v0-baseline) :
 
 Entrees lues dans ce depot (mesures de l'etat zero, aucune valeur saisie a la main
 sauf les lignes marquees MANUEL) :
-    docs/mesures/v0-rescan/*.csv          SonarQube (bugs, complexite)
+    docs/mesures/v0-rescan/*.csv          SonarQube (bugs, complexite), perimetres A et B
+    docs/mesures/v0-C/*, docs/mesures/v0/perimetre-D/*   SonarQube et ESLint, perimetres C et D
     docs/mesures/v0/eslint-frontend.json  ESLint
     docs/mesures/v0/lighthouse-*.json     Lighthouse (connexion, user stories)
     docs/mesures/v0-rescan/lighthouse-dashboard.report.json
@@ -69,15 +70,38 @@ def fichiers_perimetres():
     return rows
 
 
+def fichiers_perimetres_cd(deja):
+    """Perimetres C (Taches) et D (Reunions et validations). Un fichier present dans les deux
+    (TaskValidationHistoryModal.jsx) est compte une seule fois, dans C."""
+    rows = {}
+    for perim, chemin in (("C", MES / "v0-C/sonarqube-perimetre-C.csv"),
+                          ("D", MES / "v0/perimetre-D/sonarqube-perimetre-D.csv")):
+        for r in lire_csv(chemin):
+            f = r["fichier"]
+            if f in deja or f in rows:
+                continue
+            rows[f] = {"perimetre": perim, "fichier": f, "ncloc": int(r["ncloc"] or 0),
+                       "complexite": int(r.get("complexity") or 0)}
+    return rows
+
+
 # ---------------------------------------------------------------- Pareto
 def pareto(perims):
     causes = []
-    bugs = lire_csv(MES / "v0-rescan/sonarqube-bugs-vulns-A.csv") + \
-        lire_csv(MES / "v0-rescan/sonarqube-bugs-vulns-B.csv")
+    bugs = []
+    for perim, chemin in (("A", "v0-rescan/sonarqube-bugs-vulns-A.csv"),
+                          ("B", "v0-rescan/sonarqube-bugs-vulns-B.csv"),
+                          ("C", "v0-C/sonarqube-bugs-vulns-C.csv"),
+                          ("D", "v0/perimetre-D/sonarqube-bugs-vulns-D.csv")):
+        bugs += lire_csv(MES / chemin)
 
     n = sum(1 for r in bugs if r["regle"].endswith("S9383"))
     causes.append(("Promesses non attendues\n(SonarQube S9383)", n, "Majeur",
                    "Bug SonarQube MAJOR : erreur asynchrone silencieuse"))
+
+    n = sum(1 for r in bugs if r["type"] == "BUG" and not r["regle"].endswith("S9383"))
+    causes.append(("Autres bugs SonarQube\n(CSS dupliqué)", n, "Majeur",
+                   "Propriété CSS déclarée deux fois (css:S4656)"))
 
     n = sum(1 for r in perims.values() if r["complexite"] > SEUIL_COMPLEXITE)
     causes.append((f"Fichiers trop complexes\n(complexité > {SEUIL_COMPLEXITE})", n, "Majeur",
@@ -94,14 +118,16 @@ def pareto(perims):
     causes.append(("Audits d'accessibilité\néchoués (Lighthouse)", a11y, "Majeur",
                    "Bloque une partie des utilisateurs"))
 
-    eslint = json.load(open(MES / "v0/eslint-frontend.json", encoding="utf-8-sig"))
     n_err = n_warn = 0
-    for f in eslint:
-        p = "frontend/src/" + f["filePath"].replace("\\", "/").split("/src/", 1)[-1]
-        if p in perims:
-            for m in f["messages"]:
-                n_err += m["severity"] == 2
-                n_warn += m["severity"] == 1
+    for chemin, perimetres in (("v0/eslint-frontend.json", {"A", "B"}),
+                               ("v0-C/eslint-frontend.json", {"C"}),
+                               ("v0/perimetre-D/eslint-frontend.json", {"D"})):
+        for f in json.load(open(MES / chemin, encoding="utf-8-sig")):
+            p = "frontend/src/" + f["filePath"].replace("\\", "/").split("/src/", 1)[-1]
+            if p in perims and perims[p]["perimetre"] in perimetres:
+                for m in f["messages"]:
+                    n_err += m["severity"] == 2
+                    n_warn += m["severity"] == 1
     causes.append(("Règles ESLint\nnon respectées", n_err + n_warn, None,
                    f"{n_err} erreurs (Mineur) + {n_warn} avertissements (Info)",
                    n_err * GRAVITE["Mineur"] + n_warn * GRAVITE["Info"]))
@@ -157,7 +183,7 @@ def tracer_pareto(rows):
         ax.axhline(80, color=ROUGE, linewidth=1.3, linestyle="--", zorder=1, alpha=1)
         ax.text(len(data) - 0.5, 81.5, "80 %", color=ROUGE, fontsize=9, ha="right")
         ax.set_xticks(list(x))
-        ax.set_xticklabels([f"{r['libelle']}\n{r[cle]}" for r in data], fontsize=8.5)
+        ax.set_xticklabels([f"{r['libelle']}\n{r[cle]}" for r in data], fontsize=7.6)
         ax.set_ylim(0, 112)
         ax.set_yticks(range(0, 101, 20))
         ax.set_yticklabels([f"{v} %" for v in range(0, 101, 20)], color=ENCRE2)
@@ -169,7 +195,7 @@ def tracer_pareto(rows):
         ax.text(0, -0.30, f"Barres : part de chaque cause (valeur sous le libellé, total {total}). "
                 "Ligne : part cumulée. Bleu foncé : causes qui font 80 % du total.",
                 transform=ax.transAxes, fontsize=8.5, color=ENCRE2)
-    fig.suptitle("Pareto des défauts des périmètres A et B (état zéro, tag v0-baseline)",
+    fig.suptitle("Pareto des défauts des périmètres A, B, C et D (état zéro, tag v0-baseline)",
                  x=0.06, ha="left", fontsize=15, fontweight="bold", color=ENCRE)
     fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=3)
     fig.savefig(ROOT / "docs/pareto.png", dpi=150)
@@ -338,13 +364,14 @@ def main():
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
-    perims = fichiers_perimetres()
+    perims_ab = fichiers_perimetres()
+    perims = {**perims_ab, **fichiers_perimetres_cd(perims_ab)}
     p = pareto(perims)
     tracer_pareto(p)
     ecrire_csv(OUT / "pareto.csv", sorted(p, key=lambda r: -r["frequence"]),
                ["cause", "frequence", "gravite", "score_pondere", "detail"])
 
-    pc, med = points_chauds(perims, a.backend, a.frontend)
+    pc, med = points_chauds(perims_ab, a.backend, a.frontend)
     tracer_points_chauds(pc, med)
     ecrire_csv(OUT / "points-chauds.csv", pc,
                ["perimetre", "fichier", "ncloc", "complexite", "commits", "quadrant"])
