@@ -225,13 +225,36 @@ jobs:
         if: failure()
         run: docker compose logs --no-color
 
+  audit:
+    name: Dependances (npm audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Audit backend (high et critical, hors exceptions documentees)
+        # Exceptions : voir docs/securite-exceptions.md
+        run: |
+          npm audit --prefix backend --omit=dev --json > audit.json || true
+          jq -e '.metadata.vulnerabilities' audit.json
+          jq -r '.vulnerabilities[].via[] | objects | select(.severity=="high" or .severity=="critical") | .url' audit.json | sort -u > avis.txt
+          if grep -vE 'GHSA-qmhq-mh7j-xr7c|GHSA-77w5-j825-v4qm' avis.txt; then
+            echo "Nouvelle faille high ou critical : voir les liens ci-dessus"
+            exit 1
+          fi
+      - name: Audit frontend (high et critical)
+        if: always()
+        run: npm audit --prefix frontend --omit=dev --audit-level=high
+
   ci-ok:
     name: CI OK
     runs-on: ubuntu-24.04
-    needs: [frontend, backend-tests, sonarqube, gitleaks, images]
+    needs: [frontend, backend-tests, sonarqube, gitleaks, images, audit]
     if: always()
     steps:
       - name: Vérifier que tous les jobs ont réussi
         run: |
-          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }} images=${{ needs.images.result }}"
-          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ] && [ "${{ needs.gitleaks.result }}" = "success" ] && [ "${{ needs.images.result }}" = "success" ]
+          echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }} images=${{ needs.images.result }} audit=${{ needs.audit.result }}"
+          [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ] && [ "${{ needs.gitleaks.result }}" = "success" ] && [ "${{ needs.images.result }}" = "success" ] && [ "${{ needs.audit.result }}" = "success" ]
