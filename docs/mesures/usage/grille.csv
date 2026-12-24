@@ -1,0 +1,43 @@
+﻿participant;scenario;reussi (oui/non);duree (s);erreur bloquante (oui/non);remarque
+P0 pilote;1 Connexion;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;2 Création d'un projet;oui;;non;essai automatisé, durée non mesurée, 5 actions au minimum
+P0 pilote;3 Création d'une tâche;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;4 Changement de statut;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P0 pilote;5 Dépôt d'un rapport;oui;;non;essai automatisé, durée non mesurée, 4 actions au minimum
+P0 pilote;6 Planification d'une réunion;oui;;non;essai automatisé, durée non mesurée, 5 actions au minimum
+P0 pilote;7 Validation d'une tâche;oui;;non;essai automatisé, durée non mesurée, 3 actions au minimum
+P1;1 Connexion;;;;
+P1;2 Création d'un projet;;;;
+P1;3 Création d'une tâche;;;;
+P1;4 Changement de statut;;;;
+P1;5 Dépôt d'un rapport;;;;
+P1;6 Planification d'une réunion;;;;
+P1;7 Validation d'une tâche;;;;
+P2;1 Connexion;;;;
+P2;2 Création d'un projet;;;;
+P2;3 Création d'une tâche;;;;
+P2;4 Changement de statut;;;;
+P2;5 Dépôt d'un rapport;;;;
+P2;6 Planification d'une réunion;;;;
+P2;7 Validation d'une tâche;;;;
+P3;1 Connexion;;;;
+P3;2 Création d'un projet;;;;
+P3;3 Création d'une tâche;;;;
+P3;4 Changement de statut;;;;
+P3;5 Dépôt d'un rapport;;;;
+P3;6 Planification d'une réunion;;;;
+P3;7 Validation d'une tâche;;;;
+P4;1 Connexion;;;;
+P4;2 Création d'un projet;;;;
+P4;3 Création d'une tâche;;;;
+P4;4 Changement de statut;;;;
+P4;5 Dépôt d'un rapport;;;;
+P4;6 Planification d'une réunion;;;;
+P4;7 Validation d'une tâche;;;;
+P5;1 Connexion;;;;
+P5;2 Création d'un projet;;;;
+P5;3 Création d'une tâche;;;;
+P5;4 Changement de statut;;;;
+P5;5 Dépôt d'un rapport;;;;
+P5;6 Planification d'une réunion;;;;
+P5;7 Validation d'une tâche;;;;
