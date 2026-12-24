@@ -26,10 +26,15 @@ Pour le staging, remplacer `infra/dev.env` par `infra/staging.env`.
 Ajouter `-v` efface aussi la base et les fichiers déposés.
 
 ## Limites
-
-- Les deux environnements utilisent les mêmes ports : n'en lancer qu'un à la fois. Une partie du frontend appelle `http://localhost:5000` en dur.
+- Les deux environnements utilisent les mêmes ports : n'en lancer qu'un à la fois.
 - Ces environnements sont locaux ; aucun serveur distant n'est décrit.
 
 ## Test par un tiers
 
-À remplir par la personne qui reconstruit : date, machine, durée, problèmes rencontrés.
+- Date : 24/12/2026
+- Personne : Ranim Ben Cheikh (n'a pas écrit cette configuration)
+- Machine : Windows, Docker Desktop
+- Méthode : clone neuf de la branche `feature/ic1-infra`, puis lancement du staging
+- Durée : 0,6 min, avec les images de base et les couches déjà en cache (plus long sur un poste vierge)
+- Résultat : 3 services `healthy`, volumes du staging séparés de ceux du dev, un compte du dev n'existe pas dans le staging, inscription et connexion réussies
+- Problèmes rencontrés : aucun
