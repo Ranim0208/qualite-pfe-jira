@@ -90,7 +90,7 @@ export default function CompanyPage() {
   }, [selectedId, projects])
 
   useEffect(() => {
-    loadProjectData()
+    void loadProjectData()
   }, [loadProjectData])
 
   const loadReports = async (projectId) => {

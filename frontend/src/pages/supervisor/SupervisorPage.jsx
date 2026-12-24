@@ -61,7 +61,7 @@ export default function SupervisorPage() {
         setLoading(false)
       }
     }
-    fetchProjects()
+    void fetchProjects()
   }, [])
 
   // ── 2. Charger les données du projet sélectionné ──
