@@ -1,0 +1,51 @@
+{
+  "depot": "qualite-pfe-jira",
+  "debut": "2026-12-05",
+  "fin": "2026-12-25",
+  "jours": 19,
+  "commits": 110,
+  "pr_fusionnees": 90,
+  "tags": 1,
+  "pipeline_ci": true,
+  "dockerfile": false,
+  "delai_median_h": 0.4,
+  "attente_fusion_median_min": 18.4,
+  "pr_fusionnees_par_leur_auteur": 55,
+  "livraisons_problematiques": 8,
+  "taux_echec_pct": 8.9,
+  "delai_max_h": 43.0,
+  "retablissement_median_h": 7.8,
+  "echecs": [
+    "Merge pull request #9 from Ranim0208/fix/route-users-auth (2026-12-06 12:44) -> e1f1c03 \"fix: URL de l'API configurable via VITE_API_URL dans les services du perimetre B\" (2026-12-06 13:01)",
+    "Merge pull request #11 from Ranim0208/fix/accessibilite-b (2026-12-06 12:52) -> a143d5b \"fix: marquer les appels navigate() comme volontairement non attendus (S9383)\" (2026-12-06 14:09)",
+    "Merge pull request #50 from Ranim0208/docs/sigma (2026-12-22 12:46) -> 29efa93 \"fix: lire les routes depuis les fichiers et comparer avec McNemar dans le script Sigma\" (2026-12-22 22:57)",
+    "Merge pull request #54 from Ranim0208/test/perimetre-c-t1 (2026-12-22 13:17) -> 372fd84 \"fix(tasks): echapper le titre dans la recherche de doublon (B4)\" (2026-12-22 20:50)",
+    "Merge pull request #60 from Ranim0208/fix/tasks-regex-b4 (2026-12-22 21:42) -> 7712add \"fix(tasks): deleteTask verifie la user story et passe par le gestionnaire d'erreurs (B2, B3)\" (2026-12-23 15:41)",
+    "Merge pull request #59 from Ranim0208/fix/adresse-api-unique (2026-12-24 11:44) -> 039d113 \"fix(pages): gerer les appels asynchrones des pages communes (S9383)\" (2026-12-24 12:18)",
+    "Merge pull request #85 from Ranim0208/feature/s2-npm-audit (2026-12-24 13:54) -> dae74db \"fix(docker): reduit les failles Trivy des images backend et frontend\" (2026-12-24 22:02)",
+    "Merge pull request #91 from Ranim0208/feature/s3-trivy (2026-12-24 18:33) -> 7ccf5d6 \"fix(cd): corriger le lancement de deploy.sh et le test de fumee\" (2026-12-25 09:54)"
+  ],
+  "taux_echec_ic95_pct": [
+    5,
+    17
+  ],
+  "sensibilite_fenetre": {
+    "24h": "8/90",
+    "48h": "8/90",
+    "72h": "8/90"
+  },
+  "deploiement": {
+    "job_publish_ajoute": {
+      "commit": "05b7be2",
+      "date": "2026-12-24T19:32:46+01:00"
+    },
+    "publications": 10,
+    "deploiements_staging_auto": 1,
+    "publications_develop": 9,
+    "publications_main": 1
+  },
+  "premiere_ci": {
+    "commit": "cbcea57",
+    "date": "2026-12-21T19:18:24+01:00"
+  }
+}

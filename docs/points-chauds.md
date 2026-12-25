@@ -1,4 +1,4 @@
-# Points chauds de dette technique : périmètres A et B (phase Analyze)
+# Points chauds de dette technique : périmètres A à D (phase Analyze)
 
 > Responsable : Ryned. Image : `docs/points-chauds.png`. Données : `docs/mesures/analyse/points-chauds.csv`.
 
@@ -54,3 +54,29 @@ Le classement suit la priorité « point chaud d'abord », puis le produit compl
 - **Renommages** : le 26/03/2026 (commit `534dcf5`, « Improve modularity »), l'ancienne page `src/pages/student/MyProjectPage.jsx` (726 lignes, **9 commits**) a été découpée en `myproject/MyProjectPage.jsx`, `hooks/useMyProject.js` et 3 onglets. `git log --follow` ne rattache pas tout cet historique au hook, qui est donc **sous-estimé** (3 commits) : en réalité, c'est le code le plus retouché du périmètre A.
 - **Commits ≠ effort** : un commit peut changer une ligne ou cent. Le nombre de commits reste l'indicateur demandé par l'énoncé et le plus simple à rejouer.
 - **Seuil de fréquence** : la médiane (2 commits) est basse, parce que le frontend a été écrit en 10 jours. Avec un seuil plus strict (5 commits), il ne resterait que `Navbar.jsx`, `dashboard.js`, `project.js` et `reports.js`.
+
+## Périmètres C et D (A4)
+
+> Responsable : Mehdi. Données : `docs/mesures/analyse/points-chauds-cd.csv`.
+> Mêmes critères que pour A et B : complexité > 30 et plus de 2 commits (la médiane, pour C comme pour D).
+
+![Points chauds C et D](points-chauds-cd.png)
+
+```bash
+python analyse/points_chauds_cd.py --backend ../pfe-backend --frontend ../FrontendPFE
+```
+
+| Fichier | Périmètre | Complexité (v0) | Commits | Décision proposée |
+|---|---|---|---|---|
+| `frontend/src/pages/student/TasksPage.jsx` | C | **147** | 7 | Point chaud : à découper en priorité (8 bugs en v0) |
+| `backend/controllers/validationController.js` | D | **76** | 6 | Point chaud : à tester puis simplifier |
+| `backend/controllers/meetingController.js` | D | **67** | 3 | Point chaud : à tester puis simplifier |
+| `backend/controllers/task.js` | C | 29 | 7 | Souvent modifié, juste sous le seuil : protégé par des tests |
+| `frontend/src/components/tasks/Taskmodals.jsx` | C | 51 | 2 | Complexe mais stable : laissé en l'état |
+| `frontend/src/components/validations/ValidationsBoard.jsx` | D | 49 | 2 | Complexe mais stable : laissé en l'état |
+| `frontend/src/pages/student/MeetingsPage.jsx` | D | 43 | 1 | Complexe mais stable : laissé en l'état (3 bugs en v0) |
+| `frontend/src/components/meetings/MeetingModal.jsx` | D | 42 | 1 | Complexe mais stable : laissé en l'état |
+
+Trois autres pages de validation de D dépassent à peine le seuil ou l'atteignent (30 à 32) avec un seul commit : laissées en l'état.
+
+Limite : `TaskValidationHistoryModal.jsx` figure dans les mesures de C et de D (complexité 24, 2 commits).

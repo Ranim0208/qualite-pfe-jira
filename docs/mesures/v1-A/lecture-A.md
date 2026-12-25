@@ -41,4 +41,20 @@ Fichiers de résultats bruts : `docs/mesures/v0-rescan/sonarqube-perimetre-A.csv
 ## Limites
 
 - Les mesures qui portent sur tout le projet (npm audit, ESLint, tests, secrets, routes) ne dépendent pas de ce périmètre : voir `docs/mesures/v1/`.
-- Lighthouse, la couverture de tests propre au périmètre A et les indicateurs DORA ne sont pas encore mesurés.
+- Lighthouse : voir `lecture-lighthouse-A.md`. Les indicateurs DORA sont dans `docs/dora.md`.
+
+## Re-mesure finale (K4a)
+
+Mesure du 25 décembre 2026 sur le commit 815aa22 de `develop`, avec `analyse/mesurer-A.ps1` et le même outil (SonarQube Community 26.12, réinstallé à neuf sur la machine de mesure). Les fichiers bruts de ce dossier correspondent à cette mesure ; le tableau « Résultats » ci-dessus décrit la mesure intermédiaire du 6 décembre.
+
+| Indicateur | v0 | v1 (815aa22) |
+|---|---|---|
+| Bugs, périmètre A | 10 | 0 |
+| Vulnérabilités, périmètre A | 0 | 0 |
+| Code smells, périmètre A | 26 | 26 |
+| Complexité cyclomatique, périmètre A | 462 | 461 |
+| Lignes de code, périmètre A | 3987 | 3990 |
+
+Valeurs du projet entier (tous périmètres) : 0 bug, 0 vulnérabilité, 110 code smells ; 90 tests réussis et 1 à faire ; couverture Jest du backend 36,99 % des lignes ; 51 routes protégées sur 51 ; npm audit en production 2 (backend, voir `docs/securite-exceptions.md`) et 0 (frontend) ; ESLint 20 erreurs et 5 avertissements.
+
+Limites : la couverture affichée par SonarQube (0 %) vient d'un scan local sans rapport lcov, la couverture retenue est celle de Jest. gitleaks n'est pas installé sur la machine de mesure ; le contrôle des secrets est fait par la CI. Lighthouse n'a pas été relancé.
