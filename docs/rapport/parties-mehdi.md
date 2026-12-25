@@ -1,7 +1,7 @@
 # Rapport : parties rédigées par Mehdi
 
 > Brouillon à relire (Ranim), puis à intégrer (Maycem). La numérotation suit le tableau 4 du plan.
-> Les valeurs « après » sont provisoires tant que le tag `v1-final` n’existe pas. Certaines viennent de PR pas encore fusionnées (T3, M3, A4, images Trivy).
+> Valeurs « après » du périmètre A mesurées le 25/12/2026 sur le commit 815aa22 (détail : `docs/mesures/v1-A/lecture-A.md`).
 
 ## 3.1 Environnement technique et méthodologie de mesure
 
@@ -62,7 +62,7 @@ Le périmètre A (Projets, Sprints, Dashboard) compte 25 fichiers et 15 routes.
 | Aucun test sur les routes | 0 test | 16 tests d'accès (PR #30) et 8 tests métier (PR #94) | Contrôle d'accès et une partie de la logique testés |
 | Fichiers trop complexes (`dashboard.js`, `useMyProject.js`, `Dashboardpage.jsx`) | 92 / 85 / 47 | 92 / 85 / 47 | Non traité |
 
-Les 10 bugs sont corrigés avec l'opérateur `void`, qui indique explicitement que le résultat n'est pas attendu : le comportement ne change pas. La complexité et les 26 code smells sont inchangés, aucun refactoring n'a été fait : c'est la principale dette restante de A.
+Les 10 bugs sont corrigés avec l'opérateur `void`, qui indique explicitement que le résultat n'est pas attendu : le comportement ne change pas. La re-mesure finale confirme 0 bug et 0 vulnérabilité. La complexité du périmètre (462 puis 461) et les 26 code smells sont pratiquement inchangés, aucun refactoring n'a été fait : c'est la principale dette restante de A.
 
 Les tests métier couvrent `createProject`, `deleteProject`, `createSprint` et `getSprintProgress` avec des modèles simulés. La couverture de lignes passe de 9 à 36 % sur `controllers/project.js`, de 6 à 29 % sur `sprint.js` et de 5 à 21 % sur `dashboard.js`.
 
