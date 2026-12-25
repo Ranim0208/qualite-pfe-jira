@@ -79,4 +79,4 @@ Les résultats bruts sont conservés dans `grille.csv` et `satisfaction.csv`. Un
 - Interface en anglais et consignes en français : une partie des hésitations peut venir de la langue.
 - Staging local : les durées ne tiennent pas compte d'un réseau réel.
 - Deux méthodes de chronométrage : les durées de P1 et P2 sont moins précises que celles de P3 à P5.
-- P3 est nettement plus rapide que les autres (connexion en 8 s) : une connaissance préalable de l'application n'est pas exclue.
+- P3 est nettement plus rapide que les autres (connexion en 8 s), alors que c'était sa première utilisation.

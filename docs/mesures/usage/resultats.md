@@ -44,5 +44,5 @@ Cinq participants, sept scénarios chacun, sur le staging local. Protocole : `pr
 
 - Cinq personnes : les résultats décrivent ces participants et ne se généralisent pas.
 - P1 et P2 ont été chronométrés à la main, P3 à P5 par un script.
-- P3 est nettement plus rapide que les autres : une connaissance préalable de l'application n'est pas exclue.
+- P3 est nettement plus rapide que les autres, alors que c'était sa première utilisation.
 - Deux participants sur cinq ont laissé un commentaire. L'absence de commentaire ne prouve pas l'absence de gêne.
