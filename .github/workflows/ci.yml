@@ -3,9 +3,15 @@ name: CI
 on:
   push:
     branches: [develop, main]
+    tags: ["v*"]
   pull_request:
     branches: [develop, main]
   workflow_dispatch:
+    inputs:
+      simuler_panne:
+        description: "Demonstration CD3 : arreter l'API avant le test de fumee (le deploiement doit echouer)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -276,3 +282,88 @@ jobs:
         run: |
           echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }} images=${{ needs.images.result }} audit=${{ needs.audit.result }}"
           [ "${{ needs.frontend.result }}" = "success" ] && [ "${{ needs.backend-tests.result }}" = "success" ] && [ "${{ needs.sonarqube.result }}" = "success" ] && [ "${{ needs.gitleaks.result }}" = "success" ] && [ "${{ needs.images.result }}" = "success" ] && [ "${{ needs.audit.result }}" = "success" ]
+
+  publish:
+    name: Publication des images (GHCR)
+    runs-on: ubuntu-24.04
+    needs: [ci-ok]
+    if: github.event_name != 'pull_request'
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.tags.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculer les tags
+        id: tags
+        run: |
+          registre="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          sha="sha-${GITHUB_SHA::7}"
+          # Tags : sha-xxxxxxx (toujours), nom de branche, latest (main), version (tag vX.Y.Z)
+          tags="$sha"
+          case "$GITHUB_REF" in
+            refs/heads/main)    tags="$tags main latest" ;;
+            refs/heads/develop) tags="$tags develop" ;;
+            refs/tags/v*)       tags="$tags ${GITHUB_REF_NAME}" ;;
+          esac
+          echo "registre=$registre" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+      - name: Connexion au registre
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Construire et publier les images
+        run: |
+          for s in backend frontend; do
+            image="${{ steps.tags.outputs.registre }}/qualite-pfe-$s"
+            docker build --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$image:${{ steps.tags.outputs.sha }}" "./$s"
+            for t in ${{ steps.tags.outputs.tags }}; do
+              docker tag "$image:${{ steps.tags.outputs.sha }}" "$image:$t"
+              docker push "$image:$t"
+            done
+          done
+      - name: Resume
+        run: |
+          { echo "### Images publiees"; echo
+            for s in backend frontend; do
+              for t in ${{ steps.tags.outputs.tags }}; do echo "- \`${{ steps.tags.outputs.registre }}/qualite-pfe-$s:$t\`"; done
+            done; } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-staging:
+    name: Deploiement staging et test de fumee
+    runs-on: ubuntu-24.04
+    needs: [publish]
+    # Sur fusion vers main, ou a la demande (Actions > CI > Run workflow).
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Connexion au registre
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Deployer avec scripts/deploy.sh
+        run: |
+          # Secret genere pour ce deploiement : il n'existe nulle part dans le depot.
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          export REGISTRE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          export SIMULER_PANNE="${{ inputs.simuler_panne && '1' || '0' }}"
+          bash scripts/deploy.sh staging "${{ needs.publish.outputs.tag }}"
+      - name: Journaux en cas d'echec
+        if: failure()
+        run: docker compose --env-file infra/staging.env logs --no-color --tail 100
+      - name: Trace du deploiement
+        if: always()
+        run: |
+          { echo "### Deploiement staging"; echo
+            echo "- Version : \`${{ needs.publish.outputs.tag }}\`"
+            echo "- Date : $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Resultat : ${{ job.status }}"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Arreter le staging du runner
+        if: always()
+        env:
+          JWT_SECRET: inutile-pour-arreter
+        run: docker compose --env-file infra/staging.env down -v
