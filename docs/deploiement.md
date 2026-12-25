@@ -51,7 +51,7 @@ Quatre vérifications, avec jusqu'à 20 essais espacés de 3 s :
 
 1. `GET /health` répond 200 ;
 2. la page d'accueil du frontend répond 200 ;
-3. `GET /api/tasks` sans jeton répond **401** (l'API et son filtre d'authentification tournent) ;
+3. `GET /api/projects` sans jeton répond **401** (l'API et son filtre d'authentification tournent) ;
 4. une connexion avec de faux identifiants répond 4xx et jamais 5xx (la base est joignable).
 
 Si une vérification échoue, le script sort avec le code 1, `deploy.sh` aussi, et le job `deploy-staging` devient rouge.

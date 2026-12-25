@@ -351,7 +351,7 @@ jobs:
           export JWT_SECRET="$(openssl rand -hex 32)"
           export REGISTRE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           export SIMULER_PANNE="${{ inputs.simuler_panne && '1' || '0' }}"
-          scripts/deploy.sh staging "${{ needs.publish.outputs.tag }}"
+          bash scripts/deploy.sh staging "${{ needs.publish.outputs.tag }}"
       - name: Journaux en cas d'echec
         if: failure()
         run: docker compose --env-file infra/staging.env logs --no-color --tail 100

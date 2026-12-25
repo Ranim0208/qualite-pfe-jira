@@ -25,11 +25,11 @@ attendre() {
 attendre "API point de sante"       "$API/health"      200 || echec=1
 attendre "Frontend page d'accueil"  "$WEB/"            200 || echec=1
 # Une route protegee doit refuser sans jeton : prouve que l'API et son filtre d'authentification tournent.
-attendre "API route protegee (401)" "$API/api/tasks"   401 || echec=1
+attendre "API route protegee (401)" "$API/api/projects"   401 || echec=1
 
 # Connexion avec des identifiants faux : l'API doit repondre 4xx (base joignable), jamais 5xx.
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST -H 'Content-Type: application/json' \
-  -d '{"email":"smoke@invalide.test","password":"x"}' "$API/api/auth/login" || true)
+  -d '{"email":"smoke@example.com","password":"motdepasse-faux"}' "$API/api/auth/login" || true)
 case "$code" in
   4??) echo "OK    API connexion refusee proprement ($code)" ;;
   *)   echo "ECHEC API connexion : code $code (attendu 4xx)"; echec=1 ;;
