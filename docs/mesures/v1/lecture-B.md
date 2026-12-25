@@ -87,3 +87,28 @@ Connexion : mesure en ligne de commande (`npx lighthouse http://localhost:4173/ 
 User Stories : mesure dans l'onglet Lighthouse de Chrome (fenêtre privée, « Clear storage » décoché). Un premier essai a donné 71 de performance avec un indice de vitesse du processeur de 1550, contre 2780 en v0 : la machine était saturée par SonarQube et les autres processus. Il est conservé dans `lighthouse-user-stories-essai1.report.*` mais n'est pas retenu. Le poids de la page (395 Kio) et le nombre de requêtes (12) sont identiques à la v0. L'essai retenu (indice 2469, indice de vitesse 2,3 s comme en v0) donne 88.
 
 Interprétation : l'accessibilité passe de 78 à 100 et de 77 à 100 après les corrections (étiquettes des champs, zone principale, contrastes). Les écarts de performance restent dans la variation de mesure.
+
+## Re-mesure finale (25 décembre 2026)
+
+Mesure du commit `5d7385b` de `develop`, avec le même script (`analyse/mesurer-B.ps1`) et les mêmes outils. Les fichiers bruts de ce dossier (SonarQube, npm audit, ESLint, gitleaks, routes, Jest) correspondent à cette mesure. Les sections ci-dessus décrivent la mesure intermédiaire du 6 décembre (commit `55f4f35`). Lighthouse n'a pas été relancé.
+
+| Mesure | v0 | 6 décembre | 25 décembre |
+|---|---|---|---|
+| Bugs, périmètre B | 7 | 0 | 0 |
+| Vulnérabilités, périmètre B | 1 | 0 | 0 |
+| Code smells, périmètre B | 36 | 36 | 36 |
+| Complexité, périmètre B | 325 | 332 | 332 |
+| Lignes de code, périmètre B | 3634 | 3643 | 3649 |
+| Bugs, projet entier | 47 | 40 | 0 |
+| Vulnérabilités, projet entier | 2 | 1 | 0 |
+| Code smells, projet entier | 110 | 110 | 110 |
+| Routes protégées | 50 sur 51 | 51 sur 51 | 51 sur 51 |
+| Tests réussis | aucun test | 12 | 98 (et 1 à écrire) |
+| Couverture des lignes (Jest) | 0 % | 16,85 % | 42,21 % |
+| npm audit, production (backend / frontend) | 14 / 5 | 13 / 5 | 2 / 0 |
+| ESLint, erreurs du frontend | 21 | 21 | 20 |
+| Secrets (gitleaks) | 0 | 0 après tri | 0 |
+
+Interprétation : les bugs et les vulnérabilités signalés par SonarQube sont corrigés dans tout le projet. Les deux paquets encore signalés en production (`mongodb` et `mongoose`) sont documentés dans `docs/securite-exceptions.md`. Les code smells et la complexité n'ont pas baissé : le découpage des gros fichiers n'a pas été fait. La couverture reste sous la cible proposée de 50 %.
+
+Limite : la couverture affichée par SonarQube (0 %) vient d'un scan local sans rapport de couverture. La valeur retenue est celle de Jest.
