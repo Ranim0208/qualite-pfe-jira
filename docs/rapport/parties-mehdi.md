@@ -21,7 +21,7 @@ Les mesures portent sur le build de production (`npm run build` puis `npm run pr
 | User Stories | 92 / 88 | 77 / 100 | 100 / 100 | 83 / 83 |
 | Tableau de bord (médiane) | 86 / 90 | 95 / 95 | 100 / 100 | 83 / 83 |
 
-**Bruit.** Sur le tableau de bord, la performance a été mesurée 3 fois avant (84, 86, 86) et 4 fois après (76, 93, 87, 94). Pour un même code, le score varie de 76 à 94 selon la charge de la machine : aucun gain de performance n'est annoncé. Les pages Connexion et User Stories n'ont pas fait l'objet d'une médiane, leurs écarts de performance ne sont donc pas interprétés.
+**Bruit.** Sur le tableau de bord, la performance a été mesurée 3 fois avant (84, 86, 86) et 4 fois après (76, 93, 87, 94). Pour un même code, le score varie de 76 à 94 selon la charge de la machine : aucun gain de performance n'est annoncé. Les pages Connexion et User Stories n'ont pas fait l'objet d'une médiane, leurs écarts de performance ne sont donc pas interprétés. Un premier essai sur User Stories a donné 71 en performance. Il n'est pas retenu, car SonarQube tournait pendant la mesure et ralentissait la machine (benchmarkIndex de 1550, contre 2469 pour l'essai retenu). Ce rapport est conservé : `docs/mesures/v1/lighthouse-user-stories-essai1.report.json`.
 
 Le gain d'accessibilité concerne Connexion et User Stories (contrastes, étiquettes, balise `main`, noms des boutons), corrigées dans le périmètre B.
 
@@ -64,7 +64,7 @@ Le périmètre A (Projets, Sprints, Dashboard) compte 25 fichiers et 15 routes.
 
 Les 10 bugs sont corrigés avec l'opérateur `void`, qui indique explicitement que le résultat n'est pas attendu : le comportement ne change pas. La re-mesure finale confirme 0 bug et 0 vulnérabilité. La complexité du périmètre (462 puis 461) et les 26 code smells sont pratiquement inchangés, aucun refactoring n'a été fait : c'est la principale dette restante de A.
 
-Les tests métier couvrent `createProject`, `deleteProject`, `createSprint` et `getSprintProgress` avec des modèles simulés. La couverture de lignes passe de 9 à 36 % sur `controllers/project.js`, de 6 à 29 % sur `sprint.js` et de 5 à 21 % sur `dashboard.js`.
+Les tests métier couvrent `createProject`, `deleteProject`, `createSprint` et `getSprintProgress` avec des modèles simulés. La couverture de lignes passe de 9,6 à 38,4 % sur `controllers/project.js`, de 5,9 à 30,9 % sur `sprint.js` et de 5,6 à 22,2 % sur `dashboard.js`.
 
 ## 5.4 Docker et Compose
 
