@@ -44,6 +44,18 @@ jobs:
         # Dette connue : 21 erreurs ESLint au tag v0-baseline. Non bloquant pour l'instant.
         continue-on-error: true
         run: npm run lint
+      - name: Rapport ESLint (diagnostic)
+        if: always()
+        continue-on-error: true
+        run: npx eslint . --format json --output-file eslint-rapport.json
+      - name: Publier le rapport ESLint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eslint-rapport
+          path: frontend/eslint-rapport.json
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Build de production (Vite)
         run: npm run build
       - name: Publier le build
@@ -278,6 +290,22 @@ jobs:
     needs: [frontend, backend-tests, sonarqube, gitleaks, images, audit]
     if: always()
     steps:
+      - name: Résumé de l'exécution (quel job a échoué)
+        run: |
+          {
+            echo "### Résultat des jobs"
+            echo
+            echo "| Job | Résultat |"
+            echo "|---|---|"
+            echo "| frontend | ${{ needs.frontend.result }} |"
+            echo "| backend-tests | ${{ needs.backend-tests.result }} |"
+            echo "| sonarqube | ${{ needs.sonarqube.result }} |"
+            echo "| gitleaks | ${{ needs.gitleaks.result }} |"
+            echo "| images | ${{ needs.images.result }} |"
+            echo "| audit | ${{ needs.audit.result }} |"
+            echo
+            echo "Un job rouge : ouvrir son journal. Reprise : « Re-run failed jobs » (voir docs/pipeline-echecs.md)."
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Vérifier que tous les jobs ont réussi
         run: |
           echo "frontend=${{ needs.frontend.result }} backend-tests=${{ needs.backend-tests.result }} sonarqube=${{ needs.sonarqube.result }} gitleaks=${{ needs.gitleaks.result }} images=${{ needs.images.result }} audit=${{ needs.audit.result }}"

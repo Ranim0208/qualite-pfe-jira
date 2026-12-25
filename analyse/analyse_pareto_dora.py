@@ -288,10 +288,10 @@ def commits(repo, *rev):
     return res
 
 
-def dora(repo, nom, fenetre_h=48):
-    tous = commits(repo, "main")
+def dora(repo, nom, fenetre_h=48, branche="main"):
+    tous = commits(repo, branche)
     simples = [c for c in tous if len(c["parents"]) < 2]
-    prs = [c for c in commits(repo, "main", "--first-parent", "--merges")
+    prs = [c for c in commits(repo, branche, "--first-parent", "--merges")
            if c["sujet"].startswith("Merge pull request")]
     delais, attente, auto = [], [], 0
     livraisons = []
@@ -327,8 +327,8 @@ def dora(repo, nom, fenetre_h=48):
         "depot": nom, "debut": min(dates).date().isoformat(), "fin": max(dates).date().isoformat(),
         "jours": (max(dates) - min(dates)).days, "commits": len(simples), "pr_fusionnees": len(livraisons),
         "tags": len(git(repo, "tag").split()),
-        "pipeline_ci": bool(git(repo, "log", "main", "--format=%h", "--", ".github", ".gitlab-ci.yml").strip()),
-        "dockerfile": bool(git(repo, "log", "main", "--format=%h", "--", "Dockerfile").strip()),
+        "pipeline_ci": bool(git(repo, "log", branche, "--format=%h", "--", ".github", ".gitlab-ci.yml").strip()),
+        "dockerfile": bool(git(repo, "log", branche, "--format=%h", "--", "Dockerfile").strip()),
         "delai_median_h": round(statistics.median(delais), 1),
         "attente_fusion_median_min": round(statistics.median(attente), 1),
         "pr_fusionnees_par_leur_auteur": auto,
