@@ -1,44 +1,79 @@
-# Tableau de bord avant / après (périmètres A et B)
+# Tableau de bord avant / après
 
-> Avant : tag `v0-baseline` (`d6a2093`), rescan avec `npm ci`. Après : `develop`, mêmes outils et mêmes réglages.
-> A mesuré au commit `01a0cb9` (`docs/mesures/v1-A/`), B au commit `55f4f35` (`docs/mesures/v1/`).
+> **Avant** : tag `v0-baseline` (commit `d6a2093`), analysé après `npm ci`. **Après** : mesures finales du 25/12/2026, commit `5d7385b` de `develop`, sauf mention contraire. Mêmes outils et mêmes réglages.
+> Résultats bruts : `docs/mesures/`. Seuils : `docs/contrat-qualite.md`.
 
-## Périmètre A (Projets, Sprints, Dashboard) : Mehdi
+## Projet entier
 
-| Indicateur | Outil | Avant | Après | Évolution | Verdict |
-|------------|-------|-------|-------|-----------|---------|
-| Bugs (S9383) | SonarQube | 10 | 0 | -10 | Amélioré |
-| Tests | Jest/Supertest | 0 | 16 | +16 | Amélioré (accès seulement) |
-| Accessibilité `/dashboard` | Lighthouse | 95 | 95 | 0 | Déjà au-dessus de la cible (90) : constat |
-| Performance `/dashboard` (médiane) | Lighthouse | 86 | 90 | +4 | Bruit de mesure (essais de 76 à 94) : aucun gain annoncé |
-| Complexité (dashboard.js, useMyProject.js, Dashboardpage.jsx) | SonarQube | 92 / 85 / 47 | inchangée | 0 | Non traité |
+| Caractéristique | Métrique | Outil | v0-baseline | Mesure finale | Cible | Cible atteinte ? |
+|---|---|---|---|---|---|---|
+| Fiabilité | Bugs | SonarQube | 47 | 0 | 0 | Oui, bloquant dans le pipeline |
+| Fiabilité | Tests automatisés réussis | Jest | aucun test | 98 sur 98 (et 1 à écrire) | ≥ 95 % | Oui |
+| Fiabilité | Couverture des lignes du backend | Jest | 0 % | 42,21 % | ≥ 50 % | Non : le contrôleur des réunions reste peu testé (11 %) et le frontend n'a pas de test |
+| Sécurité | Vulnérabilités | SonarQube | 2 | 0 | 0 | Oui, bloquant dans le pipeline |
+| Sécurité | Routes protégées | scan sans jeton | 50 sur 51 | 51 sur 51 | 100 % | Oui |
+| Sécurité | Failles des dépendances de production (backend / frontend) | npm audit | 14 / 5 | 2 / 0 | 0 critique | Non : 2 critiques restent, `mongodb` et `mongoose`. La correction impose une version majeure ; exceptions dans `docs/securite-exceptions.md` |
+| Sécurité | Failles hautes et critiques des images (backend / frontend) | Trivy | 42 / 111 (premières images) | 2 / 9 | pas de cible | Informatif, voir `docs/securite-exceptions.md` |
+| Sécurité | Secrets détectés | gitleaks | 0 | 0 | 0 | Oui, bloquant dans le pipeline |
+| Maintenabilité | Dette technique | SonarQube | 535 min, note A | 535 min, note A | pas de cible | Inchangée |
+| Maintenabilité | Code smells | SonarQube | 110 | 110 | pas de cible | Inchangés |
+| Maintenabilité | Fichiers de complexité supérieure à 30 | SonarQube | 18 | 18 | 0 | Non : aucun gros fichier n'a été découpé, la priorité est allée aux bugs, à la sécurité et aux tests |
+| Maintenabilité | Complexité cyclomatique | SonarQube | 1 807 | 1 819 | pas de cible | Légère hausse due aux contrôles ajoutés |
+| Maintenabilité | Duplication | SonarQube | 8,8 % | 8,8 % | pas de cible | Inchangée |
+| Maintenabilité | Erreurs ESLint du frontend | ESLint | 21 | 20 | pas de cible | Contrôle non bloquant |
+| Maintenabilité | LCOM moyen | aucun | non applicable | non applicable | aucune | Une seule classe dans le projet ; remplacé par le couplage entre modules (`docs/mesures/oo/lecture-oo.md`) |
+| Portabilité | Taille des images Docker (backend / frontend) | Docker | 1,83 Go / 1,98 Go (images de référence) | 304 Mo / 91,5 Mo | pas de cible | Réduction de 83 % et 95 % |
+| Processus | Déploiements automatiques réussis | GitHub Actions | 0 | 2 sur un staging éphémère | au moins 1 | Oui (exécutions 129 et 132, le 25/12/2026) |
+| Processus | Délai entre commit et fusion (médiane) | historique Git | 6 min (backend), moins de 1 min (frontend) | 24 min | pas de cible | Hausse voulue : pipeline et relecture avant fusion (`docs/dora.md`) |
 
-## Périmètre B (Utilisateurs, Auth, User Stories, Rapports) : Ranim
+## Par périmètre
 
-| Indicateur | Outil | Avant | Après | Évolution | Verdict |
-|------------|-------|-------|-------|-----------|---------|
-| Bugs (S9383) | SonarQube | 7 | 0 | -7 | Amélioré |
-| Vulnérabilités (CORS, S5122) | SonarQube | 1 | 0 | -1 | Amélioré |
-| Routes protégées | Scan de routes | 50/51 | 51/51 | +1 | Amélioré |
-| Accessibilité Connexion / User Stories | Lighthouse | 78 / 77 | 100 / 100 | +22 / +23 | Amélioré (cible ≥ 90) |
-| Injection HTML dans les rapports | Test manuel | Exécutée | Bloquée | n/a | Amélioré (`preuve-xss-avant.png`, `v1/preuve-xss-apres.png`) |
-| Tests / couverture lignes | Jest/Supertest | 0 / 0 % | 12 / 16,85 % | +12 / +16,85 pts | Partiel |
-| Complexité (TabReports.jsx, reports.js, Reportgenerator.js) | SonarQube | 55 / 39 / 35 | inchangée | 0 | Non traité |
+| Métrique | A : Projets, Sprints, Dashboard (Mehdi) | B : Utilisateurs, Auth, User Stories, Rapports (Ranim) | C : Tâches (Ryned) | D : Réunions, Validations (Maycem) |
+|---|---|---|---|---|
+| Bugs | 10 → 0 | 7 → 0 | 9 → 0 | 14 → 0 |
+| Vulnérabilités | 0 → 0 | 1 → 0 | 0 → 0 | 0 → 0 |
+| Code smells | 26 → 26 | 36 → 36 | 33 → 33 | 18 → 18 |
+| Complexité totale | 462 → 461 | 325 → 332 | 277 → 278 | 532 → 534 |
+| Commit de la mesure finale | `815aa22` | `5d7385b` | `62d59ed` | `1228540` |
 
-## Vue globale
+Les 7 autres bugs de l'état zéro sont dans les pages communes ; ils sont aussi corrigés.
+La somme des code smells dépasse 110, car quelques fichiers (par exemple `TabReports.jsx`) sont comptés dans deux périmètres.
+Les commits de mesure diffèrent, mais le code applicatif n'a pas changé entre `1228540` et `5d7385b` : seuls des tests, les Dockerfiles, le pipeline et la documentation ont été modifiés. Pour C, une seule ligne a changé depuis `62d59ed` (adresse de l'API dans `taskService.js`).
 
-| Indicateur | Avant | Après | Remarque |
-|------------|-------|-------|----------|
-| Bugs, projet entier | 47 | 30 | Les 30 restants sont dans les périmètres C et D |
-| Bugs A + B | 17 | 0 | Une seule règle (S9383) |
+## Capacité d'interaction (Lighthouse, mobile)
 
-## Ce qui n'a pas changé (dit franchement)
+| Page | Périmètre | Accessibilité avant → après | Cible (≥ 90) | Performance avant → après |
+|---|---|---|---|---|
+| Connexion | B | 78 → 100 | Atteinte | 98 → 95 |
+| User Stories | B | 77 → 100 | Atteinte | 92 → 88 |
+| Tableau de bord | A | 95 → 95 | Déjà conforme | 86 → 90 (médianes) |
+| Réunions | D | 77 → 95 | Atteinte | 98 → 95 |
+| Validations | D | 77 → 93 | Atteinte | 97 → 97 |
+| Tâches | C | non mesurée | | non mesurée |
 
-- Complexité des gros fichiers, tests de logique métier, valeur par défaut `localhost:5000`.
-- `npm audit` : 15 failles backend au départ contre 30 en v1. Ce n'est pas une régression du code : la base des failles évolue avec la date. Constat, pas preuve.
-- ESLint et gitleaks : mesurés, pas encore traités.
+Aucun gain ni aucune perte de performance n'est annoncé : sur le tableau de bord, le score varie de 76 à 94 pour un même code.
 
-## Limites de la mesure (à vérifier avant la démo)
+## Niveau Sigma (indicateur complémentaire)
 
-1. A et B ont été mesurés sur deux commits différents : refaire une mesure sur un seul `develop`.
-2. Dans `v1-A/resume.txt`, gitleaks et le scan des routes sont notés « ECHEC » alors qu'un fichier de routes existe : relancer `mesurer-A.ps1`.
+| Série | Défauts avant | Niveau avant | Défauts après | Niveau après |
+|---|---|---|---|---|
+| 28 critères de test (accès, authentification, CORS) | 3 | 2,74 | 0 | au moins 2,77 (confiance 95 %) |
+| 51 routes à protéger | 1 | 3,56 | 0 | au moins 3,08 (confiance 95 %) |
+
+Sans défaut observé, seule une borne inférieure peut être donnée : elle dépend du nombre de cas testés. L'écart n'est pas statistiquement significatif (test de McNemar). Calcul : `sigma/sigma.py`.
+
+## Qualité à l'utilisation
+
+Tests avec des utilisateurs en cours. Protocole et grille : `docs/mesures/usage/`.
+
+## Ce qui n'a pas changé
+
+- La complexité des gros fichiers et les 110 code smells.
+- Le contrôle du propriétaire sur les user stories et les tâches : un étudiant connecté peut encore agir sur un autre projet.
+- Les 20 erreurs ESLint.
+
+## Limites de la mesure
+
+- `npm audit` dépend de la date : les deux versions ont été auditées le même jour (24/12/2026), et la valeur finale a été confirmée le 25/12.
+- Trivy, Lighthouse et la taille des images n'ont pas été remesurés le 25/12. Une seule mesure par page, sauf pour le tableau de bord.
+- La couverture de SonarQube est de 0 % en local, car le scan local n'importe pas le rapport de Jest. La valeur retenue est celle de Jest.

@@ -67,8 +67,10 @@ Fichier [`.github/workflows/ci.yml`](.github/workflows/ci.yml), lancé sur chaqu
 | `audit` | `npm audit` de production, niveaux high et critical ([exceptions](docs/securite-exceptions.md)) | oui |
 | `images` | build Docker, démarrage complet, rapport Trivy | oui, sauf Trivy |
 | `ci-ok` | résume les jobs ci-dessus | oui |
+| `publish` | publie les images dans GHCR, après `ci-ok`, hors PR | ne bloque pas la fusion |
+| `deploy-staging` | déploie sur un staging éphémère et lance le test de fumée ; `main` ou lancement manuel | ne bloque pas la fusion |
 
-La publication des images et le déploiement (CD1 à CD3) ne sont pas encore fusionnés dans `develop`.
+Détails : [`docs/deploiement.md`](docs/deploiement.md). En cas d'échec : [`docs/pipeline-echecs.md`](docs/pipeline-echecs.md).
 
 ## Seuils du Quality Gate
 

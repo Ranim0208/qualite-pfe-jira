@@ -8,7 +8,7 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 | ---------------------- | ------------------------------- | --------------------------------------------- | ----------------------------------- | --------------------------- |
 | Sécurité               | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                           |
 | Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                   |
-| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 82 réussis sur 83 (1 todo)  |
+| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 98 réussis sur 99 (1 todo)  |
 | Fiabilité              | Disponibilité sur staging       | Au moins 99 % sur la période définie          | Non mesurée                         | Non mesurée (staging local) |
 | Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                  |
 | Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                 |
@@ -27,7 +27,7 @@ Ces indicateurs complètent le tableau ci-dessus. Règle de verdict : un écart 
 | Sécurité               | Failles des dépendances critiques                 | npm audit   | 0                                                | Backend 3, frontend 1           | Constat daté, voir règle 4                            |
 | Capacité d'interaction | Accessibilité (Lighthouse)                        | Lighthouse  | Au moins 90                                      | A : 95 / B : 78 et 77           | A : 95 / B : 100 et 100                               |
 | Maintenabilité         | Complexité par fichier                            | SonarQube   | Au plus 30 (proposition, à valider en équipe)    | A : 92, 85, 47 / B : 55, 39, 35 | Non traité                                            |
-| Maintenabilité         | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | B : 16,85 %                                           |
+| Maintenabilité         | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | 42,21 % (backend entier)                              |
 | Performance            | Score de performance, médiane de plusieurs essais | Lighthouse  | Pas de cible                                     | A : 86                          | A : 90, bruit de mesure (essais de 76 à 94)           |
 
 ## Périmètre D (Réunions, Validations)
@@ -63,7 +63,7 @@ Références : ISO/IEC 25010:2023 pour la qualité du produit ; ISO/IEC 25019:20
 - Un défaut = une branche `feature/...` = une Pull Request vers `develop`.
 - Chaque Pull Request est relue par un autre membre avant la fusion.
 - Une PR de correction indique la mesure avant/après dans sa description.
-- La protection de la branche `main` est à activer et à vérifier dans GitHub.
+- Les branches `main` et `develop` sont protégées dans GitHub : une approbation et le contrôle `CI OK` sont exigés avant la fusion.
 
 ## Périmètres et responsables
 
@@ -82,7 +82,7 @@ Références : ISO/IEC 25010:2023 pour la qualité du produit ; ISO/IEC 25019:20
 
 ## Notes de lecture
 
-- Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (mesure du 6 décembre 2026, à mettre à jour après la re-mesure finale ; périmètre D re-mesuré le 24 décembre 2026). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
+- Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (re-mesure finale des 24 et 25 décembre 2026, détail dans `docs/tableau-de-bord.md`). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
 - Routes protégées : scan de toutes les routes de l'API sans jeton, hors inscription et connexion, publiques par conception (`docs/mesures/v0/scan-routes-sans-token.csv` et `docs/mesures/v1/scan-routes-sans-token.csv`).
-- Tests : au 24 décembre 2026 (commit `1228540`), 82 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 31,59 % des lignes et 29,92 % des instructions, encore sous la cible proposée de 50 %.
+- Tests : au 25 décembre 2026 (commit `5d7385b`), 98 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 42,21 % des lignes et 40,32 % des instructions, encore sous la cible proposée de 50 %.
 - Un staging local existe (PR #81) et les tests utilisateurs sont en cours. La disponibilité, les tâches réussies, les durées et la satisfaction ne sont pas encore reportées dans ce contrat.
