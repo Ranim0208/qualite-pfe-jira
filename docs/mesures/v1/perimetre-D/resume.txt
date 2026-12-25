@@ -1,0 +1,13 @@
+Commit mesure : 1228540 (2026-12-24 14:09 UTC), version v1
+SonarQube projet : lignes 15899, bugs 0, vulnerabilites 0, code smells 110, complexite 1819, couverture 0.0 %
+SonarQube perimetre D (27 fichiers) : lignes 3345, bugs 0, vulnerabilites 0, code smells 18, complexite 534
+Problemes ouverts du perimetre D : 0 bugs, 0 vulnerabilites
+npm audit backend : toutes 20 (critiques 2), production 2
+npm audit frontend : toutes 0 (critiques 0), production 0
+ESLint frontend (tout le frontend) : 20 erreurs, 5 avertissements
+ESLint perimetre D (17 fichiers) : 7 erreurs, 2 avertissements
+ECHEC : gitleaks (secrets)
+Routes /api/meetings et /api/validation protegees (refus 401 sans jeton) : 16 sur 16
+Jest : Tests:       1 todo, 82 passed, 83 total
+Couverture : All files                  |   29.92 |    17.32 |   20.93 |   31.59 |
+Couverture controleur task.js : task.js                  |    97.7 |       94 |     100 |    97.7 | 105-106
