@@ -148,13 +148,13 @@ export function useMyProject() {
         setLoading(false);
       }
     };
-    fetchData();
+    void fetchData();
   }, []);
 
   /* ── écoute l'event "report-uploaded" depuis la Navbar ── */
   useEffect(() => {
     const handler = () => {
-      if (project?._id) loadReports(project._id);
+      if (project?._id) void loadReports(project._id);
     };
     window.addEventListener("report-uploaded", handler);
     return () => window.removeEventListener("report-uploaded", handler);
@@ -177,7 +177,7 @@ export function useMyProject() {
     localStorage.setItem(`sprint_start_${sprint._id}`, sprint.startDate);
     localStorage.setItem(`sprint_end_${sprint._id}`, sprint.endDate);
     sessionStorage.setItem("myproject_tab", "sprints");
-    navigate(`/sprint/${sprint._id}/userstories`);
+    void navigate(`/sprint/${sprint._id}/userstories`);
   };
 
   const openNewSprint = () => {
@@ -303,7 +303,7 @@ export function useMyProject() {
         console.error(e);
       }
     };
-    fetch();
+    void fetch();
   }, [selectedSprint]);
 
   const fetchTasks = useCallback(async () => {
@@ -325,7 +325,7 @@ export function useMyProject() {
   }, [selectedUserStory]);
 
   useEffect(() => {
-    fetchTasks();
+    void fetchTasks();
   }, [fetchTasks]);
 
   /* ── tasks CRUD ── */
@@ -340,7 +340,7 @@ export function useMyProject() {
       addToast("Task created ✓", "success");
       setShowCreate(false);
       setCreateForm({ title: "", description: "" });
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to create task", "error");
     } finally {
@@ -368,7 +368,7 @@ export function useMyProject() {
       await updateTask(selectedUserStory, activeTask._id, editForm);
       addToast("Task updated ✓", "success");
       setShowEdit(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to update task", "error");
     } finally {
@@ -387,7 +387,7 @@ export function useMyProject() {
       await deleteTask(selectedUserStory, activeTask._id);
       addToast("Task deleted.", "success");
       setShowDelete(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to delete task", "error");
     } finally {
@@ -417,7 +417,7 @@ export function useMyProject() {
       await createValidation(activeTask._id, data);
       addToast(`Task ${data.status.toLowerCase()} ✓`, "success");
       setShowEvaluate(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(
         err?.response?.data?.error || "Failed to evaluate task",

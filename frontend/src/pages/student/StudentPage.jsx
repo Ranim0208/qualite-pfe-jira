@@ -34,34 +34,38 @@ export default function StudentPage() {
   const removeToast = (id) =>
     setToasts((prev) => prev.filter((t) => t.id !== id));
 
-  // 🔐 vérifier login
+  //  vérifier login
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) window.location.href = "/";
   }, []);
 
-  // ⭐ vérifier si l'étudiant a déjà un projet
+  //  vérifier si l'étudiant a déjà un projet
   useEffect(() => {
     const checkProject = async () => {
       try {
         const projects = await listMyProjects();
-        if (projects.length > 0) navigate("/my-project");
+        if (projects.length > 0) void navigate("/my-project");
       } catch (err) {
         console.error(err);
       }
     };
-    checkProject();
+    void checkProject();
   }, [navigate]);
 
   // charger supervisors et companies
   useEffect(() => {
     const fetchData = async () => {
-      const sup = await getUsersByRole("supervisor");
-      const comp = await getUsersByRole("company");
-      setSupervisors(sup);
-      setCompanies(comp);
+      try {
+        const sup = await getUsersByRole("supervisor");
+        const comp = await getUsersByRole("company");
+        setSupervisors(sup);
+        setCompanies(comp);
+      } catch (err) {
+        addToast(parseApiError(err), "error");
+      }
     };
-    fetchData();
+    void fetchData();
   }, []);
 
   // animation

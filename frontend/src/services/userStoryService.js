@@ -1,6 +1,8 @@
+import { API_BASE_URL } from "../config.js";
 import axios from "axios";
+const API_URL = API_BASE_URL;
 
-const BASE_URL = "http://localhost:5000/api/userStories";
+const BASE_URL = `${API_URL}/api/userStories`;
 
 const getAuthHeaders = () => ({
   headers: {

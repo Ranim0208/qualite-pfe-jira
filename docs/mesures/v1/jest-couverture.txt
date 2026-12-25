@@ -1,0 +1,572 @@
+
+> projet@1.0.0 test:coverage
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage
+
+(node:6488) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13828) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/auth.test.js
+  ÔùÅ Console
+
+    console.log
+      [dotenv@17.3.1] injecting env (2) from .env -- tip: ÔÜÖ´©Å  suppress all logs with { quiet: true }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+    console.error
+      ERROR: AppError: Email ou mot de passe incorrect
+          at login (C:\dev\qualite-pfe-jira\backend\controllers\auth.js:38:13) {
+        code: 'UNAUTHORIZED',
+        statusCode: 401,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at Immediate.next (node_modules/router/index.js:291:5)
+      at Immediate._onImmediate (node_modules/router/index.js:688:15)
+
+    console.error
+      ERROR: AppError: Email ou mot de passe incorrect
+          at login (C:\dev\qualite-pfe-jira\backend\controllers\auth.js:30:13)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5) {
+        code: 'UNAUTHORIZED',
+        statusCode: 401,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at Immediate.next (node_modules/router/index.js:291:5)
+      at Immediate._onImmediate (node_modules/router/index.js:688:15)
+
+    console.error
+      ERROR: AppError: Token invalide
+          at loggedMiddleware (C:\dev\qualite-pfe-jira\backend\middlewares\auth.js:22:19)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:157:13)
+          at Route.dispatch (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:117:3)
+          at handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:435:11)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:295:15
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at router (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:60:12)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at urlencodedParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\urlencoded.js:58:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at jsonParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\json.js:90:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at cors (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:188:7)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:224:17
+          at originCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:214:15)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:219:13
+          at optionsCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:199:9)
+          at corsMiddleware (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:204:7)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at app.handle (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\application.js:177:15)
+          at Server.app (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\express.js:38:9)
+          at Server.emit (node:events:514:20)
+          at parserOnIncoming (node:_http_server:1464:12)
+          at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+        code: 'UNAUTHORIZED',
+        statusCode: 401,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at node_modules/router/index.js:688:15
+      at next (node_modules/router/index.js:276:14)
+      at next (node_modules/router/lib/route.js:132:14)
+      at Layer.handleError (node_modules/router/lib/layer.js:111:12)
+      at next (node_modules/router/lib/route.js:155:13)
+      at Layer.handleError (node_modules/router/lib/layer.js:111:12)
+      at next (node_modules/router/lib/route.js:155:13)
+      at next (middlewares/auth.js:22:14)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at Route.dispatch (node_modules/router/lib/route.js:117:3)
+      at handle (node_modules/router/index.js:435:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at node_modules/router/index.js:295:15
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at router.handle (node_modules/router/index.js:186:3)
+      at router (node_modules/router/index.js:60:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at read (node_modules/body-parser/lib/read.js:54:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:58:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at read (node_modules/body-parser/lib/read.js:54:5)
+      at jsonParser (node_modules/body-parser/lib/types/json.js:90:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at cors (node_modules/cors/lib/index.js:188:7)
+      at node_modules/cors/lib/index.js:224:17
+      at originCallback (node_modules/cors/lib/index.js:214:15)
+      at node_modules/cors/lib/index.js:219:13
+      at optionsCallback (node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (node_modules/cors/lib/index.js:204:7)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at router.handle (node_modules/router/index.js:186:3)
+      at app.handle (node_modules/express/lib/application.js:177:15)
+      at Server.app (node_modules/express/lib/express.js:38:9)
+
+    console.log
+      ROLE USER: supervisor
+
+      at log (middlewares/auth.js:35:13)
+
+    console.log
+      ROLES AUTORISES: [ 'student' ]
+
+      at log (middlewares/auth.js:36:13)
+
+    console.error
+      ERROR: AppError: Acc├¿s refus├®
+          at C:\dev\qualite-pfe-jira\backend\middlewares\auth.js:39:19
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:157:13)
+          at next (C:\dev\qualite-pfe-jira\backend\middlewares\auth.js:19:5) {
+        code: 'FORBIDDEN',
+        statusCode: 403,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at node_modules/router/index.js:688:15
+      at next (node_modules/router/index.js:276:14)
+      at next (node_modules/router/lib/route.js:132:14)
+      at Layer.handleError (node_modules/router/lib/layer.js:111:12)
+      at next (node_modules/router/lib/route.js:155:13)
+      at next (middlewares/auth.js:39:14)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at next (middlewares/auth.js:19:5)
+
+    console.log
+      ROLE USER: student
+
+      at log (middlewares/auth.js:35:13)
+
+    console.log
+      ROLES AUTORISES: [ 'student' ]
+
+      at log (middlewares/auth.js:36:13)
+
+PASS tests/app.test.js
+  ÔùÅ Console
+
+    console.log
+      [dotenv@17.3.1] injecting env (3) from .env -- tip: ­ƒñû agentic secret storage: https://dotenvx.com/as2
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+    console.error
+      ERROR: AppError: Token manquant
+          at loggedMiddleware (C:\dev\qualite-pfe-jira\backend\middlewares\auth.js:9:13)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:157:13)
+          at Route.dispatch (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:117:3)
+          at handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:435:11)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:295:15
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at router (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:60:12)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at urlencodedParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\urlencoded.js:58:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at jsonParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\json.js:90:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at cors (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:188:7)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:224:17
+          at originCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:214:15)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:219:13
+          at optionsCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:199:9)
+          at corsMiddleware (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:204:7)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at app.handle (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\application.js:177:15)
+          at Server.app (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\express.js:38:9)
+          at Server.emit (node:events:514:20)
+          at parserOnIncoming (node:_http_server:1464:12)
+          at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+        code: 'UNAUTHORIZED',
+        statusCode: 401,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at node_modules/router/index.js:688:15
+      at next (node_modules/router/index.js:276:14)
+      at next (node_modules/router/lib/route.js:132:14)
+      at Layer.handleError (node_modules/router/lib/layer.js:111:12)
+      at next (node_modules/router/lib/route.js:155:13)
+      at Layer.handleError (node_modules/router/lib/layer.js:111:12)
+      at next (node_modules/router/lib/route.js:155:13)
+      at next (middlewares/auth.js:25:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at Route.dispatch (node_modules/router/lib/route.js:117:3)
+      at handle (node_modules/router/index.js:435:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at node_modules/router/index.js:295:15
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at router.handle (node_modules/router/index.js:186:3)
+      at router (node_modules/router/index.js:60:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at read (node_modules/body-parser/lib/read.js:54:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:58:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at read (node_modules/body-parser/lib/read.js:54:5)
+      at jsonParser (node_modules/body-parser/lib/types/json.js:90:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at cors (node_modules/cors/lib/index.js:188:7)
+      at node_modules/cors/lib/index.js:224:17
+      at originCallback (node_modules/cors/lib/index.js:214:15)
+      at node_modules/cors/lib/index.js:219:13
+      at optionsCallback (node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (node_modules/cors/lib/index.js:204:7)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at router.handle (node_modules/router/index.js:186:3)
+      at app.handle (node_modules/express/lib/application.js:177:15)
+      at Server.app (node_modules/express/lib/express.js:38:9)
+
+    console.error
+      ERROR: AppError: Token manquant
+          at loggedMiddleware (C:\dev\qualite-pfe-jira\backend\middlewares\auth.js:9:13)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:157:13)
+          at Route.dispatch (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:117:3)
+          at handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:435:11)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:295:15
+          at param (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:600:14)
+          at param (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:610:14)
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:664:3)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at router (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:60:12)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at urlencodedParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\urlencoded.js:58:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:54:5)
+          at jsonParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\json.js:90:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at cors (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:188:7)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:224:17
+          at originCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:214:15)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:219:13
+          at optionsCallback (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:199:9)
+          at corsMiddleware (C:\dev\qualite-pfe-jira\backend\node_modules\cors\lib\index.js:204:7)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at app.handle (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\application.js:177:15)
+          at Server.app (C:\dev\qualite-pfe-jira\backend\node_modules\express\lib\express.js:38:9)
+          at Server.emit (node:events:514:20)
+          at parserOnIncoming (node:_http_server:1464:12)
+          at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+        code: 'UNAUTHORIZED',
+        statusCode: 401,
+        details: []
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at Immediate.next (node_modules/router/index.js:291:5)
+      at Immediate._onImmediate (node_modules/router/index.js:688:15)
+
+    console.error
+      ERROR: AppError: Erreur de validation
+          at validateLogin (C:\dev\qualite-pfe-jira\backend\validators\login.js:16:11)
+          at validateLogin (C:\dev\qualite-pfe-jira\backend\routes\auth.js:20:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:157:13)
+          at Route.dispatch (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\route.js:117:3)
+          at handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:435:11)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:295:15
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at router.handle (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:186:3)
+          at router (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:60:12)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at read (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:43:5)
+          at urlencodedParser (C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\types\urlencoded.js:58:5)
+          at Layer.handleRequest (C:\dev\qualite-pfe-jira\backend\node_modules\router\lib\layer.js:152:17)
+          at trimPrefix (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:342:13)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:297:9
+          at processParams (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:582:12)
+          at next (C:\dev\qualite-pfe-jira\backend\node_modules\router\index.js:291:5)
+          at C:\dev\qualite-pfe-jira\backend\node_modules\body-parser\lib\read.js:172:5
+          at AsyncResource.runInAsyncScope (node:async_hooks:226:14)
+          at invokeCallback (C:\dev\qualite-pfe-jira\backend\node_modules\raw-body\index.js:238:16)
+          at done (C:\dev\qualite-pfe-jira\backend\node_modules\raw-body\index.js:227:7)
+          at IncomingMessage.onEnd (C:\dev\qualite-pfe-jira\backend\node_modules\raw-body\index.js:287:7)
+          at IncomingMessage.emit (node:events:514:20)
+          at endReadableNT (node:internal/streams/readable:2147:12)
+          at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+        code: 'VALIDATION_ERROR',
+        statusCode: 400,
+        details: [ { field: 'password', message: '"password" is required' } ]
+      }
+
+    [0m [90m 3 |[39m
+     [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+    [31m[1m>[22m[39m[90m 5 |[39m   console[33m.[39merror([32m"ERROR:"[39m[33m,[39m err)[33m;[39m
+     [90m   |[39m           [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m   [36mif[39m (err [36minstanceof[39m [33mAppError[39m) {
+     [90m 8 |[39m     [36mreturn[39m res[33m.[39mstatus(err[33m.[39mstatusCode)[33m.[39mjson({[0m
+
+      at error (middlewares/errorHandler.js:5:11)
+      at Layer.handleError (node_modules/router/lib/layer.js:116:17)
+      at trimPrefix (node_modules/router/index.js:340:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at node_modules/router/index.js:688:15
+      at next (node_modules/router/index.js:276:14)
+      at next (node_modules/router/lib/route.js:132:14)
+      at next (routes/auth.js:23:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at Route.dispatch (node_modules/router/lib/route.js:117:3)
+      at handle (node_modules/router/index.js:435:11)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at node_modules/router/index.js:295:15
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at router.handle (node_modules/router/index.js:186:3)
+      at router (node_modules/router/index.js:60:12)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at read (node_modules/body-parser/lib/read.js:43:5)
+      at urlencodedParser (node_modules/body-parser/lib/types/urlencoded.js:58:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (node_modules/router/index.js:342:13)
+      at node_modules/router/index.js:297:9
+      at processParams (node_modules/router/index.js:582:12)
+      at next (node_modules/router/index.js:291:5)
+      at node_modules/body-parser/lib/read.js:172:5
+      at invokeCallback (node_modules/raw-body/index.js:238:16)
+      at done (node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (node_modules/raw-body/index.js:287:7)
+
+---------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                              
+---------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------
+All files                  |   15.92 |     3.53 |    7.81 |   16.85 |                                                                                
+ controllers               |    6.89 |     0.69 |    1.02 |    7.34 |                                                                                
+  auth.js                  |   59.09 |    66.66 |      50 |    61.9 | 7-21                                                                           
+  dashboard.js             |    4.69 |        0 |       0 |    5.55 | 14-81,89-106,124-157,165-220,228-316,324-378,386-409                           
+  meetingController.js     |    5.49 |        0 |       0 |    5.78 | 13-128,133-168,176-216,224-234,242-251,259-284,289-392,397-459,464-492,497-539 
+  project.js               |    8.97 |        0 |       0 |    9.58 | 9-66,74-80,88-95,103-110,118-126,134-184,192-210                               
+  reports.js               |    8.33 |        0 |       0 |    8.33 | 17-90,96-150,156-193,199-218,224-237,243-252,258-292,298-327                   
+  sprint.js                |    5.55 |        0 |       0 |    5.88 | 6-76,81-87,92-161,166-184                                                      
+  task.js                  |    5.95 |        0 |       0 |    5.95 | 7-52,57-62,67-159,163-185,190-214                                              
+  userStory.js             |    7.27 |        0 |       0 |    7.69 | 6-59,64-75,80-112,117-133                                                      
+  validationController.js  |    3.07 |        0 |       0 |    3.31 | 15-187,195-256,264-325,333-382,390-408,416-484                                 
+ middlewares               |   72.22 |       60 |      80 |   74.28 |                                                                                
+  auth.js                  |   88.46 |    76.47 |     100 |   88.46 | 16,24,33                                                                       
+  errorHandler.js          |      30 |       25 |      50 |   33.33 | 16-38                                                                          
+ routes                    |    93.5 |      100 |   66.66 |    93.5 |                                                                                
+  auth.js                  |   69.23 |      100 |      50 |   69.23 | 9-13                                                                           
+  dashboard.js             |     100 |      100 |     100 |     100 |                                                                                
+  meeting.js               |     100 |      100 |     100 |     100 |                                                                                
+  project.js               |     100 |      100 |     100 |     100 |                                                                                
+  reports.js               |     100 |      100 |     100 |     100 |                                                                                
+  sprint.js                |     100 |      100 |     100 |     100 |                                                                                
+  task.js                  |     100 |      100 |     100 |     100 |                                                                                
+  user.js                  |   83.33 |      100 |     100 |   83.33 | 16                                                                             
+  userStories.js           |     100 |      100 |     100 |     100 |                                                                                
+  validation.js            |     100 |      100 |     100 |     100 |                                                                                
+ utils                     |   57.14 |       25 |      25 |   57.14 |                                                                                
+  AppError.js              |     100 |       50 |     100 |     100 | 2                                                                              
+  multer.js                |      25 |        0 |       0 |      25 | 7-11,18-27                                                                     
+ validators                |   16.94 |    11.11 |   11.11 |      18 |                                                                                
+  login.js                 |     100 |      100 |     100 |     100 |                                                                                
+  project.js               |       0 |        0 |       0 |       0 | 4-16                                                                           
+  report.js                |       0 |        0 |       0 |       0 | 4-19                                                                           
+  sprint.js                |       0 |        0 |       0 |       0 | 4-18                                                                           
+  user.js                  |   16.66 |        0 |       0 |      20 | 14-20                                                                          
+  userStory.js             |       0 |        0 |       0 |       0 | 4-17                                                                           
+  validateMeeting.js       |   14.28 |        0 |       0 |   16.66 | 15-35                                                                          
+  validateMeetingUpdate.js |      10 |        0 |       0 |   11.11 | 16-41                                                                          
+  validateValidation.js    |   16.66 |        0 |       0 |      20 | 11-17                                                                          
+---------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        3.83 s
+Ran all test suites.

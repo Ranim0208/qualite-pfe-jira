@@ -219,20 +219,30 @@ export const listReportVersions = async (req, res, next) => {
   }
 };
 
+// ==================== CONTRÔLE DU PROPRIÉTAIRE ====================
+const findOwnReport = async (reportId, userId) => {
+  const report = await Report.findById(reportId).populate("project");
+  if (!report) {
+    throw new AppError("NOT_FOUND", "Rapport introuvable", 404);
+  }
+  if (report.project?.student?.toString() !== userId) {
+    throw new AppError("FORBIDDEN", "Accès non autorisé", 403);
+  }
+  return report;
+};
+
 // ==================== METTRE À JOUR RAPPORT ====================
 export const updateReport = async (req, res, next) => {
   try {
-    const { reportId } = req.params;
-    const updates = req.body;
+    const report = await findOwnReport(req.params.reportId, req.auth.userId);
 
-    const updated = await Report.findByIdAndUpdate(reportId, updates, {
-      new: true,
-    });
-    if (!updated) {
-      throw new AppError("REP005", "Rapport non trouvé", 404);
-    }
+    // Seuls le titre et les notes sont modifiables
+    const { title, notes } = req.body;
+    if (title) report.title = title;
+    if (notes !== undefined) report.notes = notes;
+    await report.save();
 
-    res.status(200).json(updated);
+    res.status(200).json(report);
   } catch (error) {
     next(error);
   }
@@ -241,11 +251,8 @@ export const updateReport = async (req, res, next) => {
 // ==================== SUPPRIMER RAPPORT ====================
 export const deleteReport = async (req, res, next) => {
   try {
-    const { reportId } = req.params;
-    const deleted = await Report.findByIdAndDelete(reportId);
-    if (!deleted) {
-      throw new AppError("REP006", "Rapport non trouvé", 404);
-    }
+    const report = await findOwnReport(req.params.reportId, req.auth.userId);
+    await report.deleteOne();
 
     res.status(200).json({ message: "Rapport supprimé avec succès" });
   } catch (error) {

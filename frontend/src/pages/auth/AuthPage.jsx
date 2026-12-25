@@ -24,9 +24,9 @@ export default function AuthPage() {
       setToast({ message: "Welcome back!", type: "success" })
       const role = data.user.role
       setTimeout(() => {
-        if (role === "student") navigate("/student")
-        else if (role === "supervisor") navigate("/supervisor")
-        else if (role === "company") navigate("/company")
+        if (role === "student") void navigate("/student")
+        else if (role === "supervisor") void navigate("/supervisor")
+        else if (role === "company") void navigate("/company")
       }, 1500)
     } catch (err) {
       setToast({ message: err.response?.data?.message || "Login failed!", type: "error" })
@@ -87,9 +87,7 @@ export default function AuthPage() {
               onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
             />
 
-            <select
-              required
-              value={signupForm.role}
+            <select aria-label="Select your role" required value={signupForm.role}
               onChange={(e) => setSignupForm({ ...signupForm, role: e.target.value })}
             >
               <option value="" disabled hidden>Select your role</option>

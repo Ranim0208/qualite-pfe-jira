@@ -1,0 +1,9 @@
+cause,frequence,gravite,score_pondere,detail
+Promesses non attendues (SonarQube S9383),39,Majeur,117,Bug SonarQube MAJOR : erreur asynchrone silencieuse
+Règles ESLint non respectées,20,Mineur/Info,35,15 erreurs (Mineur) + 5 avertissements (Info)
+Fichiers trop complexes (complexité > 30),18,Majeur,54,"Freine chaque modification, risque de régression"
+URL de l'API écrite en dur,10,Mineur,20,Configuration mélangée au code
+Audits d'accessibilité échoués (Lighthouse),7,Majeur,21,Bloque une partie des utilisateurs
+"API exposée (route ouverte, CORS *, injection HTML)",3,Critique,12,"1 route ouverte, 1 CORS, 1 injection HTML"
+Autres bugs SonarQube (CSS dupliqué),1,Majeur,3,Propriété CSS déclarée deux fois (css:S4656)
+Aucun test automatisé (couverture 0 %),1,Critique,4,Constat global unique (docs/mesures/v0/couverture-tests-lecture.md)

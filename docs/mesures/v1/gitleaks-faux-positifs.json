@@ -1,0 +1,23 @@
+[
+    {
+        "RuleID":  "curl-auth-user",
+        "File":  "analyse/mesurer-B.ps1",
+        "StartLine":  57,
+        "Commit":  "64b79c83bbd6d332638f029ef0ba5f562103dee3",
+        "Fingerprint":  "64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:57"
+    },
+    {
+        "RuleID":  "curl-auth-user",
+        "File":  "analyse/mesurer-B.ps1",
+        "StartLine":  67,
+        "Commit":  "64b79c83bbd6d332638f029ef0ba5f562103dee3",
+        "Fingerprint":  "64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:67"
+    },
+    {
+        "RuleID":  "curl-auth-user",
+        "File":  "analyse/mesurer-B.ps1",
+        "StartLine":  82,
+        "Commit":  "64b79c83bbd6d332638f029ef0ba5f562103dee3",
+        "Fingerprint":  "64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:82"
+    }
+]

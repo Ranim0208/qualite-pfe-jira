@@ -1,0 +1,11 @@
+Commit mesure : 01a0cb9 (2026-12-06 16:37 UTC), version v1
+SonarQube projet : lignes 15822, bugs 30, vulnerabilites 1, code smells 110, complexite 1816, couverture 0.0 %
+SonarQube perimetre A (25 fichiers) : lignes 3987, bugs 0, vulnerabilites 0, code smells 26, complexite 462
+Problemes ouverts du perimetre A : 0 bugs, 0 vulnerabilites
+npm audit backend : toutes 30 (critiques 3), production 13
+npm audit frontend : toutes 18 (critiques 1), production 5
+ESLint frontend : 21 erreurs, 5 avertissements
+ECHEC : gitleaks (secrets)
+ECHEC : Scan des routes sans jeton
+Jest : Tests:       12 passed, 12 total
+Couverture : All files                  |   15.92 |     3.53 |    7.81 |   16.85 |

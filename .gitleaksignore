@@ -1,0 +1,4 @@
+# Faux positifs : appels curl de analyse/mesurer-B.ps1 qui lisent le jeton dans la variable d'environnement SONAR_READ. Aucune valeur secrete dans le depot.
+64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:57
+64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:67
+64b79c83bbd6d332638f029ef0ba5f562103dee3:analyse/mesurer-B.ps1:curl-auth-user:82

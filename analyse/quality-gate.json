@@ -1,0 +1,9 @@
+{
+  "nom": "qualite-pfe",
+  "etape": "cibles du contrat atteintes le 24/12/2026 pour les bugs et les vulnérabilités : aucun nouveau défaut n'est accepté.",
+  "conditions": [
+    { "metric": "bugs", "op": "GT", "error": "0", "cible_contrat": "0", "justification": "0 bug au 24/12, contre 30 au 21/12, après correction des périmètres C (PR #61), D (PR #73) et des pages communes (PR #83). Cible atteinte." },
+    { "metric": "vulnerabilities", "op": "GT", "error": "0", "cible_contrat": "0", "justification": "0 vulnérabilité au 24/12 après la limite de taille des fichiers (PR #63). Cible atteinte." },
+    { "metric": "coverage", "op": "LT", "error": "23", "cible_contrat": "50 % des lignes (valeur proposée)", "justification": "24,8 % au 24/12, contre 11,2 % au 21/12. Marge pour ne pas bloquer un petit ajout de code." }
+  ]
+}

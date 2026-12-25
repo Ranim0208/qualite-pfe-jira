@@ -1,4 +1,5 @@
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_BASE_URL } from "../config.js";
+const API = API_BASE_URL;
 
 const authHeaders = () => ({
   "Content-Type": "application/json",

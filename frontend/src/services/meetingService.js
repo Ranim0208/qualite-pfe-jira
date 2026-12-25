@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "../config.js";
 import axios from "axios";
 
-const BASE_URL = "http://localhost:5000/api/meetings";
+const BASE_URL = `${API_BASE_URL}/api/meetings`;
 
 const getAuthHeaders = () => ({
   headers: {

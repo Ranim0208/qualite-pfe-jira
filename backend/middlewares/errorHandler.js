@@ -12,6 +12,14 @@ export default function errorHandler(err, req, res, next) {
       details: err.details || [],
     });
   }
+    if (err.code === "LIMIT_FILE_SIZE") {
+    return res.status(413).json({
+      status: 413,
+      code: "FILE_TOO_LARGE",
+      message: "Le fichier dépasse la taille maximale de 5 Mo",
+      details: [],
+    });
+  }
 
   if (err.name === "CastError") {
     return res.status(400).json({

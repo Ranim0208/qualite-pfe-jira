@@ -44,7 +44,7 @@ export default function MeetingsPage() {
       window.location.href = "/";
       return;
     }
-    fetchData();
+    void fetchData();
   }, []);
 
   const fetchData = async () => {
@@ -151,7 +151,7 @@ export default function MeetingsPage() {
         addToast("Meeting planned ✓", "success");
       }
       closeModal();
-      fetchData();
+      void fetchData();
     } catch (err) {
       toastError(err); // use toastError logic
     }
@@ -162,7 +162,7 @@ export default function MeetingsPage() {
       await deleteMeetingByStudent(confirmId);
       addToast("Meeting deleted ✓", "success");
       setConfirmId(null);
-      fetchData();
+      void fetchData();
     } catch (err) {
       toastError(err);
     }

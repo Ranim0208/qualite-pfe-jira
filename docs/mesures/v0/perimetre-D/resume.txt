@@ -1,0 +1,11 @@
+Commit mesure : d6a2093 (2026-12-24 09:45 UTC), version v0-baseline
+SonarQube projet : lignes 15806, bugs 47, vulnerabilites 2, code smells 110, complexite 1807, couverture 0.0 %
+SonarQube perimetre D (27 fichiers) : lignes 3331, bugs 14, vulnerabilites 0, code smells 18, complexite 532
+Problemes ouverts du perimetre D : 14 bugs, 0 vulnerabilites
+npm audit backend : toutes 15 (critiques 4), production 14
+npm audit frontend : toutes 19 (critiques 2), production 5
+ESLint frontend (tout le frontend) : 21 erreurs, 5 avertissements
+ESLint perimetre D (17 fichiers) : 7 erreurs, 2 avertissements
+ECHEC : gitleaks (secrets)
+Routes /api/meetings et /api/validation protegees (refus 401 sans jeton) : 16 sur 16
+ECHEC : Tests et couverture (Jest)

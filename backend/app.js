@@ -28,7 +28,7 @@ const app = express();
 const __dirname = path.resolve();
 
 // ----------- CORE MIDDLEWARES -----------
-app.use(cors());
+app.use(cors({ origin: (process.env.CORS_ORIGIN || "http://localhost:5173,http://localhost:4173").split(",").map((o) => o.trim()) }));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
@@ -45,7 +45,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/users", userRoutes);
 // ----------- STATIC FILES -----------
 app.use("/generated", express.static(path.join(__dirname, "generated")));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 
 // ----------- HEALTH CHECK -----------
 app.get("/health", (req, res) =>

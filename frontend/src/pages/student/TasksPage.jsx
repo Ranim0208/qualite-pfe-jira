@@ -116,9 +116,10 @@ export default function TasksPage() {
         if (data && data.length === 1) setSelectedProject(data[0]._id);
       } catch (err) {
         console.error(err);
+        addToast("Failed to load projects", "error");
       }
     };
-    fetchProjects();
+    void fetchProjects();
   }, [role]);
 
   // ── load sprints when project changes ──
@@ -139,9 +140,10 @@ export default function TasksPage() {
         setTasks([]);
       } catch (err) {
         console.error(err);
+        addToast("Failed to load sprints", "error");
       }
     };
-    fetchSprints();
+    void fetchSprints();
   }, [selectedProject, urlUserStoryId]);
 
   // ── load user stories when sprint changes ──
@@ -161,9 +163,10 @@ export default function TasksPage() {
         setTasks([]);
       } catch (err) {
         console.error(err);
+        addToast("Failed to load user stories", "error");
       }
     };
-    fetchStories();
+    void fetchStories();
   }, [selectedSprint, urlUserStoryId]);
 
   // ── load tasks when user story changes ──
@@ -186,7 +189,7 @@ export default function TasksPage() {
   }, [selectedUserStory]);
 
   useEffect(() => {
-    fetchTasks();
+    void fetchTasks();
   }, [fetchTasks]);
 
   // ── STATS ──
@@ -209,7 +212,7 @@ export default function TasksPage() {
       addToast("Task created successfully! ✓", "success");
       setShowCreate(false);
       setCreateForm({ title: "", description: "" });
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to create task", "error");
     } finally {
@@ -238,7 +241,7 @@ export default function TasksPage() {
       await updateTask(selectedUserStory, activeTask._id, editForm);
       addToast("Task updated! ✓", "success");
       setShowEdit(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to update task", "error");
     } finally {
@@ -258,7 +261,7 @@ export default function TasksPage() {
       await deleteTask(selectedUserStory, activeTask._id);
       addToast("Task deleted.", "success");
       setShowDelete(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(err?.response?.data?.error || "Failed to delete task", "error");
     } finally {
@@ -276,6 +279,7 @@ export default function TasksPage() {
       const data = res?.data ?? res;
       setHistoryData(Array.isArray(data) ? data : []);
     } catch (err) {
+      console.error(err);
       addToast("Failed to load history", "error");
       setHistoryData([]);
     } finally {
@@ -305,7 +309,7 @@ export default function TasksPage() {
       await createValidation(activeTask._id, data);
       addToast(`Task successfully ${data.status.toLowerCase()} ✓`, "success");
       setShowEvaluate(false);
-      fetchTasks();
+      void fetchTasks();
     } catch (err) {
       addToast(
         err?.response?.data?.error || "Failed to evaluate task",
