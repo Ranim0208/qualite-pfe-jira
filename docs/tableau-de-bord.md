@@ -64,7 +64,16 @@ Sans défaut observé, seule une borne inférieure peut être donnée : elle dé
 
 ## Qualité à l'utilisation
 
-Tests avec des utilisateurs en cours. Protocole et grille : `docs/mesures/usage/`.
+Cinq participants, sept scénarios chacun, sur le staging local (24 et 25/12/2026). Non mesurée à l'état zéro : il n'y a donc pas de comparaison avant / après.
+
+| Caractéristique | Mesure | Résultat | Cible | Cible atteinte ? |
+|---|---|---|---|---|
+| Efficacité | Scénarios réussis | 34 sur 35 (97 %) | ≥ 80 % | Oui |
+| Efficience | Durée médiane : connexion / tâche / réunion | 20 s / 18 s / 40 s | < 30 s / 2 min / 3 min | Oui |
+| Satisfaction | Moyenne de trois notes | 4,4 sur 5 | ≥ 4 | Oui |
+| Protection contre les erreurs | Erreurs bloquantes | 0 | 0 | Oui |
+
+Difficultés relevées et limites : `docs/mesures/usage/resultats.md`.
 
 ## Ce qui n'a pas changé
 

@@ -19,7 +19,7 @@ P2;3 Création d'une tâche;oui;18;non;
 P2;4 Changement de statut;oui;15;non;
 P2;5 Dépôt d'un rapport;oui;29;non;
 P2;6 Planification d'une réunion;oui;48;non;
-P2;7 Validation d'une tâche;oui;53;non;
+P2;7 Validation d'une tâche;non;53;non;validation non effectuée, aucune trace dans la base
 P3;1 Connexion;oui;8;non;
 P3;2 Création d'un projet;oui;19;non;
 P3;3 Création d'une tâche;oui;11;non;

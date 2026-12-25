@@ -12,15 +12,22 @@ Ce protocole mesure la qualité à l'utilisation (ISO/IEC 25019) sur l'environne
 ## Participants
 
 - Au moins 5 personnes extérieures à l'équipe, sans nom dans les résultats (P1 à P5).
+- P1 et P2 ont testé le 24/12/2026, P3, P4 et P5 le 25/12/2026.
 - P0 est un essai pilote. Les 7 scénarios ont d'abord été déroulés par un script, puis chronométrés par un membre de l'équipe sur le staging, le 24/12/2026. Il vérifie le protocole et **n'entre pas dans les résultats**.
 
 ## Conditions identiques pour tous
 
 - Même version de l'application, lancée avec `infra/staging.env`.
-- Trois comptes neufs par participant : `etudiantN`, `encadrantN` et `entrepriseN` (`@test.com`), créés par `creer-comptes-test.ps1`.
+- Trois comptes neufs par participant : `etudiantN`, `encadrantN` et `entrepriseN` (`@test.com`). P1 et P2 utilisent les comptes 1 et 2, créés par `creer-comptes-test.ps1` ; P3, P4 et P5 utilisent les comptes 6, 7 et 8.
 - Même fichier PDF à déposer, préparé sur le bureau.
 - Fenêtre de navigation privée, page de connexion déjà ouverte.
 - Feuille remise au participant : son adresse `etudiantN@test.com`, celle de son encadrant `encadrantN@test.com` et le mot de passe de test.
+
+## Chronométrage
+
+- P1 et P2 : chronomètre manuel, durées saisies dans `grille.csv`.
+- P3, P4 et P5 : script `chrono.ps1`, qui mesure la durée et garde l'heure de début et de fin de chaque scénario dans `journal-essais.csv`.
+- Une première saisie pour P3, P4 et P5 a été retirée le 25/12/2026 (commit `17247aa`), car la base du staging ne la confirmait pas. Les tests ont été refaits avec le script.
 
 ## Règles pour l'observateur
 
@@ -71,3 +78,5 @@ Les résultats bruts sont conservés dans `grille.csv` et `satisfaction.csv`. Un
 - Petit échantillon (5 personnes) : les résultats décrivent ces participants et ne se généralisent pas.
 - Interface en anglais et consignes en français : une partie des hésitations peut venir de la langue.
 - Staging local : les durées ne tiennent pas compte d'un réseau réel.
+- Deux méthodes de chronométrage : les durées de P1 et P2 sont moins précises que celles de P3 à P5.
+- P3 est nettement plus rapide que les autres (connexion en 8 s) : une connaissance préalable de l'application n'est pas exclue.
