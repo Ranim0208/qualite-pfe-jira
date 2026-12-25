@@ -4,14 +4,15 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 
 ## Indicateurs, objectifs et mesures
 
-| Domaine                | Indicateur                      | Objectif                                      | Avant (v0)                          | Après (v1)                 |
-| ---------------------- | ------------------------------- | --------------------------------------------- | ----------------------------------- | -------------------------- |
-| Sécurité               | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                          |
-| Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                  |
-| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 82 réussis sur 83 (1 todo) |
-| Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                 |
-| Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                |
-| Satisfaction           | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | Non mesurée                |
+| Domaine                | Indicateur                      | Objectif                                      | Avant (v0)                          | Après (v1)                  |
+| ---------------------- | ------------------------------- | --------------------------------------------- | ----------------------------------- | --------------------------- |
+| Sécurité               | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                           |
+| Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                   |
+| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 82 réussis sur 83 (1 todo)  |
+| Fiabilité              | Disponibilité sur staging       | Au moins 99 % sur la période définie          | Non mesurée                         | Non mesurée (staging local) |
+| Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                  |
+| Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                 |
+| Satisfaction           | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | Non mesurée                 |
 
 ## Indicateurs de code mesurés par outil
 
@@ -46,7 +47,7 @@ Mesure « après » : commit `1228540` (`docs/mesures/v1/perimetre-D/`).
 - **0 secret** : un secret publié dans Git reste dans l'historique ; contrôle par gitleaks en CI.
 - **Couverture 50 % et complexité 30** : propositions de l'équipe, pas des valeurs imposées par une norme.
 
-Référence : ISO/IEC 25010:2023 pour la qualité du produit. Les termes de qualité à l'utilisation (efficacité, efficience, satisfaction) suivent l'édition 2011.
+Références : ISO/IEC 25010:2023 pour la qualité du produit ; ISO/IEC 25019:2023 pour la qualité à l'utilisation, avec le vocabulaire de l'édition 2011 (efficacité, efficience, satisfaction), comme dans le rapport (section 1.4).
 
 ## Règles de mesure
 
@@ -84,4 +85,4 @@ Référence : ISO/IEC 25010:2023 pour la qualité du produit. Les termes de qual
 - Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (mesure du 6 décembre 2026, à mettre à jour après la re-mesure finale ; périmètre D re-mesuré le 24 décembre 2026). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
 - Routes protégées : scan de toutes les routes de l'API sans jeton, hors inscription et connexion, publiques par conception (`docs/mesures/v0/scan-routes-sans-token.csv` et `docs/mesures/v1/scan-routes-sans-token.csv`).
 - Tests : au 24 décembre 2026 (commit `1228540`), 82 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 31,59 % des lignes et 29,92 % des instructions, encore sous la cible proposée de 50 %.
-- La disponibilité sur staging, l'ergonomie, l'efficience et la satisfaction demandent un environnement de staging et des tests utilisateurs, qui ne sont pas encore en place.
+- Un staging local existe (PR #81) et les tests utilisateurs sont en cours. La disponibilité, les tâches réussies, les durées et la satisfaction ne sont pas encore reportées dans ce contrat.
