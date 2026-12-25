@@ -58,3 +58,11 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Rejeté** : convertir les alertes SonarQube en défauts Sigma, car le nombre d'opportunités n'est pas défini.
 - **Limite constatée** : l'IA peut affirmer quelque chose de faux avec assurance. Elle indiquait que l'adresse de l'API n'était plus écrite en dur, alors que 7 fichiers la gardaient. Corrigé après une recherche dans tout le code (PR #59).
 - **Ce que nous avons appris** : demander la preuve de chaque affirmation (commit, fichier, commande) et tester le code avant de le garder.
+
+## Docker, IaC, sécurité, tests et mesures du périmètre A (DevOps) : Mehdi
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : guidage pas à pas des commandes Git et Docker ; proposition des Dockerfiles, de `compose.yaml`, des fichiers d'environnement, des jobs CI (images, npm audit, Trivy), des tests métier de A, des scripts de mesure, des documents d'analyse, des brouillons du rapport et du scénario de la vidéo.
+- **Ce que j'ai fait** : appliqué les modifications, exécuté les commandes sur ma machine, vérifié les résultats et ouvert les PR.
+- **Vérifications** : démarrage des conteneurs, droits et persistance du dossier `uploads`, tests Jest, scans Trivy, CI verte et relecture par un autre membre.
+- **Erreurs de l'IA relevées** : le premier Dockerfile du backend copiait tout le dossier, refusé par le Quality Gate (règle S6470, corrigé) ; une ligne du script `mesurer.sh` était signalée par gitleaks comme un secret (faux positif, commande réécrite).
