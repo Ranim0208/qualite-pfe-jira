@@ -69,3 +69,20 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Ce que j'ai fait** : appliqué les modifications, exécuté les commandes sur ma machine, vérifié les résultats et ouvert les PR.
 - **Vérifications** : démarrage des conteneurs, droits et persistance du dossier `uploads`, tests Jest, scans Trivy, CI verte et relecture par un autre membre.
 - **Erreurs de l'IA relevées** : le premier Dockerfile du backend copiait tout le dossier, refusé par le Quality Gate (règle S6470, corrigé) ; une ligne du script `mesurer.sh` était signalée par gitleaks comme un secret (faux positif, commande réécrite).
+
+## Périmètre C, DORA, CI/CD et rapport
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : guidage pas à pas des commandes Git, PowerShell, Docker et SonarQube ; adaptation du script de mesure (`mesurer-C.ps1`) ; tests du périmètre C (`perimetre-C.test.js`) et corrections de C (8 promesses non attendues, B2, B3, B4) ; Pareto étendu à C et D, Ishikawa de C, gaspillages Lean ; DORA à l'état zéro et après le pipeline (`dora_v1.py`) ; publication des images dans GHCR, `deploy.sh`, test de fumée et documentation des échecs du pipeline ; brouillon des parties du rapport.
+- **Ce que nous avons fait** : exécuté toutes les commandes sur nos machines, appliqué les modifications, ouvert les PR et lancé les exécutions sur GitHub Actions.
+- **Vérifications** : tests Jest (65 réussis, puis la suite complète), mesures SonarQube du périmètre C avant et après, CI verte sur chaque PR, déploiement rouge avec panne simulée (exécution n° 130) puis vert (n° 129 et 132), captures du registre. Aucun jeton n'est partagé avec l'outil ni versionné.
+- **Gardé** : le code qui passe les tests, le build et le Quality Gate ; les chiffres sortis de commandes rejouables.
+- **Erreurs de l'IA relevées** :
+  - Elle présentait CD1 à CD3 comme bloquées par d'autres membres, alors que le plan nous les confiait. Nous l'avons constaté avec le message de l'équipe, puis fait le travail.
+  - Pour le DORA après pipeline, le script comptait 10 publications d'images ; l'onglet Actions en montre 5, car les exécutions annulées n'ont rien publié. Le chiffre a été corrigé à partir de l'onglet Actions.
+  - Le premier lancement de `deploy.sh` et le premier test de fumée ont dû être corrigés après un premier essai (appel par `bash`, route de test).
+  - Elle supposait un manque de mémoire pour SonarQube ; le journal montrait un problème de réseau Docker (conteneur à recréer).
+  - Elle lisait un état ancien de `develop` (un `git fetch` périmé) avant d'être corrigée par une relecture du dépôt distant.
+- **Limite constatée** : sur les 8 correctifs du périmètre C, la règle SonarQube est satisfaite par `void`, sans changer le comportement (les fonctions avaient déjà leur `try/catch`) ; nous l'avons écrit tel quel dans `docs/mesures/v1-C/comparaison-C.md`. De même, le taux de livraisons problématiques de 8,9 % après pipeline compte du travail planifié comme des échecs : il est à lire avec ses limites (`docs/dora.md`).
+- **Ce que nous avons appris** : vérifier le chiffre dans la source (l'onglet Actions, `git log`, la sortie de la commande) avant de le publier, même quand il sort d'un script.
+
