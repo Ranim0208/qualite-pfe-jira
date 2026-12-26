@@ -43,11 +43,12 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 ## Périmètre D (Réunions, Validations) : Maycem
 
 - **Outil** : Claude (Anthropic).
-- **Tâches** : guidage pas à pas des commandes Git, Docker et SonarQube ; adaptation du script de mesure (`mesurer-D.ps1`) ; correction des 14 bugs S9383 ; lignes du plan d'action ; repérage du défaut d'accès aux réunions (V3), test et correction ; job gitleaks et règle d'exception ; textes des PR.
+- **Tâches** : guidage pas à pas des commandes Git, Docker et SonarQube ; adaptation du script de mesure (`mesurer-D.ps1`) ; correction des 14 bugs S9383 ; lignes du plan d'action ; contrôle d'accès aux réunions (`getMeeting`, `listMeetings`) et tests ; job gitleaks et règle d'exception ; diagramme d'Ishikawa D et script du diagramme B ; rédaction de parties du rapport ; textes des PR.
 - **Ce que j'ai fait** : exécuté les commandes, appliqué les modifications, vérifié les résultats et envoyé les PR.
-- **Vérifications** : mesures SonarQube, `npm run build`, test V3 en échec avant correction puis réussi, suite complète (70 réussis, 1 todo).
+- **Vérifications** : mesures SonarQube et Lighthouse, `npm run build`, tests d'accès en échec avant correction puis réussis, suite complète (100 réussis, 1 todo).
 - **Erreur de l'IA relevée** : elle annonçait 7 fichiers à corriger ; `git diff --stat` en montre 6.
-- **Limite** : `listMeetings` n'est pas encore corrigé.
+- **Proposition rejetée** : elle proposait de citer ISO/IEC 25010:2011 dans le contrat, alors que le rapport utilise l'édition 2023. Corrigé après comparaison avec le rapport.
+- **Limite** : `getMyMeetings` renvoie encore toutes les réunions aux encadrants.
 
 ## CI, Quality Gate, Sigma, corrections et rapport (périmètre B et CI)
 
