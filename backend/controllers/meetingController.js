@@ -216,6 +216,22 @@ export const validateMeetingContent = async (req, res, next) => {
     next(err);
   }
 };
+// Seuls les membres du projet et l'administrateur peuvent voir ses réunions
+const verifierMembre = async (projectId, auth) => {
+  const project = await Project.findById(projectId);
+  const membres = {
+    student: project?.student,
+    supervisor: project?.supervisor,
+    company: project?.company,
+  };
+  if (auth.role !== "admin" && String(membres[auth.role]) !== auth.userId) {
+    throw new AppError(
+      "FORBIDDEN",
+      "Accès refusé aux réunions de ce projet",
+      403,
+    );
+  }
+};
 
 /**
  * List meetings for a project (students and encadrants can view)
@@ -223,6 +239,7 @@ export const validateMeetingContent = async (req, res, next) => {
 export const listMeetings = async (req, res, next) => {
   try {
     const { projectId } = req.params;
+    await verifierMembre(projectId, req.auth);
     const meetings = await Meeting.find({ project: projectId })
       .sort("-date")
       .populate("plannedBy", "name email")
