@@ -22,12 +22,12 @@ python analyse/analyse_pareto_dora.py --backend ../pfe-backend --frontend ../Fro
 
 | Indicateur DORA | Backend | Frontend | Comment c'est calculé |
 |-----------------|---------|----------|-----------------------|
-| **Fréquence de déploiement** | 0 automatisé | 0 automatisé | Aucun tag, aucune release, aucun pipeline (`.github/`), aucun `Dockerfile` dans l'historique. Seule mise en service : la démonstration de fin de projet, **1 fois en environ 4 mois** (date exacte à confirmer avec Mehdi). |
+| **Fréquence de déploiement** | 0 automatisé | 0 automatisé | Aucun tag, aucune release, aucun pipeline (`.github/`), aucun `Dockerfile` dans l'historique. Seule mise en service : la démonstration de fin de projet, **1 fois en environ 4 mois** (date non tracée dans Git). |
 | **Délai de mise en production** (commit → état livrable) | médiane **6 min**, max 24,1 h | médiane **< 1 min**, max 6,1 h | « État livrable » = fusionné dans `main`, faute de production. Délai = date de fusion de la PR − date de chaque commit qu'elle apporte. |
 | **Taux de déploiements problématiques** | **5 / 19 = 26 %** (IC 95 % : 12 à 49 %) | **4 / 25 = 16 %** (IC 95 % : 6 à 35 %) | Une livraison (PR) est problématique si un commit correctif (`fix`, `correction`, `Delete .env`…) modifie ses fichiers dans les 48 h. Chaque correctif est attribué à une seule PR, la plus récente. **Total : 9 / 44 = 20 %** (IC 95 % : 11 à 35 %), environ une livraison sur cinq. Les intervalles sont larges : avec si peu de livraisons, on ne peut pas affirmer que le backend est plus fragile que le frontend. |
 | **Temps de rétablissement** | médiane **6,1 h** | médiane **10,6 h** | Durée entre la fusion problématique et son premier correctif. |
 
-### Livraisons problématiques détectées (à valider par l'équipe)
+### Livraisons problématiques détectées par la règle de calcul
 
 | Dépôt | PR fusionnée | Correctif | Délai |
 |-------|--------------|-----------|-------|
@@ -58,9 +58,52 @@ Un fichier `.env` contenant des **secrets** (`JWT_SECRET`, chaîne de connexion 
 
 ## Limites
 
-- **Fréquence de déploiement** : déduite de l'absence d'outillage. La date de la démonstration est à confirmer avec Mehdi.
-- **Échecs détectés par les messages de commit** : un correctif mal nommé (« r », « message ») est invisible, et un commit qualifié de « fix » peut ne pas corriger une livraison précédente. Les 9 cas sont listés ci-dessus pour que l'équipe les valide un par un.
+- **Fréquence de déploiement** : déduite de l'absence d'outillage. La date de la démonstration n'est pas tracée dans Git.
+- **Échecs détectés par les messages de commit** : un correctif mal nommé (« r », « message ») est invisible, et un commit qualifié de « fix » peut ne pas corriger une livraison précédente. Les 9 cas sont listés ci-dessus pour pouvoir être vérifiés un par un.
 - **Fenêtre de 48 h** : c'est un choix, testé. Avec 24 h, le résultat est identique (9 / 44) ; avec 72 h, il passe à 10 / 44 (23 %, un correctif de plus dans le backend). Le résultat est donc stable (`sensibilite_fenetre` dans `dora.json`).
 - **Petits échantillons** : 19 et 25 livraisons, 5 et 4 échecs. Les médianes de rétablissement (6,1 h et 10,6 h) reposent sur 5 et 4 cas : à lire comme un ordre de grandeur.
 - **Périodes très différentes** : 129 jours pour le backend, 11 jours calendaires pour le frontend. On ne compare pas les fréquences entre dépôts.
-- **Comparaison v1** : à refaire après la mise en place du pipeline, sur l'historique de ce dépôt, avec les mêmes définitions (fusion = livraison, correctif sous 48 h = échec).
+- **Comparaison v1** : faite plus bas (section « DORA v1 »), sur l'historique de ce dépôt.
+
+## DORA v1 : après la mise en place du pipeline (K7)
+
+> Données : `docs/mesures/analyse/dora-v1.json`. Script : `analyse/dora_v1.py`. Mêmes définitions que le v0 (fusion de PR = livraison, correctif sous 48 h touchant les mêmes fichiers = échec), appliquées à la branche `develop` de **ce** dépôt, du 05/12/2026 au 25/12/2026 (19 jours).
+
+```bash
+git fetch origin
+python analyse/dora_v1.py --depot . --branche origin/develop --main origin/main
+```
+
+| Indicateur | v0 (dépôts d'origine) | v1 (ce dépôt) | Lecture |
+|---|---|---|---|
+| **Fréquence de déploiement** | 0 automatisé (1 démonstration en 4 mois) | **5 publications d'images réussies** au 25/12 à midi : 2 sur `develop` (exécutions n° 119 et 127) et 3 sur `main` (n° 129, 130 et 132) ; **2 déploiements staging réussis** : n° 129 (fusion de la PR #101) et n° 132 (lancement manuel) | Le pipeline publie l'image à chaque fusion, sauf si une fusion plus récente annule l'exécution. Période trop courte pour parler de fréquence. |
+| **Délai de mise en production** (médiane commit → fusion) | 6 min (backend), moins d'1 min (frontend) | **0,4 h (24 min)**, max 43 h | Le délai augmente : c'est voulu. La CI (9 min) et la relecture s'intercalent entre le dernier commit et la fusion. |
+| **Attente avant fusion** (dernier commit → fusion) | 2,5 min | **18,4 min** | Mesure indirecte de la relecture. |
+| **PR fusionnées par l'auteur de leurs commits** | 41 / 44 (93 %) | **55 / 90 (61 %)** | Net recul de l'auto-fusion. Un « Approve » n'est pas visible dans l'historique Git : il faut les captures des PR. |
+| **Taux de déploiements problématiques** | 9 / 44 = **20 %** (IC 95 % : 11 à 35 %) | **8 / 90 = 8,9 %** (IC 95 % : 5 à 17 %) | Baisse apparente. Les intervalles se chevauchent (11 à 17 %) : on ne peut pas affirmer que le taux a baissé. |
+| **Temps de rétablissement** (médiane) | 6,1 h (backend), 10,6 h (frontend) | **7,8 h** | Du même ordre. Les cas sont peu nombreux (8). |
+
+La fenêtre de 24, 48 ou 72 h donne le même résultat : 8 / 90.
+
+**Écart avec le script.** `dora-v1.json` indique 10 publications, car le script compte les fusions depuis l'ajout du job `publish`. Les valeurs du tableau viennent de l'onglet Actions : les exécutions annulées n'ont rien publié.
+
+### Les 8 livraisons classées « problématiques » par la règle de calcul
+
+| PR fusionnée | Correctif |
+|---|---|
+| #9 `fix/route-users-auth` | `e1f1c03` URL de l'API configurable (B) |
+| #11 `fix/accessibilite-b` | `a143d5b` appels `navigate()` non attendus (S9383) |
+| #50 `docs/sigma` | `29efa93` script Sigma : routes lues dans les fichiers, test de McNemar |
+| #54 `test/perimetre-c-t1` | `372fd84` échappement du titre (B4) |
+| #60 `fix/tasks-regex-b4` | `7712add` `deleteTask` (B2, B3) |
+| #59 `fix/adresse-api-unique` | `039d113` promesses des pages communes (S9383) |
+| #85 `feature/s2-npm-audit` | `dae74db` failles Trivy des images |
+| #91 `feature/s3-trivy` | `7ccf5d6` lancement de `deploy.sh` et test de fumée (commit de la PR #92, avant sa fusion) |
+
+### Limites de la v1
+
+- **Les « échecs » sont en grande partie du travail prévu.** Sur les 8, sept sont des corrections ou améliorations planifiées dans le plan d'action (URL de l'API, S9383, B4, B2 et B3, script Sigma, Trivy), faites dans une PR voisine : la règle « correctif sur les mêmes fichiers sous 48 h » les compte comme des échecs alors qu'aucune livraison n'a cassé. Le huitième, `7ccf5d6`, est rattaché à la #91 parce qu'il touche `ci.yml`, mais il corrige le déploiement ajouté par la #92, avant la fusion de celle-ci. Aucun des 8 cas ne signale donc une livraison fusionnée en panne. Le taux de 8,9 % **surestime** donc l'instabilité, et la comparaison avec le v0 reste approximative.
+- **Période courte** : 19 jours, 90 PR, dont la plupart en phase de mesure et de documentation. La fréquence de déploiement n'est pas comparable à celle d'un produit en exploitation.
+- **Déploiements vers un staging éphémère** (voir `docs/deploiement.md`) : deux déploiements réussis (n° 129 et 132) et une exécution rouge de démonstration (panne simulée, n° 130), qui n'est pas un échec de livraison.
+- **Relecture non mesurable ici** : l'API de GitHub n'est pas accessible depuis l'outil d'analyse. Les approbations se prouvent par les captures de PR (`docs/preuves/`).
+- **Un seul dépôt, une seule équipe** : on compare deux projets d'équipes différentes, avec des définitions identiques mais des pratiques différentes.

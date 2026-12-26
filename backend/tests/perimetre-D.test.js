@@ -2,12 +2,13 @@ import { jest } from "@jest/globals";
 import request from "supertest";
 
 // Fausses versions des modèles : aucune base de données n'est nécessaire.
-const Meeting = { findById: jest.fn() };
+const Meeting = { findById: jest.fn(), find: jest.fn() };
 const Project = { findById: jest.fn() };
 jest.unstable_mockModule("../models/meeting.js", () => ({ Meeting }));
 jest.unstable_mockModule("../models/project.js", () => ({ Project }));
 
-const { getMeeting } = await import("../controllers/meetingController.js");
+const { getMeeting, listMeetings } =
+  await import("../controllers/meetingController.js");
 const { default: app } = await import("../app.js");
 
 // Imite Meeting.findById(...).populate(...)
@@ -63,5 +64,34 @@ describe("Routes du périmètre D sans jeton", () => {
   test("GET /api/validation répond 401", async () => {
     const r = await request(app).get("/api/validation");
     expect(r.status).toBe(401);
+  });
+});
+describe("Liste des réunions d'un projet (listMeetings)", () => {
+  const lister = async (userId, role) => {
+    const res = { json: jest.fn() };
+    const next = jest.fn();
+    await listMeetings(
+      { params: { projectId: "p1" }, auth: { userId, role } },
+      res,
+      next,
+    );
+    return { res, next };
+  };
+
+  beforeEach(() => {
+    const q = requeteMongo([]);
+    q.sort = () => q;
+    Meeting.find.mockReturnValue(q);
+  });
+
+  test("refuse un étudiant d'un autre projet", async () => {
+    const { res, next } = await lister("etu2", "student");
+    expect(next.mock.calls[0]?.[0]).toMatchObject({ statusCode: 403 });
+    expect(res.json).not.toHaveBeenCalled();
+  });
+
+  test("autorise l'encadrant du projet", async () => {
+    const { res } = await lister("enc1", "supervisor");
+    expect(res.json).toHaveBeenCalledWith([]);
   });
 });

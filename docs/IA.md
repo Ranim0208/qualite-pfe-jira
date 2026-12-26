@@ -43,18 +43,46 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 ## Périmètre D (Réunions, Validations) : Maycem
 
 - **Outil** : Claude (Anthropic).
-- **Tâches** : guidage pas à pas des commandes Git, Docker et SonarQube ; adaptation du script de mesure (`mesurer-D.ps1`) ; correction des 14 bugs S9383 ; lignes du plan d'action ; repérage du défaut d'accès aux réunions (V3), test et correction ; job gitleaks et règle d'exception ; textes des PR.
+- **Tâches** : guidage pas à pas des commandes Git, Docker et SonarQube ; adaptation du script de mesure (`mesurer-D.ps1`) ; correction des 14 bugs S9383 ; lignes du plan d'action ; contrôle d'accès aux réunions (`getMeeting`, `listMeetings`) et tests ; job gitleaks et règle d'exception ; diagramme d'Ishikawa D et script du diagramme B ; rédaction de parties du rapport ; textes des PR.
 - **Ce que j'ai fait** : exécuté les commandes, appliqué les modifications, vérifié les résultats et envoyé les PR.
-- **Vérifications** : mesures SonarQube, `npm run build`, test V3 en échec avant correction puis réussi, suite complète (70 réussis, 1 todo).
+- **Vérifications** : mesures SonarQube et Lighthouse, `npm run build`, tests d'accès en échec avant correction puis réussis, suite complète (100 réussis, 1 todo).
 - **Erreur de l'IA relevée** : elle annonçait 7 fichiers à corriger ; `git diff --stat` en montre 6.
-- **Limite** : `listMeetings` n'est pas encore corrigé.
+- **Proposition rejetée** : elle proposait de citer ISO/IEC 25010:2011 dans le contrat, alors que le rapport utilise l'édition 2023. Corrigé après comparaison avec le rapport.
+- **Limite** : `getMyMeetings` renvoie encore toutes les réunions aux encadrants.
 
 ## CI, Quality Gate, Sigma, corrections et rapport (périmètre B et CI)
 
 - **Outil** : Claude (Anthropic).
-- **Tâches** : aide à l'écriture du pipeline GitHub Actions et du Quality Gate, du script `sigma/sigma.py`, des corrections de sécurité et des tests du périmètre B, aide à la rédaction et à la relecture du rapport.
+- **Tâches** : aide à l'écriture du pipeline GitHub Actions et du Quality Gate, du script `sigma/sigma.py`, des corrections de sécurité et des tests du périmètre B, aide à la rédaction et à la relecture du rapport ; préparation du protocole des tests utilisateurs, du script `chrono.ps1` et de la lecture des résultats ; mise en forme du tableau de bord, du plan d'action et de la correction de `docs/dora.md` ; relecture des PR de l'équipe.
+- **Ce que j'ai fait** : lancé les mesures sur ma machine, fait passer les tests aux participants, appliqué et vérifié les modifications, ouvert et relu les PR.
 - **Gardé** : le code qui passe les tests, le build et l'analyse SonarQube de la CI.
 - **Modifié** : le pipeline, complété après lecture des premières exécutions (export des anomalies, couverture limitée au backend, détail du Quality Gate).
 - **Rejeté** : convertir les alertes SonarQube en défauts Sigma, car le nombre d'opportunités n'est pas défini.
 - **Limite constatée** : l'IA peut affirmer quelque chose de faux avec assurance. Elle indiquait que l'adresse de l'API n'était plus écrite en dur, alors que 7 fichiers la gardaient. Corrigé après une recherche dans tout le code (PR #59).
+- **Autre erreur relevée** : le brouillon du rapport indiquait une complexité de 39 pour `reports.js` après correction. La re-mesure finale donne 42 ; le rapport a été corrigé.
 - **Ce que nous avons appris** : demander la preuve de chaque affirmation (commit, fichier, commande) et tester le code avant de le garder.
+
+## Docker, IaC, sécurité, tests et mesures du périmètre A (DevOps) : Mehdi
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : guidage pas à pas des commandes Git et Docker ; proposition des Dockerfiles, de `compose.yaml`, des fichiers d'environnement, des jobs CI (images, npm audit, Trivy), des tests métier de A, des scripts de mesure, des documents d'analyse, des brouillons du rapport et du scénario de la vidéo.
+- **Ce que j'ai fait** : appliqué les modifications, exécuté les commandes sur ma machine, vérifié les résultats et ouvert les PR.
+- **Vérifications** : démarrage des conteneurs, droits et persistance du dossier `uploads`, tests Jest, scans Trivy, CI verte et relecture par un autre membre.
+- **Erreurs de l'IA relevées** : le premier Dockerfile du backend copiait tout le dossier, refusé par le Quality Gate (règle S6470, corrigé) ; une ligne du script `mesurer.sh` était signalée par gitleaks comme un secret (faux positif, commande réécrite).
+
+## Périmètre C, DORA, CI/CD et rapport : Ryned
+
+- **Outil** : Claude (Anthropic).
+- **Tâches** : guidage pas à pas des commandes Git, PowerShell, Docker et SonarQube ; adaptation du script de mesure (`mesurer-C.ps1`) ; tests du périmètre C (`perimetre-C.test.js`) et corrections de C (8 promesses non attendues, B2, B3, B4) ; Pareto étendu à C et D, Ishikawa de C, gaspillages Lean ; DORA à l'état zéro et après le pipeline (`dora_v1.py`) ; publication des images dans GHCR, `deploy.sh`, test de fumée et documentation des échecs du pipeline ; brouillon des parties du rapport.
+- **Ce que nous avons fait** : exécuté toutes les commandes sur nos machines, appliqué les modifications, ouvert les PR et lancé les exécutions sur GitHub Actions.
+- **Vérifications** : tests Jest (65 réussis, puis la suite complète), mesures SonarQube du périmètre C avant et après, CI verte sur chaque PR, déploiement rouge avec panne simulée (exécution n° 130) puis vert (n° 129 et 132), captures du registre. Aucun jeton n'est partagé avec l'outil ni versionné.
+- **Gardé** : le code qui passe les tests, le build et le Quality Gate ; les chiffres sortis de commandes rejouables.
+- **Erreurs de l'IA relevées** :
+  - Elle présentait CD1 à CD3 comme bloquées par d'autres membres, alors que le plan nous les confiait. Nous l'avons constaté avec le message de l'équipe, puis fait le travail.
+  - Pour le DORA après pipeline, le script comptait 10 publications d'images ; l'onglet Actions en montre 5, car les exécutions annulées n'ont rien publié. Le chiffre a été corrigé à partir de l'onglet Actions.
+  - Le premier lancement de `deploy.sh` et le premier test de fumée ont dû être corrigés après un premier essai (appel par `bash`, route de test).
+  - Elle supposait un manque de mémoire pour SonarQube ; le journal montrait un problème de réseau Docker (conteneur à recréer).
+  - Elle lisait un état ancien de `develop` (un `git fetch` périmé) avant d'être corrigée par une relecture du dépôt distant.
+- **Limite constatée** : sur les 8 correctifs du périmètre C, la règle SonarQube est satisfaite par `void`, sans changer le comportement (les fonctions avaient déjà leur `try/catch`) ; nous l'avons écrit tel quel dans `docs/mesures/v1-C/comparaison-C.md`. De même, le taux de livraisons problématiques de 8,9 % après pipeline compte du travail planifié comme des échecs : il est à lire avec ses limites (`docs/dora.md`).
+- **Ce que nous avons appris** : vérifier le chiffre dans la source (l'onglet Actions, `git log`, la sortie de la commande) avant de le publier, même quand il sort d'un script.
+

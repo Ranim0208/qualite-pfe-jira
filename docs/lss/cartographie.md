@@ -43,11 +43,11 @@ flowchart TD
   Dep --> Sm["Test de fumée (CD3)"]
 ```
 
-La publication, le déploiement et le test de fumée sont développés sur la branche `feature/cd-deploiement`, pas encore fusionnée au 24/12/2026.
+La publication, le déploiement et le test de fumée sont en place depuis le 25/12/2026 (PR #92). Le staging est éphémère : il s'arrête à la fin du job.
 
 ## Ce que le pipeline remplace
 
-| Étape manuelle | Remplacée par | État au 24/12/2026 |
+| Étape manuelle | Remplacée par | État au 25/12/2026 |
 |---|---|---|
 | Vérifier que le code compile et marche | jobs `frontend` et `backend-tests` | en place |
 | Mesurer la qualité à la main | job `sonarqube` avec Quality Gate | en place |
@@ -55,7 +55,7 @@ La publication, le déploiement et le test de fumée sont développés sur la br
 | Vérifier les dépendances | job `audit` | en place |
 | Construire et démarrer l'application | job `images` | en place |
 | Relecture facultative | protection de `develop` (1 approbation et CI verte) | en place |
-| Mise en service | registre, `deploy.sh`, test de fumée | en cours (CD1 à CD3) |
+| Mise en service | registre, `deploy.sh`, test de fumée | en place (CD1 à CD3) |
 
 ## Gains attendus sur les gaspillages (voir `docs/lss/gaspillages.md`)
 
