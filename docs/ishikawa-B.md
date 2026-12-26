@@ -17,4 +17,4 @@
 
 Aucune **barrière automatique ni relecture** n'existait avant la fusion du code : rien ne forçait à vérifier routes, CORS et entrées utilisateur. C'est pourquoi le plan d'action ajoute une chaîne CI (SonarQube, tests, gitleaks, `npm audit`) et des tests qui échouent si une route perd sa protection.
 
-> Hypothèses de l'équipe, à valider ensemble avant la présentation.
+> Le lien entre ces causes et chaque défaut est un jugement de l'équipe, non une preuve.

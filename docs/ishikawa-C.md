@@ -33,7 +33,7 @@
 
 ## Défauts du backend que SonarQube ne voit pas
 
-SonarQube n'a rien signalé sur `controllers/task.js`, `routes/task.js` et `models/task.js`. La lecture du code (tag `v0-baseline`) relève pourtant des défauts. Ils sont **prouvés par lecture, pas encore par test** : T1 doit les confirmer avant de corriger.
+SonarQube n'a rien signalé sur `controllers/task.js`, `routes/task.js` et `models/task.js`. La lecture du code (tag `v0-baseline`) relève pourtant des défauts. Ils ont d'abord été **prouvés par lecture**. B2, B3 et B4 ont ensuite été couverts par des tests et corrigés (PR #54, #60 et #67).
 
 | Réf. | Défaut | Où | Gravité attendue |
 |------|--------|----|------------------|
@@ -63,4 +63,4 @@ SonarQube n'a rien signalé sur `controllers/task.js`, `routes/task.js` et `mode
 | Page trop complexe | Découper `TasksPage.jsx` (liste, formulaires, chargements) | C1 |
 | Chargements sans message | Afficher une erreur à l'utilisateur dans les trois chargements | C1 |
 
-> Les corrections ne sont pas encore faites : ce document décrit l'état de départ (`v0-baseline`).
+> Ce document décrit l'état de départ (`v0-baseline`). Corrigés depuis : les 8 promesses et les messages de chargement (PR #61), B2 et B3 (PR #67), B4 (PR #60). Restent ouverts : B1, B5, B6, B7 et le découpage de `TasksPage.jsx`. Suivi : `docs/plan-action.md`.
