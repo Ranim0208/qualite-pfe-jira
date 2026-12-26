@@ -38,15 +38,15 @@ Pour le périmètre D (réunions et validations), les bugs SonarQube passent de 
 
 Chaque défaut est relié à une métrique, une cause racine, une action et un responsable (`docs/plan-action.md`). Les causes racines sont un jugement d’équipe.
 
-| Défaut (périmètre D)                            | Cause racine                           | Action                          | Résultat                  |
-| ----------------------------------------------- | -------------------------------------- | ------------------------------- | ------------------------- |
-| V1 : 14 bugs S9383                              | pas d’analyse automatique avant fusion | `void` devant les appels        | 0 bug                     |
-| V2 : aucun test                                 | pas de test exigé avant fusion         | tests Jest et Supertest         | 13 tests réussis en local |
-| V3 : réunion lisible sans être membre du projet | pas de relecture des droits d’accès    | contrôle des membres, refus 403 | corrigé et testé          |
+| Défaut (périmètre D)                            | Cause racine                           | Action                          | Résultat         |
+| ----------------------------------------------- | -------------------------------------- | ------------------------------- | ---------------- |
+| V1 : 14 bugs S9383                              | pas d’analyse automatique avant fusion | `void` devant les appels        | 0 bug            |
+| V2 : aucun test                                 | pas de test exigé avant fusion         | tests Jest et Supertest         | 15 tests réussis |
+| V3 : réunion lisible sans être membre du projet | pas de relecture des droits d’accès    | contrôle des membres, refus 403 | corrigé et testé |
 
 Limite de V1 : `void` indique que la promesse n’est volontairement pas attendue, mais ne traite pas les erreurs. La correction repose sur les `try/catch` existants.
 
-Limites restantes : la liste des réunions d’un projet (`listMeetings`) ne vérifie pas que l’utilisateur en est membre, et la réunion liée à une validation n’est pas vérifiée comme appartenant au même projet que la tâche.
+Limites restantes : `getMyMeetings` renvoie toutes les réunions aux encadrants, et la réunion liée à une validation n’est pas vérifiée comme appartenant au même projet que la tâche.
 
 ## 5.3 Git, PR et revues
 
