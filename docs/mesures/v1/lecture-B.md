@@ -88,11 +88,11 @@ User Stories : mesure dans l'onglet Lighthouse de Chrome (fenêtre privée, « C
 
 Interprétation : l'accessibilité passe de 78 à 100 et de 77 à 100 après les corrections (étiquettes des champs, zone principale, contrastes). Les écarts de performance restent dans la variation de mesure.
 
-## Re-mesure finale (25 décembre 2026)
+## Re-mesure finale (26 décembre 2026)
 
-Mesure du commit `5d7385b` de `develop`, avec le même script (`analyse/mesurer-B.ps1`) et les mêmes outils. Les fichiers bruts de ce dossier (SonarQube, npm audit, ESLint, gitleaks, routes, Jest) correspondent à cette mesure. Les sections ci-dessus décrivent la mesure intermédiaire du 6 décembre (commit `55f4f35`). Lighthouse n'a pas été relancé.
+Mesure du commit `83400a6` de `develop`, avec le même script (`analyse/mesurer-B.ps1`) et les mêmes outils. Les fichiers bruts de ce dossier (SonarQube, npm audit, ESLint, gitleaks, routes, Jest) correspondent à cette mesure. Les sections ci-dessus décrivent la mesure intermédiaire du 6 décembre (commit `55f4f35`). Lighthouse n'a pas été relancé.
 
-| Mesure | v0 | 6 décembre | 25 décembre |
+| Mesure | v0 | 6 décembre | 26 décembre |
 |---|---|---|---|
 | Bugs, périmètre B | 7 | 0 | 0 |
 | Vulnérabilités, périmètre B | 1 | 0 | 0 |
@@ -103,8 +103,8 @@ Mesure du commit `5d7385b` de `develop`, avec le même script (`analyse/mesurer-
 | Vulnérabilités, projet entier | 2 | 1 | 0 |
 | Code smells, projet entier | 110 | 110 | 110 |
 | Routes protégées | 50 sur 51 | 51 sur 51 | 51 sur 51 |
-| Tests réussis | aucun test | 12 | 98 (et 1 à écrire) |
-| Couverture des lignes (Jest) | 0 % | 16,85 % | 42,21 % |
+| Tests réussis | aucun test | 12 | 100 (et 1 à écrire) |
+| Couverture des lignes (Jest) | 0 % | 16,85 % | 42,98 % |
 | npm audit, production (backend / frontend) | 14 / 5 | 13 / 5 | 2 / 0 |
 | ESLint, erreurs du frontend | 21 | 21 | 20 |
 | Secrets (gitleaks) | 0 | 0 après tri | 0 |

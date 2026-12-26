@@ -8,7 +8,7 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 | ---------------------- | ------------------------------- | --------------------------------------------- | ----------------------------------- | --------------------------- |
 | Sécurité               | Accès non autorisés acceptés    | 0                                             | 1 (route GET /api/users/role/:role) | 0                           |
 | Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                   |
-| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 98 réussis sur 99 (1 todo)  |
+| Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 100 réussis sur 101 (1 todo) |
 | Fiabilité              | Disponibilité sur staging       | Au moins 99 % sur la période définie          | Non mesurée                         | Non mesurée (staging local) |
 | Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | 34 sur 35 (97 %)            |
 | Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | 3 cibles sur 3 respectées   |
@@ -27,7 +27,7 @@ Ces indicateurs complètent le tableau ci-dessus. Règle de verdict : un écart 
 | Sécurité               | Failles des dépendances critiques                 | npm audit   | 0                                                | Backend 3, frontend 1           | Constat daté, voir règle 4                            |
 | Capacité d'interaction | Accessibilité (Lighthouse)                        | Lighthouse  | Au moins 90                                      | A : 95 / B : 78 et 77           | A : 95 / B : 100 et 100                               |
 | Maintenabilité         | Complexité par fichier                            | SonarQube   | Au plus 30 (proposition, à valider en équipe)    | A : 92, 85, 47 / B : 55, 39, 35 | Non traité                                            |
-| Maintenabilité         | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | 42,21 % (backend entier)                              |
+| Maintenabilité         | Couverture de lignes                              | Jest        | Au moins 50 % (proposition, à valider en équipe) | 0 %                             | 42,98 % (backend entier)                              |
 | Performance            | Score de performance, médiane de plusieurs essais | Lighthouse  | Pas de cible                                     | A : 86                          | A : 90, bruit de mesure (essais de 76 à 94)           |
 
 ## Périmètre D (Réunions, Validations)
@@ -82,7 +82,7 @@ Références : ISO/IEC 25010:2023 pour la qualité du produit ; ISO/IEC 25019:20
 
 ## Notes de lecture
 
-- Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (re-mesure finale des 24 et 25 décembre 2026, détail dans `docs/tableau-de-bord.md`). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
+- Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (re-mesure finale des 24, 25 et 26 décembre 2026, détail dans `docs/tableau-de-bord.md`). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
 - Routes protégées : scan de toutes les routes de l'API sans jeton, hors inscription et connexion, publiques par conception (`docs/mesures/v0/scan-routes-sans-token.csv` et `docs/mesures/v1/scan-routes-sans-token.csv`).
-- Tests : au 25 décembre 2026 (commit `5d7385b`), 98 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 42,21 % des lignes et 40,32 % des instructions, encore sous la cible proposée de 50 %.
+- Tests : au 26 décembre 2026 (commit `83400a6`), 100 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 42,98 % des lignes et 41,06 % des instructions, encore sous la cible proposée de 50 %.
 - Tests utilisateurs : cinq participants sur le staging local, les 24 et 25 décembre 2026 (`docs/mesures/usage/resultats.md`). La disponibilité n'est pas mesurée, car aucun serveur ne reste en service.
