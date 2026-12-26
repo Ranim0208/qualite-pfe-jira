@@ -76,7 +76,7 @@ python analyse/dora_v1.py --depot . --branche origin/develop --main origin/main
 
 | Indicateur | v0 (dépôts d'origine) | v1 (ce dépôt) | Lecture |
 |---|---|---|---|
-| **Fréquence de déploiement** | 0 automatisé (1 démonstration en 4 mois) | **10 publications d'images** depuis le 24/12 (9 sur `develop`, 1 sur `main`), dont **1 déploiement staging automatique** | Le pipeline publie l'image à chaque fusion. Le déploiement ne part que sur `main`, qui n'a reçu qu'une fusion (PR #101) : ce n'est pas encore une fréquence mesurable. |
+| **Fréquence de déploiement** | 0 automatisé (1 démonstration en 4 mois) | **5 publications d'images réussies** au 25/12 à midi : 2 sur `develop` (exécutions n° 119 et 127) et 3 sur `main` (n° 129, 130 et 132) ; **2 déploiements staging réussis** : n° 129 (fusion de la PR #101) et n° 132 (lancement manuel) | Le pipeline publie l'image à chaque fusion, sauf si une fusion plus récente annule l'exécution. Période trop courte pour parler de fréquence. |
 | **Délai de mise en production** (médiane commit → fusion) | 6 min (backend), moins d'1 min (frontend) | **0,4 h (24 min)**, max 43 h | Le délai augmente : c'est voulu. La CI (9 min) et la relecture s'intercalent entre le dernier commit et la fusion. |
 | **Attente avant fusion** (dernier commit → fusion) | 2,5 min | **18,4 min** | Mesure indirecte de la relecture. |
 | **PR fusionnées par l'auteur de leurs commits** | 41 / 44 (93 %) | **55 / 90 (61 %)** | Net recul de l'auto-fusion. Un « Approve » n'est pas visible dans l'historique Git : il faut les captures des PR. |
@@ -84,6 +84,8 @@ python analyse/dora_v1.py --depot . --branche origin/develop --main origin/main
 | **Temps de rétablissement** (médiane) | 6,1 h (backend), 10,6 h (frontend) | **7,8 h** | Du même ordre. Les cas sont peu nombreux (8). |
 
 La fenêtre de 24, 48 ou 72 h donne le même résultat : 8 / 90.
+
+**Écart avec le script.** `dora-v1.json` indique 10 publications, car le script compte les fusions depuis l'ajout du job `publish`. Les valeurs du tableau viennent de l'onglet Actions : les exécutions annulées n'ont rien publié.
 
 ### Les 8 livraisons classées « problématiques » (à valider par l'équipe)
 
@@ -102,6 +104,6 @@ La fenêtre de 24, 48 ou 72 h donne le même résultat : 8 / 90.
 
 - **Les « échecs » sont en grande partie du travail prévu.** Sur les 8, sept sont des corrections ou améliorations planifiées dans le plan d'action (URL de l'API, S9383, B4, B2 et B3, script Sigma, Trivy), faites dans une PR voisine : la règle « correctif sur les mêmes fichiers sous 48 h » les compte comme des échecs alors qu'aucune livraison n'a cassé. Seul #91 → `7ccf5d6` (le déploiement ne se lançait pas) est un vrai correctif de livraison. Le taux de 8,9 % **surestime** donc l'instabilité, et la comparaison avec le v0 reste approximative.
 - **Période courte** : 19 jours, 90 PR, dont la plupart en phase de mesure et de documentation. La fréquence de déploiement n'est pas comparable à celle d'un produit en exploitation.
-- **Déploiements vers un staging éphémère** (voir `docs/deploiement.md`) : le déploiement n'a eu lieu qu'une fois sur `main`, plus une exécution rouge de démonstration (panne simulée, exécution n° 130), qui n'est pas un échec de livraison.
+- **Déploiements vers un staging éphémère** (voir `docs/deploiement.md`) : deux déploiements réussis (n° 129 et 132) et une exécution rouge de démonstration (panne simulée, n° 130), qui n'est pas un échec de livraison.
 - **Relecture non mesurable ici** : l'API de GitHub n'est pas accessible depuis l'outil d'analyse. Les approbations se prouvent par les captures de PR (`docs/preuves/`).
 - **Un seul dépôt, une seule équipe** : on compare deux projets d'équipes différentes, avec des définitions identiques mais des pratiques différentes.

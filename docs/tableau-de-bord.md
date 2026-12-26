@@ -78,7 +78,7 @@ Difficultés relevées et limites : `docs/mesures/usage/resultats.md`.
 ## Ce qui n'a pas changé
 
 - La complexité des gros fichiers et les 110 code smells.
-- Le contrôle du propriétaire sur les user stories et les tâches : un étudiant connecté peut encore agir sur un autre projet.
+- Le contrôle du propriétaire sur les user stories et les tâches : un étudiant connecté peut encore agir sur un autre projet. La liste des réunions d'un projet n'est pas protégée non plus.
 - Les 20 erreurs ESLint.
 
 ## Limites de la mesure
