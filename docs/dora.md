@@ -98,11 +98,11 @@ La fenêtre de 24, 48 ou 72 h donne le même résultat : 8 / 90.
 | #60 `fix/tasks-regex-b4` | `7712add` `deleteTask` (B2, B3) |
 | #59 `fix/adresse-api-unique` | `039d113` promesses des pages communes (S9383) |
 | #85 `feature/s2-npm-audit` | `dae74db` failles Trivy des images |
-| #91 `feature/s3-trivy` | `7ccf5d6` lancement de `deploy.sh` et test de fumée |
+| #91 `feature/s3-trivy` | `7ccf5d6` lancement de `deploy.sh` et test de fumée (commit de la PR #92, avant sa fusion) |
 
 ### Limites de la v1
 
-- **Les « échecs » sont en grande partie du travail prévu.** Sur les 8, sept sont des corrections ou améliorations planifiées dans le plan d'action (URL de l'API, S9383, B4, B2 et B3, script Sigma, Trivy), faites dans une PR voisine : la règle « correctif sur les mêmes fichiers sous 48 h » les compte comme des échecs alors qu'aucune livraison n'a cassé. Seul #91 → `7ccf5d6` (le déploiement ne se lançait pas) est un vrai correctif de livraison. Le taux de 8,9 % **surestime** donc l'instabilité, et la comparaison avec le v0 reste approximative.
+- **Les « échecs » sont en grande partie du travail prévu.** Sur les 8, sept sont des corrections ou améliorations planifiées dans le plan d'action (URL de l'API, S9383, B4, B2 et B3, script Sigma, Trivy), faites dans une PR voisine : la règle « correctif sur les mêmes fichiers sous 48 h » les compte comme des échecs alors qu'aucune livraison n'a cassé. Le huitième, `7ccf5d6`, est rattaché à la #91 parce qu'il touche `ci.yml`, mais il corrige le déploiement ajouté par la #92, avant la fusion de celle-ci. Aucun des 8 cas ne signale donc une livraison fusionnée en panne. Le taux de 8,9 % **surestime** donc l'instabilité, et la comparaison avec le v0 reste approximative.
 - **Période courte** : 19 jours, 90 PR, dont la plupart en phase de mesure et de documentation. La fréquence de déploiement n'est pas comparable à celle d'un produit en exploitation.
 - **Déploiements vers un staging éphémère** (voir `docs/deploiement.md`) : deux déploiements réussis (n° 129 et 132) et une exécution rouge de démonstration (panne simulée, n° 130), qui n'est pas un échec de livraison.
 - **Relecture non mesurable ici** : l'API de GitHub n'est pas accessible depuis l'outil d'analyse. Les approbations se prouvent par les captures de PR (`docs/preuves/`).
