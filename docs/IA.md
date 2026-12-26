@@ -70,7 +70,7 @@ Les prompts de l'historique ne sont pas tous conservés. Les exemples ci-dessous
 - **Vérifications** : démarrage des conteneurs, droits et persistance du dossier `uploads`, tests Jest, scans Trivy, CI verte et relecture par un autre membre.
 - **Erreurs de l'IA relevées** : le premier Dockerfile du backend copiait tout le dossier, refusé par le Quality Gate (règle S6470, corrigé) ; une ligne du script `mesurer.sh` était signalée par gitleaks comme un secret (faux positif, commande réécrite).
 
-## Périmètre C, DORA, CI/CD et rapport
+## Périmètre C, DORA, CI/CD et rapport : Ryned
 
 - **Outil** : Claude (Anthropic).
 - **Tâches** : guidage pas à pas des commandes Git, PowerShell, Docker et SonarQube ; adaptation du script de mesure (`mesurer-C.ps1`) ; tests du périmètre C (`perimetre-C.test.js`) et corrections de C (8 promesses non attendues, B2, B3, B4) ; Pareto étendu à C et D, Ishikawa de C, gaspillages Lean ; DORA à l'état zéro et après le pipeline (`dora_v1.py`) ; publication des images dans GHCR, `deploy.sh`, test de fumée et documentation des échecs du pipeline ; brouillon des parties du rapport.
