@@ -1,6 +1,6 @@
 # Tableau de bord avant / après
 
-> **Avant** : tag `v0-baseline` (commit `d6a2093`), analysé après `npm ci`. **Après** : mesures finales du 25/12/2026, commit `5d7385b` de `develop`, sauf mention contraire. Mêmes outils et mêmes réglages.
+> **Avant** : tag `v0-baseline` (commit `d6a2093`), analysé après `npm ci`. **Après** : mesures finales du 26/12/2026, commit `83400a6` de `develop`, sauf mention contraire. Mêmes outils et mêmes réglages.
 > Résultats bruts : `docs/mesures/`. Seuils : `docs/contrat-qualite.md`.
 
 ## Projet entier
@@ -8,8 +8,8 @@
 | Caractéristique | Métrique | Outil | v0-baseline | Mesure finale | Cible | Cible atteinte ? |
 |---|---|---|---|---|---|---|
 | Fiabilité | Bugs | SonarQube | 47 | 0 | 0 | Oui, bloquant dans le pipeline |
-| Fiabilité | Tests automatisés réussis | Jest | aucun test | 98 sur 98 (et 1 à écrire) | ≥ 95 % | Oui |
-| Fiabilité | Couverture des lignes du backend | Jest | 0 % | 42,21 % | ≥ 50 % | Non : le contrôleur des réunions reste peu testé (11 %) et le frontend n'a pas de test |
+| Fiabilité | Tests automatisés réussis | Jest | aucun test | 100 sur 100 (et 1 à écrire) | ≥ 95 % | Oui |
+| Fiabilité | Couverture des lignes du backend | Jest | 0 % | 42,98 % | ≥ 50 % | Non : le contrôleur des réunions reste peu testé (17 %) et le frontend n'a pas de test |
 | Sécurité | Vulnérabilités | SonarQube | 2 | 0 | 0 | Oui, bloquant dans le pipeline |
 | Sécurité | Routes protégées | scan sans jeton | 50 sur 51 | 51 sur 51 | 100 % | Oui |
 | Sécurité | Failles des dépendances de production (backend / frontend) | npm audit | 14 / 5 | 2 / 0 | 0 critique | Non : 2 critiques restent, `mongodb` et `mongoose`. La correction impose une version majeure ; exceptions dans `docs/securite-exceptions.md` |
@@ -18,7 +18,7 @@
 | Maintenabilité | Dette technique | SonarQube | 535 min, note A | 535 min, note A | pas de cible | Inchangée |
 | Maintenabilité | Code smells | SonarQube | 110 | 110 | pas de cible | Inchangés |
 | Maintenabilité | Fichiers de complexité supérieure à 30 | SonarQube | 18 | 18 | 0 | Non : aucun gros fichier n'a été découpé, la priorité est allée aux bugs, à la sécurité et aux tests |
-| Maintenabilité | Complexité cyclomatique | SonarQube | 1 807 | 1 819 | pas de cible | Légère hausse due aux contrôles ajoutés |
+| Maintenabilité | Complexité cyclomatique | SonarQube | 1 807 | 1 822 | pas de cible | Légère hausse due aux contrôles ajoutés |
 | Maintenabilité | Duplication | SonarQube | 8,8 % | 8,8 % | pas de cible | Inchangée |
 | Maintenabilité | Erreurs ESLint du frontend | ESLint | 21 | 20 | pas de cible | Contrôle non bloquant |
 | Maintenabilité | LCOM moyen | aucun | non applicable | non applicable | aucune | Une seule classe dans le projet ; remplacé par le couplage entre modules (`docs/mesures/oo/lecture-oo.md`) |
@@ -33,12 +33,12 @@
 | Bugs | 10 → 0 | 7 → 0 | 9 → 0 | 14 → 0 |
 | Vulnérabilités | 0 → 0 | 1 → 0 | 0 → 0 | 0 → 0 |
 | Code smells | 26 → 26 | 36 → 36 | 33 → 33 | 18 → 18 |
-| Complexité totale | 462 → 461 | 325 → 332 | 277 → 278 | 532 → 534 |
-| Commit de la mesure finale | `815aa22` | `5d7385b` | `62d59ed` | `1228540` |
+| Complexité totale | 462 → 461 | 325 → 332 | 277 → 278 | 532 → 537 |
+| Commit de la mesure finale | `815aa22` | `83400a6` | `62d59ed` | `1228540`, puis PR #114 |
 
 Les 7 autres bugs de l'état zéro sont dans les pages communes ; ils sont aussi corrigés.
 La somme des code smells dépasse 110, car quelques fichiers (par exemple `TabReports.jsx`) sont comptés dans deux périmètres.
-Les commits de mesure diffèrent, mais le code applicatif n'a pas changé entre `1228540` et `5d7385b` : seuls des tests, les Dockerfiles, le pipeline et la documentation ont été modifiés. Pour C, une seule ligne a changé depuis `62d59ed` (adresse de l'API dans `taskService.js`).
+Les commits de mesure diffèrent, mais une seule modification du code applicatif a eu lieu entre `1228540` et `83400a6` : le contrôle d'accès à la liste des réunions (PR #114, périmètre D), qui ajoute 3 points de complexité. Pour D, la valeur finale est donc celle de `1228540` (534) plus 3. Pour C, une seule ligne a changé depuis `62d59ed` (adresse de l'API dans `taskService.js`).
 
 ## Capacité d'interaction (Lighthouse, mobile)
 
@@ -78,11 +78,11 @@ Difficultés relevées et limites : `docs/mesures/usage/resultats.md`.
 ## Ce qui n'a pas changé
 
 - La complexité des gros fichiers et les 110 code smells.
-- Le contrôle du propriétaire sur les user stories et les tâches : un étudiant connecté peut encore agir sur un autre projet. La liste des réunions d'un projet n'est pas protégée non plus.
+- Le contrôle du propriétaire sur les user stories et les tâches : un étudiant connecté peut encore agir sur un autre projet. La route « mes réunions » (`getMyMeetings`) renvoie aussi toutes les réunions aux encadrants.
 - Les 20 erreurs ESLint.
 
 ## Limites de la mesure
 
-- `npm audit` dépend de la date : les deux versions ont été auditées le même jour (24/12/2026), et la valeur finale a été confirmée le 25/12.
-- Trivy, Lighthouse et la taille des images n'ont pas été remesurés le 25/12. Une seule mesure par page, sauf pour le tableau de bord.
+- `npm audit` dépend de la date : les deux versions ont été auditées le même jour (24/12/2026), et la valeur finale a été confirmée le 26/12.
+- Trivy, Lighthouse et la taille des images n'ont pas été remesurés le 26/12. Une seule mesure par page, sauf pour le tableau de bord.
 - La couverture de SonarQube est de 0 % en local, car le scan local n'importe pas le rapport de Jest. La valeur retenue est celle de Jest.

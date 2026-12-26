@@ -30,7 +30,7 @@ Le contrat de qualité (`docs/contrat-qualite.md`) est la référence des indica
 | Maintenabilité         | couverture de lignes (proposition)                   | au moins 50 %                               |
 | Maintenabilité         | complexité par fichier (proposition)                 | au plus 30                                  |
 
-Les seuils de couverture et de complexité sont des propositions de l’équipe, à valider. La disponibilité, les tâches réussies, les durées et la satisfaction ne sont pas encore reportées dans le contrat.
+Les seuils de couverture et de complexité sont des propositions de l’équipe, à valider. Les tâches réussies, les durées et la satisfaction sont reportées dans le contrat après les tests utilisateurs. La disponibilité n’est pas mesurée, car aucun serveur ne reste en service.
 
 Pour le périmètre D (réunions et validations), les bugs SonarQube passent de 14 à 0, sans vulnérabilité avant ni après. Les 16 routes protégées refusent l’accès sans jeton, avant comme après (commit `1228540`).
 
