@@ -10,9 +10,9 @@ Ce fichier est la référence des indicateurs et des seuils du projet (rapport D
 | Sécurité               | Routes privées protégées        | 100 %                                         | 50 sur 51                           | 51 sur 51                   |
 | Fiabilité              | Tests automatisés réussis       | Au moins 95 % et aucun test critique en échec | Aucun test                          | 98 réussis sur 99 (1 todo)  |
 | Fiabilité              | Disponibilité sur staging       | Au moins 99 % sur la période définie          | Non mesurée                         | Non mesurée (staging local) |
-| Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | Non mesuré                  |
-| Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | Non mesurée                 |
-| Satisfaction           | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | Non mesurée                 |
+| Capacité d'interaction | Tâches représentatives réussies | Au moins 80 %                                 | Non mesuré                          | 34 sur 35 (97 %)            |
+| Efficience             | Durée des tâches                | Respect des durées cibles (section 1.3)       | Non mesurée                         | 3 cibles sur 3 respectées   |
+| Satisfaction           | Note moyenne post-test          | Au moins 4/5                                  | Non mesurée                         | 4,4 / 5                     |
 
 ## Indicateurs de code mesurés par outil
 
@@ -85,4 +85,4 @@ Références : ISO/IEC 25010:2023 pour la qualité du produit ; ISO/IEC 25019:20
 - Les valeurs « Avant » sont mesurées sur le tag v0-baseline, les valeurs « Après » sur la version corrigée (re-mesure finale des 24 et 25 décembre 2026, détail dans `docs/tableau-de-bord.md`). Les résultats bruts, les outils et les commandes sont dans `docs/mesures/`.
 - Routes protégées : scan de toutes les routes de l'API sans jeton, hors inscription et connexion, publiques par conception (`docs/mesures/v0/scan-routes-sans-token.csv` et `docs/mesures/v1/scan-routes-sans-token.csv`).
 - Tests : au 25 décembre 2026 (commit `5d7385b`), 98 tests réussis et 1 todo sur l'ensemble du projet. Couverture Jest : 42,21 % des lignes et 40,32 % des instructions, encore sous la cible proposée de 50 %.
-- Un staging local existe (PR #81) et les tests utilisateurs sont en cours. La disponibilité, les tâches réussies, les durées et la satisfaction ne sont pas encore reportées dans ce contrat.
+- Tests utilisateurs : cinq participants sur le staging local, les 24 et 25 décembre 2026 (`docs/mesures/usage/resultats.md`). La disponibilité n'est pas mesurée, car aucun serveur ne reste en service.

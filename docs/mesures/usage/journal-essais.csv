@@ -1,0 +1,22 @@
+﻿participant;compte;scenario;debut;fin;duree (s)
+P3;etudiant6;1 Connexion;2026-12-25 19:48:19;2026-12-25 19:48:27;8
+P3;etudiant6;2 Création d'un projet;2026-12-25 19:49:03;2026-12-25 19:49:21;19
+P3;etudiant6;3 Création d'une tâche;2026-12-25 19:50:32;2026-12-25 19:50:43;11
+P3;etudiant6;4 Changement de statut;2026-12-25 19:51:04;2026-12-25 19:51:09;5
+P3;etudiant6;5 Dépôt d'un rapport;2026-12-25 19:51:17;2026-12-25 19:51:33;16
+P3;etudiant6;6 Planification d'une réunion;2026-12-25 19:52:23;2026-12-25 19:52:35;13
+P3;etudiant6;7 Validation d'une tâche;2026-12-25 19:53:15;2026-12-25 19:53:37;22
+P4;etudiant7;1 Connexion;2026-12-25 19:59:00;2026-12-25 19:59:45;45
+P4;etudiant7;2 Création d'un projet;2026-12-25 20:00:14;2026-12-25 20:00:37;24
+P4;etudiant7;3 Création d'une tâche;2026-12-25 20:01:34;2026-12-25 20:01:56;21
+P4;etudiant7;4 Changement de statut;2026-12-25 20:02:08;2026-12-25 20:02:22;14
+P4;etudiant7;5 Dépôt d'un rapport;2026-12-25 20:02:36;2026-12-25 20:03:02;26
+P4;etudiant7;6 Planification d'une réunion;2026-12-25 20:03:17;2026-12-25 20:04:07;49
+P4;etudiant7;7 Validation d'une tâche;2026-12-25 20:04:51;2026-12-25 20:05:15;25
+P5;etudiant8;1 Connexion;2026-12-25 20:07:20;2026-12-25 20:07:35;15
+P5;etudiant8;2 Création d'un projet;2026-12-25 20:07:41;2026-12-25 20:07:50;9
+P5;etudiant8;3 Création d'une tâche;2026-12-25 20:08:21;2026-12-25 20:08:34;14
+P5;etudiant8;4 Changement de statut;2026-12-25 20:08:43;2026-12-25 20:08:54;11
+P5;etudiant8;5 Dépôt d'un rapport;2026-12-25 20:09:14;2026-12-25 20:09:22;9
+P5;etudiant8;6 Planification d'une réunion;2026-12-25 20:09:34;2026-12-25 20:10:04;30
+P5;etudiant8;7 Validation d'une tâche;2026-12-25 20:10:25;2026-12-25 20:10:49;23
